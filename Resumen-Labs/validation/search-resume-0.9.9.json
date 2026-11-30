@@ -1,0 +1,38 @@
+{
+  "version": "0.9.9",
+  "problem": "After the movie study completes, interrupted phrase matching restarted previously checked candidates and did not reuse partial verified phrases. User reports page remains open and Retomar reappears; original runtime error unavailable.",
+  "changes": [
+    "Atomic per-phrase negative candidate checkpoint bound to media, voice, query, index and evidence policy; incomplete observations are never negative checkpoints.",
+    "Reuse verified partial phrase matches while respecting final result and evidence policy.",
+    "Bounded optional textual selection: four candidates, context 8192, output budgets 400/700/1000 and 180-second request limit; invalid selection or timeout/HTTP500 falls back to independent image verification.",
+    "Expose current phrase, query, checked candidates, verification stage, elapsed operation time and explicit terminal failure."
+  ],
+  "verification": {
+    "related_suite": {
+      "passed": 112,
+      "failed_initially": 2,
+      "total": 114,
+      "initial_failures": "Empty-message UI fallback and older-evidence-policy reuse regression. Both corrected in production code."
+    },
+    "affected_rechecks": {
+      "ui": 6,
+      "resume_partial_and_old_policy": 3,
+      "failed": 0
+    },
+    "build": "passed",
+    "native_validator_strict_typecheck": "passed",
+    "persistent_resume": "New Synchronization instance resumes checked candidates; verified partial phrases and WAV retained.",
+    "adapters": "Real FFmpeg with controlled semantic adapters; not user movie or new native Windows validation."
+  },
+  "preserved": [
+    "Movie study journal and saved observations",
+    "Voice WAV and measured timing",
+    "Independent visual evidence and NLI thresholds",
+    "Mandatory review and unmatched phrases"
+  ],
+  "limitations": [
+    "Exact original background termination cause not established from screenshot.",
+    "User movie and full 312-phrase search not available locally.",
+    "Windows installer validation pending."
+  ]
+}

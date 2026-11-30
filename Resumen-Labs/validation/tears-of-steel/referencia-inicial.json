@@ -1,0 +1,96 @@
+{
+  "title": "Tears of Steel",
+  "filmDurationSeconds": 734.166667,
+  "license": "CC BY 3.0 for film/project; standalone soundtrack has separate BY-ND terms and is not used as standalone music",
+  "attribution": "(CC) Blender Foundation | mango.blender.org",
+  "filmUrl": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+  "licenseUrl": "https://mango.blender.org/sharing/",
+  "referenceSubtitleUrl": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-es.srt",
+  "reviewMethod": "Assistant comparison of official hosted subtitles and sampled film frames; independent of app output. No human listening or continuous audiovisual viewing claimed.",
+  "mustCover": [
+    {
+      "id": "breakup",
+      "range": [
+        23,
+        45
+      ],
+      "fact": "Celia rompe con Thom después de que él admite miedo a su brazo robótico.",
+      "evidence": "Diálogos 1–9; imágenes 00:30."
+    },
+    {
+      "id": "memory",
+      "range": [
+        50,
+        54
+      ],
+      "fact": "El equipo informa que la memoria del robot fue sincronizada y guardada.",
+      "evidence": "Diálogo 10; imagen de laboratorio 00:45."
+    },
+    {
+      "id": "operation",
+      "range": [
+        193,
+        308
+      ],
+      "fact": "Un equipo prepara a Thom y pone en marcha una operación de sobrescritura de memoria que recrea el encuentro con Celia.",
+      "evidence": "Diálogos 15–40; imágenes 03:15, 03:30, 04:15, 04:30, 05:00."
+    },
+    {
+      "id": "urgency",
+      "range": [
+        339,
+        344
+      ],
+      "fact": "El equipo avisa que se acercan y solo quedan dos minutos.",
+      "evidence": "Diálogos 41–42. Identidad de quienes llegan necesita imagen/contexto."
+    },
+    {
+      "id": "apology",
+      "range": [
+        356,
+        408
+      ],
+      "fact": "Thom reconoce que fue joven e idiota; Celia le reprocha haberle roto el corazón y dejarla en la Tierra; él pide perdón.",
+      "evidence": "Diálogos 45–61. El reproche de Celia debe mantenerse como declaración, no como conocimiento externo."
+    },
+    {
+      "id": "attack",
+      "range": [
+        420,
+        508
+      ],
+      "fact": "Se muestran máquinas armadas y combates mientras continúa la operación; se anuncia 90% y se pide cancelar la misión.",
+      "evidence": "Imágenes muestreadas 07:00–08:15; diálogos 69–70. No asignar víctimas o resultado bélico sin más evidencia."
+    },
+    {
+      "id": "completion",
+      "range": [
+        518,
+        539
+      ],
+      "fact": "Thom propone que quizá ambos puedan cambiar; se anuncia que la sobrescritura de memoria ha terminado.",
+      "evidence": "Diálogos 71–73. Completar la memoria no prueba por sí solo que el mundo entero esté salvado."
+    },
+    {
+      "id": "epilogue",
+      "range": [
+        559,
+        567
+      ],
+      "fact": "En el epílogo se comenta que hay una lección y que podría haber ido peor.",
+      "evidence": "Diálogos 74–76; imágenes 09:15–09:30. Evitar inventar reconciliación mundial o desaparición de los robots."
+    }
+  ],
+  "forbiddenUnsupportedClaims": [
+    "Thom fue astronauta exitoso (solo expresa un deseo)",
+    "Todos los robots fueron destruidos o el mundo quedó definitivamente salvado",
+    "Una víctima o muerte específica no verificada en los fotogramas",
+    "Burlas sobre el miedo o el daño emocional como si fueran bromas obligatorias"
+  ],
+  "sourceHashes": {
+    "reference-en.srt": "ce9578f6fe098a5821045a38884b229160f9e7ba27890448a92f5be330c6e6fe",
+    "reference-es.srt": "b1936989cf42eda28988ec9120a80b7303562ea6429e49441160ba688da39a5c",
+    "first-frames.jpg": "14400fcacf4813e9dc413eeccb24e0dcf8723f6296e4edcfb9b1ec80a2c3771a",
+    "second-frames.jpg": "d958deae6c438fac4ba6d01f72c0a1d0df7e1ae350908625188c2583cea57467"
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "study-batches-and-connection-regression",
+  "passed": true,
+  "scope": "Linux complete Vitest suite, controlled semantic-model adapter with real FFmpeg frame extraction, atomic journal on disk and fresh Synchronization instance after interruption. Browser connection evidence is in connection-batches-ui-0.9.6.json. No actual model-memory measurement, Windows launcher execution or full-film quality claim.",
+  "tests": {
+    "numPassedTests": 809,
+    "numFailedTests": 0,
+    "numPendingTests": 18,
+    "numTotalTests": 827
+  },
+  "buildPassed": true,
+  "nativeValidatorTypecheckPassed": true,
+  "batchScenario": {
+    "readings": 21,
+    "savedAtRelease": [
+      10,
+      20,
+      21
+    ],
+    "individualAtomicRecords": true,
+    "checkpointBelowBytes": 4096,
+    "fullWindowsArrayInPartialCheckpoint": false,
+    "voiceBytesPreserved": true
+  },
+  "restartScenario": {
+    "savedBeforeInterruption": 10,
+    "totalReadings": 12,
+    "missingReadingsAfterReopen": 2,
+    "savedReadingsRepeated": 0,
+    "voiceBytesPreserved": true
+  },
+  "cancellationScenario": {
+    "terminalJobSavedBeforeCleanup": true,
+    "cleanupUsesFreshSignal": true,
+    "studyLockHeldDuringCleanup": true,
+    "cleanupErrorDoesNotHideCancellation": true
+  },
+  "invalidRecordScenario": "One truncated record is skipped; other valid records remain reusable. Movie/model/window identity mismatches are rejected.",
+  "nativeWindowsRecoveryExecutionVerified": false,
+  "realModelsVerified": false,
+  "suites": [
+    {
+      "file": "tests/launcher-recovery.test.ts",
+      "cases": [
+        {
+          "name": "recovers its own crashed Node with NoTray and preserves identity, settings, logs and project data",
+          "status": "skipped"
+        },
+        {
+          "name": "recovers its own crashed Node with tray requested and preserves identity, settings, logs and project data",
+          "status": "skipped"
+        },
+        {
+          "name": "never restarts after a successful exit",
+          "status": "skipped"
+        },
+        {
+          "name": "cancels recovery when an updater/installer stop arrives during backoff",
+          "status": "skipped"
+        },
+        {
+          "name": "stops after three recovery attempts and retains every crash log",
+          "status": "skipped"
+        },
+        {
+          "name": "bounds recovery when every replacement exits before becoming healthy",
+          "status": "skipped"
+        }
+      ]
+    },
+    {
+      "file": "tests/local-connection.test.ts",
+      "cases": [
+        {
+          "name": "explica Failed to fetch en español sin reenviar la petición",
+          "status": "passed"
+        },
+        {
+          "name": "explica fetch failed en español sin reenviar la petición",
+          "status": "passed"
+        },
+        {
+          "name": "explica NetworkError when attempting to fetch resource. en español sin reenviar la petición",
+          "status": "passed"
+        },
+        {
+          "name": "explica Error connection: ECONNREFUSED en español sin reenviar la petición",
+          "status": "passed"
+        },
+        {
+          "name": "explica Load failed en español sin reenviar la petición",
+          "status": "passed"
+        },
+        {
+          "name": "distingue un timeout de la cancelación voluntaria",
+          "status": "passed"
+        },
+        {
+          "name": "mantiene el mensaje de rechazo del motor sin fingir desconexión ni repetir el POST",
+          "status": "passed"
+        },
+        {
+          "name": "una respuesta cortada permite reintentar sólo la lectura del estado",
+          "status": "passed"
+        },
+        {
+          "name": "conserva mensajes útiles y traduce errores de red expuestos por el motor",
+          "status": "passed"
+        },
+        {
+          "name": "rechaza datos de estado incompletos sin entregarlos a la vista: null",
+          "status": "passed"
+        },
+        {
+          "name": "rechaza datos de estado incompletos sin entregarlos a la vista: motor no disponible",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/semantic-model.test.ts",
+      "cases": [
+        {
+          "name": "isolates unrelated windows in independent model requests without losing their ordered temporal samples",
+          "status": "passed"
+        },
+        {
+          "name": "rejects foreign visual descriptions instead of repairing identifiers or trusting model timestamps",
+          "status": "passed"
+        },
+        {
+          "name": "rejects missing visual descriptions instead of repairing identifiers or trusting model timestamps",
+          "status": "passed"
+        },
+        {
+          "name": "rejects duplicate visual descriptions instead of repairing identifiers or trusting model timestamps",
+          "status": "passed"
+        },
+        {
+          "name": "rejects reordered visual descriptions instead of repairing identifiers or trusting model timestamps",
+          "status": "passed"
+        },
+        {
+          "name": "rejects timestamp visual descriptions instead of repairing identifiers or trusting model timestamps",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unfinished or malformed model responses",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unfinished or malformed model responses",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unfinished or malformed model responses",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unfinished or malformed model responses",
+          "status": "passed"
+        },
+        {
+          "name": "returns no selection when the candidate images do not support the narration",
+          "status": "passed"
+        },
+        {
+          "name": "accepts only a returned candidate ID from this request",
+          "status": "passed"
+        },
+        {
+          "name": "requires independent classifier approval rather than another generated acceptance flag",
+          "status": "passed"
+        },
+        {
+          "name": "observes actual selected image bytes without narration before comparing the independent facts to exact speech",
+          "status": "passed"
+        },
+        {
+          "name": "rejects independently observed credits before sending narration to any classifier",
+          "status": "passed"
+        },
+        {
+          "name": "rejects independently observed logo before sending narration to any classifier",
+          "status": "passed"
+        },
+        {
+          "name": "rejects independently observed black before sending narration to any classifier",
+          "status": "passed"
+        },
+        {
+          "name": "rejects independently observed unclear before sending narration to any classifier",
+          "status": "passed"
+        },
+        {
+          "name": "blocks remote_host models before sending narration or images",
+          "status": "passed"
+        },
+        {
+          "name": "blocks remote_model models before sending narration or images",
+          "status": "passed"
+        },
+        {
+          "name": "blocks nonvision models before sending narration or images",
+          "status": "passed"
+        },
+        {
+          "name": "blocks cloud-name models before sending narration or images",
+          "status": "passed"
+        },
+        {
+          "name": "discovers only installed local vision models through the injected transport",
+          "status": "passed"
+        },
+        {
+          "name": "rejects invalid sample input no-images before consulting any model",
+          "status": "passed"
+        },
+        {
+          "name": "rejects invalid sample input mismatch before consulting any model",
+          "status": "passed"
+        },
+        {
+          "name": "rejects invalid sample input out-of-window before consulting any model",
+          "status": "passed"
+        },
+        {
+          "name": "rejects invalid sample input duplicate-times before consulting any model",
+          "status": "passed"
+        },
+        {
+          "name": "rejects invalid sample input too-many-windows before consulting any model",
+          "status": "passed"
+        },
+        {
+          "name": "rejects excess or repeated candidates without silently dropping evidence",
+          "status": "passed"
+        },
+        {
+          "name": "honors cancellation before transmitting private evidence",
+          "status": "passed"
+        },
+        {
+          "name": "delegates grammatical boundaries to the prepared parser without sending the script to a generative model",
+          "status": "passed"
+        },
+        {
+          "name": "preflights the visual model and independent parser before beginning any study",
+          "status": "passed"
+        },
+        {
+          "name": "cannot use matching source dialogue or sound bridges to substitute for visual evidence",
+          "status": "passed"
+        },
+        {
+          "name": "bounds contextual dialogue without accepting invented frame times",
+          "status": "passed"
+        },
+        {
+          "name": "re-observes a truncated scene with more room and never accepts even parseable truncated claims",
+          "status": "passed"
+        },
+        {
+          "name": "retries out-of-schema and foreign-ID observations without repairing or borrowing their facts",
+          "status": "passed"
+        },
+        {
+          "name": "does not turn an offline engine into repeated scene attempts",
+          "status": "passed"
+        },
+        {
+          "name": "cancellation while announcing a retry prevents its request from transmitting",
+          "status": "passed"
+        },
+        {
+          "name": "recovers a complete JSON envelope with an empty windows array rather than crashing its validator",
+          "status": "passed"
+        },
+        {
+          "name": "rejects repetitive observations and requests a fresh complete description without copying the rejected facts",
+          "status": "passed"
+        },
+        {
+          "name": "retains similar factual observations at different times without treating their distinct temporal context as repetition",
+          "status": "passed"
+        },
+        {
+          "name": "plans trailer ideas from grammatical phrases by selecting allowed IDs instead of computing word indices",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a foreign trailer anchor and retries with the same finite ID choices",
+          "status": "passed"
+        },
+        {
+          "name": "does not ask the model to regenerate a sole anchor or transmit a changed grammatical draft",
+          "status": "passed"
+        },
+        {
+          "name": "reports an invalid trailer selection as a trailer problem without blaming the completed image study",
+          "status": "passed"
+        },
+        {
+          "name": "releases only the selected local model between saved groups without resending images or narration",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/study-journal.test.ts",
+      "cases": [
+        {
+          "name": "atomically retains ten individual observations and reopens them without an in-memory movie snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "discards a truncated observation alone and preserves the other completed records",
+          "status": "passed"
+        },
+        {
+          "name": "rejects records from another movie, another interval or another model",
+          "status": "passed"
+        },
+        {
+          "name": "refuses traversal identifiers and invalid sample intervals before writing",
+          "status": "passed"
+        },
+        {
+          "name": "does not follow a symbolic link into an unrelated folder",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/synchronization.test.ts",
+      "cases": [
+        {
+          "name": "studies every shot, skips author credits and finds the action outside the misleading dialogue time",
+          "status": "passed"
+        },
+        {
+          "name": "checks the text analyzer before studying frames and leaves the saved narration intact on missing prerequisites",
+          "status": "passed"
+        },
+        {
+          "name": "does not fill an unmatched phrase with a nearby or credit image and blocks preparation",
+          "status": "passed"
+        },
+        {
+          "name": "requires visual verification even if the text-only selector picked a confident decoy",
+          "status": "passed"
+        },
+        {
+          "name": "retains measured voice timing, plays only relevant images and holds their final frame for surplus audio",
+          "status": "passed"
+        },
+        {
+          "name": "uses cached visual study on a new attempt but invalidates it when source media changes",
+          "status": "passed"
+        },
+        {
+          "name": "recomputes old generated-text timing caches without regenerating the saved WAV",
+          "status": "passed"
+        },
+        {
+          "name": "rebuilds cached descriptions from the old mixed-window recipe, including its partial study",
+          "status": "passed"
+        },
+        {
+          "name": "respects an explicit story boundary when verifying and presenting a crossing window",
+          "status": "passed"
+        },
+        {
+          "name": "cancels the model job without replacing narration or fabricating a completed result",
+          "status": "passed"
+        },
+        {
+          "name": "releases the selected model after cancellation with a fresh signal and keeps the study lock until cleanup finishes",
+          "status": "passed"
+        },
+        {
+          "name": "divides actions without rewriting speech and uses measured alignment rather than text length",
+          "status": "passed"
+        },
+        {
+          "name": "verifies only the image interval that will actually play for a short phrase",
+          "status": "passed"
+        },
+        {
+          "name": "refines a mixed opening instead of treating an entire eight-second window as story",
+          "status": "passed"
+        },
+        {
+          "name": "preserves the approved map if a new attempt fails after matching one phrase",
+          "status": "passed"
+        },
+        {
+          "name": "forcing a fresh study discards old matches and returns uncertainty rather than reusing stale approval",
+          "status": "passed"
+        },
+        {
+          "name": "manual fallback records an explicit human choice at an exact point and rejects out-of-range starts",
+          "status": "passed"
+        },
+        {
+          "name": "saves a valid scene before the next one fails, advances other scenes and revisits only the pending one",
+          "status": "passed"
+        },
+        {
+          "name": "keeps an incomplete study unpublished and resumes its detailed pending fragments without rereading completed scenes",
+          "status": "passed"
+        },
+        {
+          "name": "recovers a persistently invalid long window by studying all its smaller windows instead of inventing a parent description",
+          "status": "passed"
+        },
+        {
+          "name": "cancels a deferred scene retry while preserving the other completed windows",
+          "status": "passed"
+        },
+        {
+          "name": "finishes the other detailed observations when one subfragment fails and resumes only the missing one",
+          "status": "passed"
+        },
+        {
+          "name": "retains detailed observations from a 0.9.3 partial index that has no refinement markers",
+          "status": "passed"
+        },
+        {
+          "name": "assembles trailer ideas before dialogue using measured speech, global scene search and unchanged WAV",
+          "status": "passed"
+        },
+        {
+          "name": "uses already measured trailer beats and refuses unmeasured or foreign visual instructions",
+          "status": "passed"
+        },
+        {
+          "name": "does not substitute a synopsis image or drop words when automatic trailer planning fails",
+          "status": "passed"
+        },
+        {
+          "name": "checks the remaining candidates when the first three selections fail visual verification",
+          "status": "passed"
+        },
+        {
+          "name": "keeps one coherent trailer idea instead of forcing another image from the word count",
+          "status": "passed"
+        },
+        {
+          "name": "saves every reading and releases the model after groups of ten before studying the next group",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a saved batch when releasing the model fails and resumes without rereading it",
+          "status": "passed"
+        },
+        {
+          "name": "reports job progress without probing models or loading the movie analysis",
+          "status": "passed"
+        },
+        {
+          "name": "contains a non-Error provider failure in the job instead of dropping the application connection",
+          "status": "passed"
+        },
+        {
+          "name": "reopens after a process interruption and studies only the readings missing after the saved group",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "server/src/synchronization.ts": "a4c632ee396023e9f0e3d9382a87ad9e0f5a2beeb59ce79acbef70fced037a35",
+    "server/src/study-journal.ts": "d99680be0103128fe3f0574d463a09beff365b6924b9ce2b48fc6ce32e81e35b",
+    "server/src/semantic-model.ts": "25666880a45120fd65055d01f475cd3e5fcd05e51eaccee5641f023d801ec51d",
+    "server/src/visual-evidence.ts": "b28cae80a679905b950ef4f9f39f0e513a92685f681916bd38d5192fc7eb8b93",
+    "server/src/app.ts": "694dfabcb90b5c1bd0a4d0366d8dad3e68c8977d5590746056bb933101abbb32",
+    "shared/src/synchronization.ts": "4e7d48f45c5c4b32cc103058a4648a550370eb40e75438361eab6fa648accd2f",
+    "desktop/launch.ps1": "5953abaa3c7fed313dcf857a95a793772bc6cc9e02fa4a17af74fe39c0b3caea",
+    "desktop/test-windows.ps1": "5e1de8861bd9b307c13fcdf0e96795eef19312fb06ecd227b948ab0b18d8b2a9",
+    "tests/synchronization.test.ts": "282b6322530f369549b2c712aa93a2ac76306c35597b4210279c54746a74a1ee",
+    "tests/study-journal.test.ts": "78136331419b5f5f18f1f18cc84833301612da8a6f57ed7f4906cc6e0b29b476",
+    "tests/semantic-model.test.ts": "6cca139b3a4ab71b5ef50a3cd60ab536b2b967d11198b616edc3421526ce7bfe",
+    "tests/launcher-recovery.test.ts": "fa8052643b1c3efcaf214a5b6fc95fdfe1772bb72a92251111eef953ac79882a"
+  },
+  "sourceCommit": "c2727690b620a3844e67fd5636302bea36df27bd",
+  "followupNote": "The complete Linux suite predates the subsequent ProjectsPanel recovery and launcher readiness follow-ups. Their separate browser/native evidence and source fingerprints must be consulted; this report does not certify the final Windows launcher."
+}

@@ -1,0 +1,5 @@
+DEMOSTRACIÓN TÉCNICA, NO RESUMEN DE PELÍCULA.
+Montaje-de-prueba.mp4 combina el patrón testsrc2 de FFmpeg con la voz real de ejemplo.
+La voz cuenta una ficción que no corresponde a los dibujos del patrón.
+Se usa para comprobar cortes, unión, audio, proporción y duración, no coherencia semántica.
+El plan JSON indica los tiempos originales y los fotogramas de salida.

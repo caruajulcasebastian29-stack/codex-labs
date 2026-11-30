@@ -1,0 +1,33 @@
+{
+  "version": "0.8.8",
+  "date": "2026-11-09",
+  "sourceCommit": "89a4ee6631889333c0c4c1e7e506b620772eb1f0",
+  "buildPassed": true,
+  "suite": {
+    "passed": 506,
+    "failed": 0,
+    "skipped": 3
+  },
+  "writerComponentTestsPassed": 34,
+  "requestPolicyTestsPassed": 87,
+  "browserPassed": true,
+  "browserProvidersControlled": true,
+  "actualModelWritingQualityCertified": false,
+  "writerModel": "qwen3:4b",
+  "writerOptional": true,
+  "oldRootCatalogCompatible": true,
+  "factualRecommendedModelAndSamplingUnchanged": true,
+  "writerProbeContext": 8192,
+  "writerProbeThinking": false,
+  "writerModePaidApiRequired": false,
+  "realWindowsWriterPilot": "pending",
+  "officialActorVoicesCloned": false,
+  "lipSyncImplemented": false,
+  "fullMovieValidated": false,
+  "windowsIoDiagnostic": {
+    "rounds": 30,
+    "testExecutions": 540,
+    "observedIoErrors": 0,
+    "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42652168597"
+  }
+}

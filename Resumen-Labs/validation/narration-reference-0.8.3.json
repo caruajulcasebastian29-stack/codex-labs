@@ -1,0 +1,23 @@
+{
+  "version": "0.8.3",
+  "referenceDurationSeconds": 31.5093125,
+  "referenceWordsByUnreviewedLocalASR": 95,
+  "estimatedWordsPerMinute": 180.9,
+  "method": "Frames inspected; real local Spanish NeMo CTC inference using sherpa-onnx. No native subjective listening support.",
+  "asrModelSource": "k2-fsa/sherpa-onnx official asr-models release, Spanish fast-conformer CTC int8",
+  "asrArchiveSha256": "75053ea480a95eb9df7831cf085e016dbde34fb99d017a85faec964bef395b6f",
+  "officialDigestMatched": true,
+  "subjectiveListeningPerformed": false,
+  "findings": [
+    "Brief colloquial narrator asides placed between actions.",
+    "Clear actors and concrete actions instead of report wrappers.",
+    "Cause/obstacle/consequence connected before moving on.",
+    "Humor from supported contradiction, not invented motivation or constant insults.",
+    "Cadence and brief pauses may be tested as adjustable controls, never claimed to reproduce emotional acting."
+  ],
+  "limitations": [
+    "Acoustic pauses measured the mixed soundtrack, not an isolated narrator.",
+    "No claim of emotional voice evaluation or imitation.",
+    "No user recording or full channel transcript is included in this repository."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "projects-open-and-list-connection-regression",
+  "passed": true,
+  "scope": "ProjectsPanel real y apertura de su ProjectWorkflow en Chromium con respuestas HTTP de prueba controladas. Se cortaron los sockets GET al abrir una película y al refrescar la lista; después se restablecieron. No es una prueba del motor instalado ni de modelos neuronales.",
+  "browserChecksPassed": 9,
+  "checks": [
+    {
+      "name": "the project list loads saved projects without importing anything",
+      "passed": true
+    },
+    {
+      "name": "a dropped open GET shows Spanish reconnect guidance without Failed to fetch",
+      "passed": true
+    },
+    {
+      "name": "failed opening keeps the list and pauses actions instead of inventing an empty project state",
+      "passed": true
+    },
+    {
+      "name": "failed list refresh preserves every previously loaded project",
+      "passed": true
+    },
+    {
+      "name": "reconnecting reads the list with GET and never automatically reimports or opens a project",
+      "passed": true
+    },
+    {
+      "name": "an explicit open after reconnection reaches the real saved ProjectWorkflow",
+      "passed": true
+    },
+    {
+      "name": "an initial failed list read does not falsely say there are no saved projects",
+      "passed": true
+    },
+    {
+      "name": "initial connection recovery restores the same saved list using GET only",
+      "passed": true
+    },
+    {
+      "name": "project recovery screen fits mobile width",
+      "passed": true
+    }
+  ],
+  "apiMethodsObserved": [
+    "GET"
+  ],
+  "importPostRequests": 0,
+  "retainedProjectCount": 2,
+  "desktopViewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobileViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sourceSha256": {
+    "client/src/ProjectsPanel.tsx": "7c46855e4945511bec39e4de3e6e67991efc29e496ed5410faec9a9b98cde7fe",
+    "client/src/local-connection.ts": "fa518f7658110ef4a26a1f163b72878ecce9ac0ae91557e47d51828f0ce3e07b"
+  },
+  "limitations": [
+    "Los proyectos y las respuestas GET son fixtures; la conservación de archivos en disco corresponde a las pruebas del backend.",
+    "No se probó una importación ni se reenviaron peticiones POST.",
+    "La apertura recuperada se hizo mediante un nuevo clic explícito del usuario."
+  ]
+}

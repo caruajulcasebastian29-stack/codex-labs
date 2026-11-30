@@ -1,0 +1,63 @@
+{
+  "version": "0.9.2",
+  "checks": [
+    {
+      "name": "script exposes all three phrase bindings and original scene preview buttons",
+      "passed": true
+    },
+    {
+      "name": "copy guide preserves current script for adding or correcting its visual map",
+      "passed": true
+    },
+    {
+      "name": "optional local visual review is available without replacing the copy step",
+      "passed": true
+    },
+    {
+      "name": "montage identifies measured phrase map without claiming visual meaning is confirmed",
+      "passed": true
+    },
+    {
+      "name": "preview waits for both seeks and plays red scene with narration clock",
+      "passed": true,
+      "details": {
+        "video": 10.0253,
+        "audio": 0.016924,
+        "drift": 0.008375999999999655,
+        "videoPlaying": true,
+        "audioPlaying": true
+      }
+    },
+    {
+      "name": "preview stops audio and image at the selected cut boundary",
+      "passed": true
+    },
+    {
+      "name": "leaving montage stops hidden audio and video together",
+      "passed": true
+    },
+    {
+      "name": "mobile phrase review has no horizontal overflow",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "validation/phrase-sync-desktop-0.9.2.png",
+    "validation/phrase-sync-mobile-0.9.2.png"
+  ],
+  "scope": "Actual browser + project/import + script validation/review + montage APIs and paired playback. Synthetic source colors and tone WAV; not evidence of film semantic comprehension or voice quality.",
+  "passed": true,
+  "sourceHashes": {
+    "client/src/SynchronizedClipPreview.tsx": "231b2e90b506a8f1b812a3115cda8807f86768be2a24fd85950aa0d92899929f",
+    "client/src/MontagePanel.tsx": "acc1e9072a7071a09aa0369112db0a9b528cecbd4fa1999698bc9b4a021d519f",
+    "client/src/ProjectWorkflow.tsx": "e76934794b6dfebc9b450f03a9f8444d5677757fde33206e9c5322e569acf97d",
+    "client/src/ScriptReviewPanel.tsx": "36063c7082d3b2c4c604b9321e192704e33c9ad0d9cddcf45ce06ed9dd3d73be",
+    "client/src/ScriptExchangePanel.tsx": "6d49f203855f2b9910b00cb273b4b705d1f52a4fee80080682646494e8df2b1a",
+    "client/src/VisionPanel.tsx": "16924ded3961c821e6fac3f3f8e89c52a36cb3a0b12026b2567c66ef9f1b94cd",
+    "server/src/script-exchange.ts": "a453bfa1e2e67a65ce57225aed5e10b56f93724ca81c8aa9f049b3abe4da3404",
+    "server/src/visual-bindings.ts": "6eb4b24056e48398edb8408e3acc0f8cdd88438088bac6a917979fc3d29b6e45",
+    "server/src/voices.ts": "30d67ba9360a218b013b64639a1f5ec4b264e835fc059abf60848c5070af34c6",
+    "server/src/montage.ts": "796765754d6f2fb9230ce7622245c161263e16d52617f586a7cf9e95d216ac0f",
+    "server/src/app.ts": "e6caaf73a934664d8f416e9be1ceab1086dd4163a3bcdc7450fa73e55629eb58"
+  }
+}

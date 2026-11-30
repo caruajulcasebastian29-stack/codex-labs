@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-08",
+  "observedWindowsRun": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42557020192",
+  "observed": "One focused script test returned interrupted while expecting a finished draft. Terminal save errors were silently swallowed; queries could also return inconsistent job/result snapshots.",
+  "deterministicReproBefore": {
+    "status": "interrupted",
+    "result": null,
+    "currentStatus": "completed"
+  },
+  "deterministicReproAfter": {
+    "status": "completed",
+    "fullResultPresent": true,
+    "currentStatus": "completed"
+  },
+  "fix": [
+    "Per-project job generation counter and active identity guard over all awaited state reads",
+    "Explicit in-memory failure on terminal-state save error",
+    "Preserve published/current/manual script bytes and reset fallback only on successful new start"
+  ],
+  "tests": {
+    "publicationCases": 5,
+    "targetedTestsPassed": 43,
+    "typecheckPassed": true
+  },
+  "newWindowsValidation": "pending"
+}

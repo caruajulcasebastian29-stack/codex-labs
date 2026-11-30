@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.7",
+  "kind": "windows-test-scheduling-fix",
+  "failedWindowsRun": 45529103960,
+  "windowsTestsBeforeFix": {
+    "passed": 838,
+    "failed": 2,
+    "skipped": 9
+  },
+  "productionCodeChanged": false,
+  "checksPreserved": [
+    "Exact running/voice/voice-model durable state is awaited, not skipped.",
+    "Shutdown is awaited before removing fixture files.",
+    "Timeout stays150ms; test controls setTimeout clock only, observes no settlement at149ms, ETIMEDOUT at150ms and closure of an actual native TCP connection."
+  ],
+  "targetedTestsPassed": 23,
+  "typecheck": "passed"
+}

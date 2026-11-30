@@ -1,0 +1,27 @@
+{
+  "duration": 11.494645833333333,
+  "segments": [
+    {
+      "id": "a",
+      "text": "Al llegar al puente, Ana encuentra el camino cerrado. Entonces escucha una advertencia que cambia sus planes.",
+      "voice": "es_ES-davefx-medium~0",
+      "sourceStart": 20,
+      "sourceEnd": 25,
+      "cacheKey": "953557c3e32b89a6bd8ceb77773cf7d426f6a7d64e2072c22681c4a1262b1405",
+      "samples": 291754,
+      "start": 0,
+      "end": 6.078208333333333
+    },
+    {
+      "id": "b",
+      "text": "Decide regresar al pueblo. Antes de irse, guarda la carta para descubrir quién la dejó allí.",
+      "voice": "es_ES-davefx-medium~0",
+      "sourceStart": 40,
+      "sourceEnd": 48,
+      "cacheKey": "3897a86e89c478650d5a66301b5cac2d8c2b7e01aabf09b1aa336d325f619076",
+      "samples": 259989,
+      "start": 6.078208333333333,
+      "end": 11.494645833333333
+    }
+  ]
+}

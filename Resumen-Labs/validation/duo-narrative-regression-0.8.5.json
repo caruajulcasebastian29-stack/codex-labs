@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-08",
+  "priorTechnicalPilot": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42520267562",
+  "priorTechnicalPassDidNotProveNarrativeQuality": true,
+  "observedDefects": [
+    "Presenter stage directions inside spoken text",
+    "Repeated full sentences across turns",
+    "Unsupported film staging, including a smiling porter"
+  ],
+  "actualBadFragments": [
+    "Gato con Botas se queda mirando, sorprendido.",
+    "El portero sonríe, contento por la aceptación de Nora."
+  ],
+  "changes": [
+    "Direct-spoken-word system instruction and separate original teaching examples",
+    "Bounded rewrite for presenter-direction and repeated-sentence patterns",
+    "Retain complete unsuccessful draft and its warnings without polluting humor memory"
+  ],
+  "newRealModelPilot": "pending",
+  "humanComedyEvaluationCertified": false,
+  "continuousFullMovieUnderstandingValidated": false
+}

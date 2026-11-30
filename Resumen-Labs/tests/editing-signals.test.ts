@@ -1,0 +1,7 @@
+import {it,expect} from 'vitest';
+import {EditingSignalReader,intervalCoverage} from '../server/src/editing-signals';
+import {selectCuts} from '../server/src/cut-selection';
+import type {AnalysisResult} from '../shared/src/types';
+it('keeps scene changes separate from black/silence frame headers and closes EOF intervals',()=>{const reader=new EditingSignalReader(20,true);['frame:0 pts:0 pts_time:0','lavfi.black_start=0','frame:1 pts:0 pts_time:2','lavfi.black_end=2','frame:2 pts:0 pts_time:3','lavfi.silence_start=3','frame:3 pts:0 pts_time:5','resumen.cut=1','lavfi.silence_end=6','lavfi.black_start=18','lavfi.silence_start=19','lavfi.scene_score=NaN'].forEach(l=>reader.line(l));expect(reader.cuts).toEqual([5]);expect(reader.finish()).toMatchObject({black:[{start:0,end:2},{start:18,end:20}],silence:[{start:3,end:6},{start:19,end:20}],audioAvailable:true});expect(reader.finish().black).toHaveLength(2);});
+it('does not double-count overlapping measurements',()=>{expect(intervalCoverage([{start:2,end:6},{start:1,end:4},{start:7,end:10}],0,8)).toBe(6);});
+it('prefers an equally long dialogue-backed range with less black/silence',()=>{const a={shots:[{id:'a',start:0,end:60},{id:'b',start:60,end:120}],transcript:[],editingSignals:{version:1,method:'ffmpeg-filters',audioAvailable:true,black:[{start:0,end:30}],silence:[{start:0,end:30}],blackPixelThreshold:.1,silenceDb:-35}} as unknown as AnalysisResult;const cuts=selectCuts(a,120,30);expect(cuts[0].start).toBe(60);expect(cuts[0].end).toBe(90);expect(cuts[0].reason).toContain('FFmpeg');});

@@ -1,0 +1,93 @@
+{
+  "fixture": {
+    "id": "88e631b7-eb7c-401e-8e78-e76a6f1654f2",
+    "emptyId": "17497638-ae0d-43c3-b0ef-10633dc0b54e",
+    "count": 1350
+  },
+  "checks": [
+    {
+      "name": "complete block loads automatically before the paginated analysis",
+      "passed": true,
+      "details": {
+        "length": 284665,
+        "same": true,
+        "first": true,
+        "last": true,
+        "position": true,
+        "count": "1,350 diálogos · 284,665 caracteres · bloque completo sin paginación"
+      }
+    },
+    {
+      "name": "select-all selects every character",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "start": 0,
+        "end": 284665,
+        "length": 284665
+      }
+    },
+    {
+      "name": "one click copies the full block to the real clipboard",
+      "passed": true,
+      "details": {
+        "length": 284665,
+        "same": true
+      }
+    },
+    {
+      "name": "blocked clipboard leaves the entire block focused and selected",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "start": 0,
+        "end": 284665,
+        "length": 284665
+      }
+    },
+    {
+      "name": "TXT downloads the same full block",
+      "passed": true,
+      "details": {
+        "ok": true,
+        "attachment": "attachment; filename=\"dialogos-para-guion.txt\"",
+        "same": true,
+        "length": 284665
+      }
+    },
+    {
+      "name": "invalid long AI response is retained and leaves the saved script intact",
+      "passed": true
+    },
+    {
+      "name": "AI response imports through the UI without the local writer",
+      "passed": true
+    },
+    {
+      "name": "copy refreshes the script revision after an imported script",
+      "passed": true
+    },
+    {
+      "name": "analysis corrections refresh the complete block automatically",
+      "passed": true
+    },
+    {
+      "name": "mobile layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "empty projects show the section and explain how to unlock it",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "version": "0.8.10",
+  "date": "2026-11-15",
+  "browser": "Chromium headless",
+  "scope": "Isolated technical project with 1350 synthetic dialogue entries. Actual compiled UI, local API, real clipboard, blocked-clipboard selection, complete TXT, invalid long response retention and a manually constructed valid script round trip. No speech transcription, external AI generation or movie-quality evaluation.",
+  "productionFileSha256": {
+    "Resumen-Labs/client/src/AnalysisPanel.tsx": "625db1e694f8527545a8f1c87294198e4c8fc74a6265337830b110d2c7e3e8f6",
+    "Resumen-Labs/client/src/ScriptExchangePanel.tsx": "54a3b6a9f8699f13153b7207f51d3570788127550295c660b07021c26f8db1c9",
+    "Resumen-Labs/client/src/style.css": "6c89a333b2cc6bd9688f92f4b27d4af5e5c7291afb789ac7d32a7ebd32a04031"
+  }
+}

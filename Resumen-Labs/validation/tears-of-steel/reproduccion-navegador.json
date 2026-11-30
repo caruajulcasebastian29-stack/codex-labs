@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "browser": "Chromium",
+  "file": "Resumen-Labs-Tears-of-Steel-muestra-revisada.mp4",
+  "duration": 86.9,
+  "width": 1280,
+  "height": 720,
+  "readyState": 4,
+  "error": null,
+  "playbackAdvanced": true,
+  "errors": [],
+  "humanListeningPerformed": false,
+  "seekChecksSeconds": [
+    16,
+    60,
+    82
+  ],
+  "sampledFramesReviewedBy": "assistant",
+  "fullFfmpegDecodePassed": true
+}

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-private-application-update",
+  "success": true,
+  "windowsExecutionVerified": true,
+  "privateUpdateVerified": true,
+  "dataPreserved": true,
+  "missingWorkerRepairVerified": true,
+  "missingVerifierRepairVerified": true,
+  "missingLauncherRepairVerified": true,
+  "missingLauncherColdRepairVerified": true,
+  "missingLauncherRunningRepairVerified": true,
+  "staleRegistrationRecoveryVerified": true,
+  "alreadyCurrentVerified": true,
+  "runtimeReinstallationPerformed": false,
+  "aiInferencePerformed": false,
+  "realModelsVerified": false,
+  "narrativeQualityVerified": false,
+  "validationScope": "Actual Windows 0.8.0 to signed private 0.8.1 application updates: intact installation, missing worker, missing worker plus verifier with stale registration, missing launcher plus worker with the engine stopped or running, and an already-current rerun. Preserves manual material and eight synthetic checkpoint files. No model download, AI inference, full-film resume or narrative-quality evaluation is repeated. Normal Welcome/Finish interaction is also exercised through Windows UIAutomation using a renamed executable with spaces and a download suffix.",
+  "startedAt": "2026-11-08T01:06:06.3122993Z",
+  "checks": [
+    {
+      "status": "passed",
+      "name": "Real Windows and pinned verified base installer",
+      "elapsedMs": 2109
+    },
+    {
+      "status": "passed",
+      "name": "Strict discovery accepts an ordinary nested file with native directory parents",
+      "elapsedMs": 128
+    },
+    {
+      "status": "passed",
+      "name": "Install and start the previously verified 0.8.0 application",
+      "elapsedMs": 14836
+    },
+    {
+      "status": "passed",
+      "name": "Seed manual edits and eight interrupted checkpoint preservation fixtures",
+      "elapsedMs": 437
+    },
+    {
+      "status": "passed",
+      "name": "Apply the actual signed private updater executable",
+      "elapsedMs": 12280
+    },
+    {
+      "status": "passed",
+      "name": "Projects, manual edits, checkpoints and installed runtimes retain their exact bytes",
+      "elapsedMs": 674
+    },
+    {
+      "status": "passed",
+      "name": "Updated interface and private-file update API are available",
+      "elapsedMs": 116
+    },
+    {
+      "status": "passed",
+      "name": "Private import rejects an invalid local bundle without changing the application",
+      "elapsedMs": 135
+    },
+    {
+      "status": "passed",
+      "name": "Repair regression: missing-worker",
+      "elapsedMs": 25242
+    },
+    {
+      "status": "passed",
+      "name": "Repair regression: missing-worker-and-verifier-stale-registration",
+      "elapsedMs": 30837
+    },
+    {
+      "status": "passed",
+      "name": "Repair regression: missing-launcher-and-worker-engine-stopped",
+      "elapsedMs": 37810
+    },
+    {
+      "status": "passed",
+      "name": "Repair regression: missing-launcher-and-worker-engine-running",
+      "elapsedMs": 23279
+    },
+    {
+      "status": "passed",
+      "name": "Repair regression: normal-gui-renamed-cold-missing-launcher-and-worker",
+      "elapsedMs": 30209
+    },
+    {
+      "status": "passed",
+      "name": "Already-current private correction succeeds without replacing the engine or code",
+      "elapsedMs": 4642
+    },
+    {
+      "status": "passed",
+      "name": "A failed tray dependency keeps the same ready engine alive and acknowledges normal shutdown",
+      "elapsedMs": 9079
+    }
+  ],
+  "scenarios": [
+    {
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "status": "passed",
+      "id": "intact-existing-installation",
+      "toVersion": "0.8.1",
+      "fromVersion": "0.8.0"
+    },
+    {
+      "staleRegistrationKeys": {},
+      "restoredWorkerSha256": {
+        "launch.ps1": "786bf120571230f9f946f4241520625556fe2d5ac3b8f17b1c9a4c7da1b129b4",
+        "apply-update.ps1": "f0b9a64ea7cf2d233a4033f1d469876a43ca2aadd9d7d3f3a1ef2d58ecc20804",
+        "update-tools.mjs": "b3f5d348bc3a69de7408b0b0f54e880fd55a82e8a5d2f419f73ff949ad8972c7"
+      },
+      "id": "missing-worker",
+      "engineInitiallyRunning": true,
+      "fromVersion": "0.8.0",
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "inheritedDataDirectoryForColdStart": false,
+      "missingFiles": [
+        "apply-update.ps1"
+      ],
+      "normalGui": false,
+      "status": "passed",
+      "staleRegistry": false,
+      "toVersion": "0.8.1"
+    },
+    {
+      "staleRegistrationKeys": [
+        "uninstall-32",
+        "uninstall-64",
+        "protocol-32",
+        "protocol-64"
+      ],
+      "restoredWorkerSha256": {
+        "launch.ps1": "e15fd0d988e542a821524aa976a22b84b725bfa053a04bbfb656bcb4f56b9592",
+        "apply-update.ps1": "f0b9a64ea7cf2d233a4033f1d469876a43ca2aadd9d7d3f3a1ef2d58ecc20804",
+        "update-tools.mjs": "b3f5d348bc3a69de7408b0b0f54e880fd55a82e8a5d2f419f73ff949ad8972c7"
+      },
+      "id": "missing-worker-and-verifier-stale-registration",
+      "engineInitiallyRunning": true,
+      "fromVersion": "0.8.0",
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "inheritedDataDirectoryForColdStart": false,
+      "missingFiles": [
+        "apply-update.ps1",
+        "update-tools.mjs"
+      ],
+      "normalGui": false,
+      "status": "passed",
+      "staleRegistry": true,
+      "toVersion": "0.8.1"
+    },
+    {
+      "staleRegistrationKeys": {},
+      "restoredWorkerSha256": {
+        "launch.ps1": "e15fd0d988e542a821524aa976a22b84b725bfa053a04bbfb656bcb4f56b9592",
+        "apply-update.ps1": "f0b9a64ea7cf2d233a4033f1d469876a43ca2aadd9d7d3f3a1ef2d58ecc20804",
+        "update-tools.mjs": "b3f5d348bc3a69de7408b0b0f54e880fd55a82e8a5d2f419f73ff949ad8972c7"
+      },
+      "id": "missing-launcher-and-worker-engine-stopped",
+      "engineInitiallyRunning": false,
+      "fromVersion": "0.8.0",
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "inheritedDataDirectoryForColdStart": true,
+      "missingFiles": [
+        "launch.ps1",
+        "apply-update.ps1"
+      ],
+      "normalGui": false,
+      "status": "passed",
+      "staleRegistry": false,
+      "toVersion": "0.8.1"
+    },
+    {
+      "staleRegistrationKeys": {},
+      "restoredWorkerSha256": {
+        "launch.ps1": "e15fd0d988e542a821524aa976a22b84b725bfa053a04bbfb656bcb4f56b9592",
+        "apply-update.ps1": "f0b9a64ea7cf2d233a4033f1d469876a43ca2aadd9d7d3f3a1ef2d58ecc20804",
+        "update-tools.mjs": "b3f5d348bc3a69de7408b0b0f54e880fd55a82e8a5d2f419f73ff949ad8972c7"
+      },
+      "id": "missing-launcher-and-worker-engine-running",
+      "engineInitiallyRunning": true,
+      "fromVersion": "0.8.0",
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "inheritedDataDirectoryForColdStart": false,
+      "missingFiles": [
+        "launch.ps1",
+        "apply-update.ps1"
+      ],
+      "normalGui": false,
+      "status": "passed",
+      "staleRegistry": false,
+      "toVersion": "0.8.1"
+    },
+    {
+      "staleRegistrationKeys": {},
+      "restoredWorkerSha256": {
+        "launch.ps1": "e15fd0d988e542a821524aa976a22b84b725bfa053a04bbfb656bcb4f56b9592",
+        "apply-update.ps1": "f0b9a64ea7cf2d233a4033f1d469876a43ca2aadd9d7d3f3a1ef2d58ecc20804",
+        "update-tools.mjs": "b3f5d348bc3a69de7408b0b0f54e880fd55a82e8a5d2f419f73ff949ad8972c7"
+      },
+      "id": "normal-gui-renamed-cold-missing-launcher-and-worker",
+      "engineInitiallyRunning": false,
+      "fromVersion": "0.8.0",
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "inheritedDataDirectoryForColdStart": true,
+      "missingFiles": [
+        "launch.ps1",
+        "apply-update.ps1"
+      ],
+      "normalGui": true,
+      "status": "passed",
+      "staleRegistry": false,
+      "toVersion": "0.8.1"
+    },
+    {
+      "id": "already-current",
+      "engineRestarted": false,
+      "fromVersion": "0.8.1",
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "status": "passed",
+      "toVersion": "0.8.1"
+    },
+    {
+      "id": "external-tray-dependency-failure",
+      "stableSeconds": 3,
+      "fault": "External parent function throws when production launcher requests System.Windows.Forms",
+      "normalShutdownAcknowledged": true,
+      "artifactSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+      "status": "passed",
+      "readyEnginePreserved": true
+    }
+  ],
+  "normalGuiColdRepairVerified": true,
+  "guiWelcomeAndFinishVerified": true,
+  "guiRenamedExecutableVerified": true,
+  "guiNoErrorDialog": true,
+  "trayFailureRecoveryVerified": true,
+  "launcherRefreshBackupVerified": true,
+  "manualLauncherPreservedVerified": true,
+  "baseInstallerSha256": "a4ecff4b619a114e488f2d86438a5499c5b3387bc4b6da7808a907257b60aadf",
+  "updateInstallerSha256": "bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85",
+  "bundleSha256": "78d96d24c916acc298d923798e03cc39cd1a5221b0c604adaaf6fa758eeebcca",
+  "updateInstallerBytes": 723000,
+  "wrapperRevision": 5,
+  "repairFileSha256": {
+    "launch.ps1": "e15fd0d988e542a821524aa976a22b84b725bfa053a04bbfb656bcb4f56b9592",
+    "apply-update.ps1": "f0b9a64ea7cf2d233a4033f1d469876a43ca2aadd9d7d3f3a1ef2d58ecc20804",
+    "update-tools.mjs": "b3f5d348bc3a69de7408b0b0f54e880fd55a82e8a5d2f419f73ff949ad8972c7"
+  },
+  "ordinaryPathDiscoveryVerified": true,
+  "updatedVersion": "0.8.1",
+  "preservedCheckpointFiles": 8,
+  "distribution": "private-file",
+  "invalidPrivateImportRejected": true,
+  "guiDownloadBasename": "Resumen Labs Actualizar (1).exe",
+  "guiOwnerSessionId": 2,
+  "guiHostPowerShellVersion": "5.1.26100.33648",
+  "guiProcessId": 6708,
+  "guiArguments": "/PORT=3731",
+  "guiInteraction": [
+    {
+      "phase": "welcome-next",
+      "automationId": "1",
+      "at": "2026-11-08T01:08:43.1256106Z",
+      "button": "Instalar"
+    },
+    {
+      "phase": "finish",
+      "automationId": "1",
+      "at": "2026-11-08T01:09:02.0336972Z",
+      "button": "Terminar"
+    }
+  ],
+  "guiWindowTitle": "Corrección privada de Resumen Labs",
+  "guiLastWindowText": "< Atrás | Terminar | Cancelar | Actualización completada | El motor ha comprobado la nueva versión y abrirá el estudio local.\r\n\r\nSe han conservado tus modelos, herramientas y proyectos.",
+  "guiNSISExitCode": 0,
+  "trayFailureWarningLogged": true,
+  "trayFailureStableServerPid": 5124,
+  "finishedAt": "2026-11-08T01:09:19.8331826Z",
+  "elapsedMs": 192771,
+  "sourceCommit": "7cf43e73e29f09419d9ab26e2b3abe654f9382de",
+  "workflowUrl": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42432673618",
+  "workflowSteps": {
+    "smoke": "success",
+    "node": "success",
+    "catalog": "success",
+    "dependencies": "success",
+    "base": "success",
+    "nsis": "success",
+    "build": "success"
+  },
+  "updatePublished": true
+}

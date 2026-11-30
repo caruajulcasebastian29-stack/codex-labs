@@ -1,0 +1,10 @@
+{
+  "originalAsrSegments": 47,
+  "importedSubtitleCues": 76,
+  "originalAnalysisBackupExact": true,
+  "shotsUnchanged": true,
+  "criticalAsrOmission": "Memory overwrite completion at 538–539 seconds, plus preceding reconciliation dialogue.",
+  "newEvidence": "Official hosted Spanish subtitles, imported through the browser.",
+  "asrAccuracyFixed": false,
+  "fallbackSourceVerified": true
+}

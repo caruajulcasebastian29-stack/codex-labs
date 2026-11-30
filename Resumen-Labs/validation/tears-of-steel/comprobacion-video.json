@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "file": "Resumen-Labs-Tears-of-Steel-muestra-revisada.mp4",
+  "bytes": 18725719,
+  "sha256": "eb731194419144de831ff414f2b505d47044ea50486445f4efd7badd23ce43e1",
+  "duration": 86.9,
+  "narrationDuration": 76.88839583333333,
+  "creditsSeconds": 10,
+  "frames": 2607,
+  "width": 1280,
+  "height": 720,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "postProcessing": "Speaker labels and attribution card added with FFmpeg. Audio from the exact verified Piper WAV plus silent credit padding. The application MP4 is retained separately."
+}

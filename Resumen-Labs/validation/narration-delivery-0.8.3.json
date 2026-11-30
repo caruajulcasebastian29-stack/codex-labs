@@ -1,0 +1,65 @@
+{
+  "success": true,
+  "sourceCommit": "fefd5b0fe0475d46bf26fb2d6b859c901d0ac99f",
+  "workflowUrl": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42493890569",
+  "updatedVersion": "0.8.3",
+  "windowsExecutionVerified": true,
+  "dataPreserved": true,
+  "transcriberUnchanged": true,
+  "preservedCheckpointFiles": 4,
+  "targetedTestsVerified": true,
+  "voiceSynthesisVerified": true,
+  "previewPreservesNarration": true,
+  "distinctVoicesPrepared": 2,
+  "samples": [
+    {
+      "sampleRate": 48000,
+      "filename": "Narracion-0.8.3-cuentacuentos.wav",
+      "channels": 1,
+      "rmsPeakDb": -16.385642,
+      "text": "Lucía abre la carta. Al otro lado del puente, una luz le indica el camino. ¿Quién la dejó allí?",
+      "voice": "es_ES-davefx-medium~0",
+      "codec": "pcm_s16le",
+      "bytes": 567278,
+      "duration": 5.908333333333333,
+      "delivery": "storyteller",
+      "sha256": "df0134a9e54dd1d2677c75e8631960637f1ca4c54ea757d8c0b9d5b16f7502b3"
+    },
+    {
+      "sampleRate": 48000,
+      "filename": "Narracion-0.8.3-comedia.wav",
+      "channels": 1,
+      "rmsPeakDb": -14.319954,
+      "text": "Bruno llega con un plan perfecto. Solo olvida una cosa: la llave sigue dentro.",
+      "voice": "es_AR-daniela-high~0",
+      "codec": "pcm_s16le",
+      "bytes": 413146,
+      "duration": 4.302791666666667,
+      "delivery": "comedy",
+      "sha256": "60d7e3c045f588f38ed6a793c1f8d1161352c56782a104241b219815e078906b"
+    }
+  ],
+  "voicePreparation": [
+    {
+      "voice": "es_ES-davefx-medium",
+      "success": true,
+      "elapsedMs": 41622
+    },
+    {
+      "voice": "es_AR-daniela-high",
+      "success": true,
+      "elapsedMs": 17418
+    }
+  ],
+  "patchInstallerSha256": "68f4eaf0d31ba4a5ccbcab5d050b215b719605158cdb34c94d8efbe8746daaf8",
+  "patchInstallerBytes": 755043,
+  "humanListeningPerformed": false,
+  "narrativeQualityVerified": false,
+  "deliveryCommit": "f63521f292b9b739517b40501fc79599faa454c8",
+  "localTests": {
+    "passed": 355,
+    "skipped": 3,
+    "failed": 0,
+    "buildPassed": true
+  }
+}

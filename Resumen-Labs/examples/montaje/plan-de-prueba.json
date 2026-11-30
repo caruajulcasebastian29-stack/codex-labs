@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "revision": "7de1508c-5648-49be-88b2-ae951537053f",
+  "voiceRunId": "2856135a-ae80-414c-b730-813986300e62",
+  "createdAt": "2026-10-31T04:43:53.413Z",
+  "reviewedAt": "2026-10-31T04:43:53.414Z",
+  "settings": {
+    "format": "youtube",
+    "resolution": "720",
+    "fit": "contain"
+  },
+  "clips": [
+    {
+      "id": "clip-1",
+      "paragraphId": "a",
+      "text": "Al llegar al puente, Ana encuentra el camino cerrado. Entonces escucha una advertencia que cambia sus planes.",
+      "sourceStart": 20,
+      "frameStart": 0,
+      "frames": 91,
+      "evidenceStart": 20,
+      "evidenceEnd": 25
+    },
+    {
+      "id": "clip-2",
+      "paragraphId": "a",
+      "text": "Al llegar al puente, Ana encuentra el camino cerrado. Entonces escucha una advertencia que cambia sus planes.",
+      "sourceStart": 23.03333333333333,
+      "frameStart": 91,
+      "frames": 91,
+      "evidenceStart": 20,
+      "evidenceEnd": 25
+    },
+    {
+      "id": "clip-3",
+      "paragraphId": "b",
+      "text": "Decide regresar al pueblo. Antes de irse, guarda la carta para descubrir quién la dejó allí.",
+      "sourceStart": 40,
+      "frameStart": 182,
+      "frames": 82,
+      "evidenceStart": 40,
+      "evidenceEnd": 48
+    },
+    {
+      "id": "clip-4",
+      "paragraphId": "b",
+      "text": "Decide regresar al pueblo. Antes de irse, guarda la carta para descubrir quién la dejó allí.",
+      "sourceStart": 42.733333333333334,
+      "frameStart": 264,
+      "frames": 81,
+      "evidenceStart": 40,
+      "evidenceEnd": 48
+    }
+  ],
+  "duration": 11.494645833333333,
+  "totalFrames": 345
+}

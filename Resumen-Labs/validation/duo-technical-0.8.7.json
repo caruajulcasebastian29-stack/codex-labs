@@ -1,0 +1,28 @@
+{
+  "version": "0.8.7",
+  "date": "2026-11-08",
+  "sourceCommit": "17d79fc7b6e323793281dd513bbb45094260dade",
+  "buildPassed": true,
+  "coreRegression": {
+    "version": "0.8.6",
+    "passed": 463,
+    "failed": 0,
+    "skipped": 3
+  },
+  "latestInstructionTests": {
+    "passed": 75,
+    "failed": 0
+  },
+  "preservedSoftwareFunctions": [
+    "script history and manual edits",
+    "reversible literal cleanup",
+    "script state concurrency and persistence checks",
+    "distinct local cast voices",
+    "real FFmpeg pause/resume and optional 2D PNG stage"
+  ],
+  "realOllamaPilot": "pending-windows-validation",
+  "humanListeningPerformed": false,
+  "humorOrFullFilmQualityCertified": false,
+  "officialActorVoicesCloned": false,
+  "lipSyncImplemented": false
+}

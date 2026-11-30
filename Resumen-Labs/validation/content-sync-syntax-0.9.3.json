@@ -1,0 +1,146 @@
+{
+  "success": true,
+  "kind": "actual-local-spanish-dependency-parser",
+  "createdAt": "2026-11-17T06:56:09.956Z",
+  "method": "spacy-spanish-dependencies",
+  "spacy": "3.8.7",
+  "model": "es_core_news_sm",
+  "modelVersion": "3.8.0",
+  "modelWheelSha256": "e451a83d6df79b87e9eed0cb553f03e99e36a3bab18a7b79f0dcfd1fdf875e12",
+  "platform": "linux",
+  "elapsedMs": 13281,
+  "sources": {
+    "server/src/spanish-syntax.ts": "8c1690e65707d79ce0137b5034c7210348189009938b8737460b2d18ee0d3d6b",
+    "server/python/segment_spanish.py": "a09cf50e8a4bf099155e967c15c7f6d8a76224d1e1028607c22bf54662c29171",
+    "server/python/requirements-syntax-windows.lock": "c2cca80c74cadb72b89646b4d24efa8e9e46bffa07fd8309121b08c310552515",
+    "server/src/local-nlp.ts": "3d267cb1ca0bfbebee93b49786b87acd51c1b6c57a35a7cc8ae2f5ef5ca6118c"
+  },
+  "checks": [
+    {
+      "text": "Una mujer mira su brazo robótico. Después se aleja del hombre.",
+      "expected": [
+        "Una mujer mira su brazo robótico.",
+        "Después se aleja del hombre."
+      ],
+      "actual": [
+        "Una mujer mira su brazo robótico.",
+        "Después se aleja del hombre."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Una mujer mira su brazo robótico y después se aleja del hombre.",
+      "expected": [
+        "Una mujer mira su brazo robótico",
+        "y después se aleja del hombre."
+      ],
+      "actual": [
+        "Una mujer mira su brazo robótico",
+        "y después se aleja del hombre."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Una mujer lleva una mochila roja y azul.",
+      "expected": [
+        "Una mujer lleva una mochila roja y azul."
+      ],
+      "actual": [
+        "Una mujer lleva una mochila roja y azul."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Un hombre y una mujer miran la puerta.",
+      "expected": [
+        "Un hombre y una mujer miran la puerta."
+      ],
+      "actual": [
+        "Un hombre y una mujer miran la puerta."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Quiere ir al espacio, pero ella le muestra el brazo y terminan discutiendo.",
+      "expected": [
+        "Quiere ir al espacio,",
+        "pero ella le muestra el brazo",
+        "y terminan discutiendo."
+      ],
+      "actual": [
+        "Quiere ir al espacio,",
+        "pero ella le muestra el brazo",
+        "y terminan discutiendo."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Cuando entra, ve al hombre y se esconde.",
+      "expected": [
+        "Cuando entra,",
+        "ve al hombre",
+        "y se esconde."
+      ],
+      "actual": [
+        "Cuando entra,",
+        "ve al hombre",
+        "y se esconde."
+      ],
+      "passed": true
+    },
+    {
+      "text": "El hombre que lleva abrigo corre.",
+      "expected": [
+        "El hombre que lleva abrigo corre."
+      ],
+      "actual": [
+        "El hombre que lleva abrigo corre."
+      ],
+      "passed": true
+    },
+    {
+      "text": "El Dr. Pérez entra. Después sale.",
+      "expected": [
+        "El Dr. Pérez entra.",
+        "Después sale."
+      ],
+      "actual": [
+        "El Dr. Pérez entra.",
+        "Después sale."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Él abre la puerta roja y azul y después sale.",
+      "expected": [
+        "Él abre la puerta roja y azul",
+        "y después sale."
+      ],
+      "actual": [
+        "Él abre la puerta roja y azul",
+        "y después sale."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Se ve un cerebro sobre una bandeja.",
+      "expected": [
+        "Se ve un cerebro sobre una bandeja."
+      ],
+      "actual": [
+        "Se ve un cerebro sobre una bandeja."
+      ],
+      "passed": true
+    }
+  ],
+  "scope": "Actual CPU parser through the production Node/Python process protocol. Exact original words and action grouping across ten Spanish cases. This is not Windows installation, audio timing, visual meaning or whole-film comprehension evidence.",
+  "windowsDependencyResolution": {
+    "success": true,
+    "execution": "pip dry-run with Windows environment markers and cp312/win_amd64 wheels; not a Windows installation",
+    "requireHashes": true,
+    "onlyBinary": true,
+    "requirementsSha256": "c2cca80c74cadb72b89646b4d24efa8e9e46bffa07fd8309121b08c310552515",
+    "packages": 51,
+    "conditionalWindowsPackage": "colorama==0.4.6"
+  }
+}

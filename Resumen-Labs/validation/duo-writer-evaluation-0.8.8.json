@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-08",
+  "previousRealRun": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42559632605",
+  "observedWriter": "qwen2.5:3b",
+  "observedLine": "¡Qué desastre! Parece que Nora traía algo importante para cuando esté abierta.",
+  "sourceLimitation": "The supplied source says nothing about importance; technical success did not establish narrative quality.",
+  "action": "Add an optional known local qwen3:4b preparation path and evaluate actual output before recommending it.",
+  "compatibility": [
+    "Old root catalogs default missing writer field",
+    "Primary preparation and factual model recommendation retained",
+    "Existing projects/manual model choices kept",
+    "Non-thinking mode restricted to script-writing purposes for exact qwen3:4b",
+    "8k writer readiness probe; no deletion of stored sources to reduce memory"
+  ],
+  "paidApiRequired": false,
+  "modelDownloadedInCloudYet": false,
+  "writingQualityVerified": false,
+  "fullMovieValidated": false
+}

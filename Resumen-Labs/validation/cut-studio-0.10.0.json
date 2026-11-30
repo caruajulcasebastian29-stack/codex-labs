@@ -1,0 +1,74 @@
+{
+  "version": "0.10.0",
+  "product": "Structural cut studio, original audio and separate narration",
+  "user_authorized_scope": "Replace full-movie understanding with relevant cut proposals, dialogues, separate external-AI narration workflow, friendly interface; second finishing app planned separately.",
+  "preservation": "Existing journals, voices, WAV and projects retained; prior repository and CI commits integrated by fast-forward.",
+  "selection": "Timeline-distributed, dialogue coverage and scene-change heuristic; not semantic importance or complete plot comprehension.",
+  "verification": {
+    "focused_integrated_tests": 29,
+    "real_export_tests": 5,
+    "real_http_flow": {
+      "success": true,
+      "kind": "installed-cuts-flow",
+      "syntheticInput": true,
+      "scope": "Real installed HTTP import, structural cut proposal, edit, review, original audio/video export, separate script and dialogue timing. Synthetic media, no movie comprehension or narrative-quality claim.",
+      "realShotDetectionVerified": true,
+      "srtImportVerified": true,
+      "sourcePixelsVerified": true,
+      "sourceAudioToneVerified": true,
+      "originalAudioVerified": true,
+      "dialogueTimingVerified": true,
+      "separateNarrationVerified": true,
+      "videoSha256": "a27c107b16f30d8a58dce69985620fd7e5e71bfdd9c491b18bf2f134708a5af9",
+      "duration": 6
+    },
+    "browser": {
+      "desktop": true,
+      "mobile390": true,
+      "noOverflow": true,
+      "steps": [
+        "1Diálogos",
+        "2Elegir cortes",
+        "3Guion aparte",
+        "4Exportar"
+      ],
+      "retiredVisualFlowAbsent": true
+    },
+    "build": "passed",
+    "native_script_typecheck": "passed",
+    "full_suite": {
+      "passed": 849,
+      "failed": 9,
+      "skipped": 18,
+      "cause": "Nine legacy montage failures occurred while available disk was below required 2 GiB; includes secondary null-result/missing-cache errors.",
+      "recheck_after_browser_component_cache_cleanup": {
+        "passed": 31,
+        "skipped": 1,
+        "failed": 0,
+        "files": [
+          "montage.test.ts",
+          "montage-phrase-render.test.ts"
+        ]
+      }
+    },
+    "windows": "pending",
+    "payload_build": {
+      "passed": true,
+      "files": 23,
+      "scope": "Local package only; installer not yet validated in Windows."
+    }
+  },
+  "removed_from_main_flow": [
+    "Ollama scene understanding",
+    "Full-movie visual matching",
+    "Voice synthesis",
+    "Avatars"
+  ],
+  "not_claimed": [
+    "GPU transcription validation",
+    "PySceneDetect installation",
+    "Automatic best-scene semantic selection",
+    "YouTube training",
+    "New voice or second finishing application"
+  ]
+}

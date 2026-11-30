@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "name": "unmatched phrases prevent final approval",
+      "passed": true
+    },
+    {
+      "name": "polling preserves manually drafted story boundaries",
+      "passed": true
+    },
+    {
+      "name": "invalid story interval prevents starting study",
+      "passed": true
+    },
+    {
+      "name": "automatic model and film boundaries are omitted instead of guessed in request",
+      "passed": true,
+      "details": {
+        "suffix": "",
+        "body": {
+          "voiceRunId": "11111111-1111-4111-8111-111111111111"
+        }
+      }
+    },
+    {
+      "name": "force-study draft remains selected through polling",
+      "passed": true
+    },
+    {
+      "name": "force-study is explicit in the request and resets after successful start",
+      "passed": true,
+      "details": {
+        "suffix": "",
+        "body": {
+          "voiceRunId": "11111111-1111-4111-8111-111111111111",
+          "forceStudy": true
+        }
+      }
+    },
+    {
+      "name": "hiding the synchronization panel stops image and narration",
+      "passed": true
+    },
+    {
+      "name": "a phrase longer than its source window gets explicit hold notice and separate bounded playback",
+      "passed": true
+    },
+    {
+      "name": "credit-only windows do not appear as selectable story candidates",
+      "passed": true
+    },
+    {
+      "name": "choosing an indexed scene updates the match but does not auto-approve it",
+      "passed": true
+    },
+    {
+      "name": "all matched and individually reviewed phrases unlock global approval",
+      "passed": true
+    },
+    {
+      "name": "onReady fires only after approved global review",
+      "passed": true
+    },
+    {
+      "name": "polling approved data does not repeat onReady",
+      "passed": true
+    },
+    {
+      "name": "reopening restores persisted approval and emits onReady once",
+      "passed": true
+    },
+    {
+      "name": "opening alternatives restores readiness without repeating onReady for the same revision",
+      "passed": true
+    },
+    {
+      "name": "persisted approval is not accepted while a study is running",
+      "passed": true
+    },
+    {
+      "name": "readiness returns when the current approved result is available again",
+      "passed": true
+    },
+    {
+      "name": "manual selection is off by default",
+      "passed": true
+    },
+    {
+      "name": "manual selection sends the explicitly observed source point and remains pending review",
+      "passed": true,
+      "details": {
+        "suffix": "/phrases/first/choice",
+        "body": {
+          "revision": "00000000-0000-4000-8000-000000000005",
+          "windowId": "red",
+          "manualReview": true,
+          "sourceStart": 10.6
+        }
+      }
+    },
+    {
+      "name": "manual review is enabled only after listening to its selected preview",
+      "passed": true
+    },
+    {
+      "name": "playing another owned preview pauses narration instead of overlapping audio",
+      "passed": true
+    },
+    {
+      "name": "mobile review does not overflow horizontally",
+      "passed": true
+    }
+  ],
+  "scope": "Isolated actual React component and browser playback; controlled API responses, synthetic color source/tone WAV. Does not evaluate semantic model or real-film synchronization.",
+  "passed": true
+}

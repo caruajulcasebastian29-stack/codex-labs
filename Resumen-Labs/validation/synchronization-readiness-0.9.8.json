@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.8",
+  "kind": "asynchronous-synchronization-prerequisites",
+  "failedRun": 45546891630,
+  "previousWindowsEvidence": {
+    "unitTestsPassed": 850,
+    "individualFrameRealModelAndNliPassed": true,
+    "installedBasicExportPassed": true,
+    "trailerRejectedBeforeJobStarted": true
+  },
+  "finding": "A single15-second deadline covered sequential local model/parser/ONNX startup. The failed POST lasted about15.5seconds; the old catch discarded the underlying error. This is consistent with a cold-start timeout; the exact discarded exception cannot be recovered.",
+  "change": "Acknowledge a cancellable background job before ALL readiness checks. Combined budget75seconds, individual parser/evidence helper limits unchanged. No frame extraction or analysis runs before successful checks. Preserve actual failure reason in job instead of generic409.",
+  "tests": {
+    "targetedReadinessPassed": 3,
+    "httpRoutesPassed": 3,
+    "build": "passed"
+  },
+  "sourceSha256": "8dae48af2e93f5de03b2b478a9d8fbb53994672ce88ea69a602ca30a71a6bcc3",
+  "newWindowsValidationPassed": false,
+  "nliThresholdsChanged": false
+}

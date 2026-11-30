@@ -1,0 +1,12 @@
+{
+  "kind": "private-ui-real-chromium-cdp",
+  "success": true,
+  "checks": {
+    "reactRendered": true,
+    "privateUpdateVisible": true,
+    "publicSearchAbsent": true,
+    "noExceptions": true
+  },
+  "errors": [],
+  "modelsExecuted": false
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "assistant",
+  "candidate": "compact-map-result.json",
+  "structuralValidationPassed": true,
+  "semanticReviewPassed": false,
+  "automaticFilmQualityAccepted": false,
+  "findings": [
+    {
+      "event": 1,
+      "issue": "Unsupported attribution: Celia is said to insist on her passions; the relevant line is Thom addressing Celia. Breakup omitted."
+    },
+    {
+      "event": 2,
+      "issue": "Speaker identities Celia and Thom invented for anonymous subtitle lines."
+    },
+    {
+      "event": 3,
+      "issue": "Assigned speakers and preparation interpretation unsupported by cited two lines."
+    },
+    {
+      "event": 4,
+      "issue": "Invented travel and attribution of commands to Thom."
+    },
+    {
+      "event": 5,
+      "issue": "Robotic arm ownership and frightened person reversed; apology not present in cited lines."
+    },
+    {
+      "event": 6,
+      "issue": "Request to cancel turned into a completed cancellation and invented cause; memory completion and epilogue omitted."
+    }
+  ],
+  "decision": "Reject all six candidate events as unreviewed factual basis; retain the raw candidate. Build a separately labelled assisted editorial demonstration.",
+  "mustCoverReference": "independent-reference.json"
+}

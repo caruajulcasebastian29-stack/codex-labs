@@ -1,0 +1,42 @@
+{
+  "name": "resumen-labs",
+  "version": "0.10.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build --config client/vite.config.ts",
+    "start": "tsx server/src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "setup:ai": "node scripts/setup-ai.mjs",
+    "setup:voices": "node scripts/setup-voices.mjs"
+  },
+  "dependencies": {
+    "dotenv": "18.0.9",
+    "express": "5.3.0",
+    "lucide-react": "1.64.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.0.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/supertest": "7.2.1",
+    "@vitejs/plugin-react": "6.1.2",
+    "supertest": "7.3.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

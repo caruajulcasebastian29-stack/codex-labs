@@ -1,0 +1,4 @@
+PRUEBA TÉCNICA DE SUBTÍTULOS
+Video de dos segundos con colores, tono de audio y texto ancho de prueba.
+Verifica encuadre, exportación y margen del texto. No es una película ni una narración real.
+El PNG es un fotograma del MP4, no una captura del editor.

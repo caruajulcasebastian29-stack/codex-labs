@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "kind": "guided-studio-browser-validation",
+  "version": "0.9.0",
+  "createdAt": "2026-11-15T17:09:48.687664+00:00",
+  "success": true,
+  "scope": "Chromium desktop and mobile against the actual compiled client and local HTTP engine, using synthetic projects and controlled script JSON. Real clipboard and FFmpeg/SRT import exercised. No claim of film narrative quality, natural acting or real external AI generation. Native Windows preparation and installer validation are recorded separately in entregas/validacion-windows.json.",
+  "checks": [
+    {
+      "name": "new opening screen keeps movie import and has no stacked dialogs",
+      "passed": true
+    },
+    {
+      "name": "existing project resumes at the next valid step with one panel visible",
+      "passed": true
+    },
+    {
+      "name": "all 1350 current dialogues remain available after redesign",
+      "passed": true,
+      "details": {
+        "characters": 284626
+      }
+    },
+    {
+      "name": "finished legacy job messages are hidden and only the current dialogue count is shown",
+      "passed": true
+    },
+    {
+      "name": "a new project cannot skip dialogues to voices or montage",
+      "passed": true
+    },
+    {
+      "name": "SRT route unlocks the copy block without a local transcription model",
+      "passed": true
+    },
+    {
+      "name": "guided copy action copies the complete current block",
+      "passed": true
+    },
+    {
+      "name": "update page offers one complete installer and suppresses old patch dialogs",
+      "passed": true,
+      "details": {
+        "links": [
+          "https://github.com/Jhonneyri/proyecto-codex/raw/refs/heads/instalador-resumen-labs/entregas/ResumenLabs-Instalar.exe?edition=0.9.0"
+        ],
+        "old": false,
+        "scriptError": false,
+        "fileInputs": 0
+      }
+    },
+    {
+      "name": "long unsaved script survives navigation and cannot be accidentally closed",
+      "passed": true
+    },
+    {
+      "name": "successful import clears the paste field and presents only the current script",
+      "passed": true
+    },
+    {
+      "name": "voice step recommends Max and Rex by role and keeps montage locked until real audio exists",
+      "passed": true
+    },
+    {
+      "name": "preparation shows a focused three-role recommendation instead of local writer model menus",
+      "passed": true
+    },
+    {
+      "name": "mobile setup has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile guided workflow has one visible panel and no page overflow",
+      "passed": true
+    },
+    {
+      "name": "saved server progress reflects reviewed script but does not fabricate audio or video completion",
+      "passed": true,
+      "details": {
+        "projectId": "17497638-ae0d-43c3-b0ef-10633dc0b54e",
+        "analysis": {
+          "count": 2,
+          "revision": "fe96bd6e6653f04acc48bd78d773019b899d0a2f8563ba2c5a9d498cfa2765db",
+          "ready": true
+        },
+        "script": {
+          "exists": true,
+          "reviewed": true,
+          "stale": false,
+          "revision": "af823534-21a9-4ade-83b3-179f7ff01524"
+        },
+        "audio": {
+          "exists": false,
+          "ready": false,
+          "stale": false
+        },
+        "montage": {
+          "exists": false,
+          "ready": false,
+          "stale": false,
+          "download": null
+        },
+        "avatars": {
+          "exists": false,
+          "ready": false,
+          "stale": false,
+          "download": null
+        },
+        "jobs": []
+      }
+    },
+    {
+      "name": "mobile step navigation scrolls the current step into view",
+      "passed": true
+    },
+    {
+      "name": "unsaved script prevents accidental browser close",
+      "passed": true
+    },
+    {
+      "name": "clearing the pending script releases the browser close guard",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "guided-home-desktop.png",
+    "guided-dialogues-desktop.png",
+    "guided-single-update-desktop.png",
+    "guided-script-review-desktop.png",
+    "guided-recommendations-desktop.png",
+    "guided-recommendations-mobile.png",
+    "guided-copy-mobile.png"
+  ],
+  "tests": {
+    "passed": 542,
+    "failed": 0,
+    "skipped": 4,
+    "total": 546,
+    "workflowRerunAfterRevisionGuard": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "build": "npm run build passed after final client changes",
+  "sourceSha256": {
+    "client/src/main.tsx": "62130532e936f9e546bf1b8f40bfb08f326ec729c63ae275d6b5b77b38d940cf",
+    "client/src/studio.css": "6dbc4e291cdfd13fd2ac9e10a1b4bc688c9f18b2e2c801069da3c43f470a671a",
+    "client/src/ProjectsPanel.tsx": "229d4f2889f1f045c08f0e01492ff698e410f384fc3c1e3f52f4d871d0d04290",
+    "client/src/ProjectWorkflow.tsx": "47d107db6a938df92045c69c6a7f8dc66130665021e55aca8dc0268a38db9711",
+    "client/src/ScriptReviewPanel.tsx": "0e7a2fbecb778ab231d51cda7b479e7e508d8f16d48c372c4aa7955a801dad58",
+    "client/src/ScriptExchangePanel.tsx": "6dc0232b883641d00a122d0b4393470a066719aaac8fcad8966ad80f63645175",
+    "client/src/AnalysisPanel.tsx": "6ee00b33dffa88ff290e033c1171673a5d799139ec5c3494d16c9ca9dcda59d3",
+    "client/src/VoicePanel.tsx": "98c7ab5e71bb7f65dc7a929235f798811da6408128645364dd49add9fc9bce69",
+    "client/src/MontagePanel.tsx": "481d9af0d8978dc8f605872964ad67b88544a09e29076041336c611f94466b6e",
+    "client/src/DuoStagePanel.tsx": "8159ccd241fcf2db9565bcfc8fe3cbb20a72890b672993d6b9317f8979f0b9ab",
+    "client/src/PreparationPanel.tsx": "4e17925185a2bcc2992b265093d98d27b181d8574788c9b2cba2a4297f8a8de5",
+    "client/src/UpdatesPanel.tsx": "b8c5924ae246d138609912cede116a21410dabc0536aab5b3836f84370355e32",
+    "server/src/workflow.ts": "08e6fcf9e3f5f38b8b96bd022e385494da71d482fa118607e9c2edb8eda3f26f",
+    "server/src/app.ts": "97f6eceb1ecc51d3546a6c960d321be4d07175159909ac5c5bab533e40378ff3",
+    "server/src/components.ts": "17f9305b5d1e994e533f9c80413a9f4e8714d47d2d69601e02064dae4107d888",
+    "shared/src/workflow.ts": "ed5ae72214b2a456e4084bf9b3c26a3742edaa6cb56a2c81298b6ae19de189c2",
+    "shared/src/components.ts": "eb4ce6fbe149d338cb25e50507068ac9e65e6dbf3364561460ffa727086decc1",
+    "shared/src/voice-catalog.ts": "46d3d1488823859cf45756770f81ca252b1e9c5e1cfd7d2d9c17b6538b840345",
+    "desktop/test-windows.ps1": "073a6e7dafefc401df28253a1619e24953f2f97534a870e0eaa07c5f539673f3"
+  }
+}

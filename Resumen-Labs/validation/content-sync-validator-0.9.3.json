@@ -1,0 +1,48 @@
+{
+  "success": true,
+  "scriptSha256": "a5527876a1ba54daafc543958a84f6d6d11e4bf380857085882bbccdf279e428",
+  "controlledHttpTransport": true,
+  "realFfmpeg": true,
+  "realModelInference": false,
+  "checks": [
+    {
+      "name": "Valid reviewed map exports the matching reference pixels and preserves WAV",
+      "passed": true,
+      "pixelChecks": [
+        {
+          "time": 0.2,
+          "meanAbsoluteRgbDifference": {
+            "expectedBrain": 0.2391332304526749,
+            "authorDecoy": 98.27121913580247,
+            "machineDecoy": 52.532600308641975
+          }
+        },
+        {
+          "time": 2.4000000000000004,
+          "meanAbsoluteRgbDifference": {
+            "expectedBrain": 0.23540380658436214,
+            "authorDecoy": 98.26234567901234,
+            "machineDecoy": 52.531700102880656
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metadata claims correct map but rendered author pixels are rejected",
+      "passed": true,
+      "error": {
+        "name": "Error",
+        "message": "The decoded MP4 does not show the selected brain image or resembles a rejected scene."
+      }
+    },
+    {
+      "name": "Changed narration bytes with unchanged runId are rejected",
+      "passed": true,
+      "error": {
+        "name": "Error",
+        "message": "The synchronization altered or regenerated the saved narration."
+      }
+    }
+  ],
+  "scope": "CLI and verifier regression with controlled HTTP responses and actual FFmpeg. The installed app and real local models must still be evaluated by Windows CI."
+}

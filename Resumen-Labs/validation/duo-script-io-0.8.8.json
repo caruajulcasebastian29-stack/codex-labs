@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-09",
+  "before": {
+    "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42650069420",
+    "completedRounds": 1,
+    "firstFailureRound": 1,
+    "nativeError": "EPERM rename script-job.json",
+    "observedFixtureIoFailures": 9
+  },
+  "after": {
+    "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42652168597",
+    "completedRounds": 30,
+    "testExecutions": 540,
+    "failedTests": 0,
+    "observedFixtureIoFailures": 0
+  },
+  "fix": "Serialize complete Scripts.read and Scripts.write operations per normalized target path; atomic replacement and error propagation unchanged.",
+  "independentFilesParallel": true,
+  "oldContentPreserved": true,
+  "notANarrativeQualityTest": true
+}

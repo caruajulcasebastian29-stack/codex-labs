@@ -1,0 +1,12 @@
+{
+  "reviewer": "assistant",
+  "reviewStage": "After initial independent reference and diagnostic model output",
+  "additionalEvidence": [
+    {
+      "atSecond": 44,
+      "visibleText": "40 YEARS LATER",
+      "consequence": "The reviewed narration explicitly says Cuarenta años después."
+    }
+  ],
+  "method": "Additional source frame sampling, including climax and ending; not continuous viewing or human review."
+}

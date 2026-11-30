@@ -1,0 +1,97 @@
+{
+  "controlledProviders": true,
+  "narrativeQualityEvaluated": false,
+  "checks": {
+    "hydration": {
+      "mode": "duo",
+      "humor": "playful",
+      "gato": "es_ES-davefx-medium~0",
+      "burro": "es_MX-daniela-high~0"
+    },
+    "turns": 3,
+    "previewSelection": {
+      "sample": "es_MX-daniela-high~0",
+      "general": "es_ES-davefx-medium~0"
+    },
+    "previewProvider": {
+      "voice": "es_MX-daniela-high~0",
+      "text": "Gran día para estrenar las piernas.",
+      "speed": 1,
+      "delivery": "storyteller"
+    },
+    "duplicateBlocked": true,
+    "turnEditButton": {
+      "disabled": false,
+      "text": "Editar turno de Burro"
+    },
+    "editPreservesSources": true,
+    "pngStored": true,
+    "stageReason": "ETAPA 08 · OPCIONAL\nPresentadores 2D\n\nAñade a Gato con Botas y Burro en las esquinas del montaje terminado. Los recortes se mueven por turno y se acercan en las intervenciones cómicas.\n\nRecortes 2D con movimiento por turno y acercamientos cómicos. Sin sincronía labial ni articulación de manos o cabeza.\n\nImágenes de los presentadores\n\nGenera primero una narración por turnos actualizada.\n\nGenerar MP4 con presentadores 2D\n\nAñade los personajes al montaje terminado de forma opcional.",
+    "assetPreviews": 2,
+    "desktopOverflow": -15,
+    "mobileOverflow": 0,
+    "generationPrompt": {
+      "characterWriting": {
+        "mode": "duo",
+        "humorLevel": "bold",
+        "characters": {
+          "gato": {
+            "name": "Gato con Botas",
+            "engine": "Ordena el riesgo y quiere estar a la altura de su propia leyenda. Puede ser útil, presumido, leal, herido o quedarse sin respuesta.",
+            "cadence": "Frases claras y relativamente cortas; una floritura ligada a la tarea y un remate preciso. Español coloquial. No hables todo el tiempo como un poema ni como un tráiler.",
+            "comedy": "Su porte choca con un detalle pequeño. Devuelve la pulla usando la misma premisa. A veces pierde estatus o admite miedo; no siempre gana ni sabe de todo."
+          },
+          "burro": {
+            "name": "Burro",
+            "engine": "Busca compañía, escucha lo que necesita la gente y se mete en confianza. Inteligencia social y práctica, asociaciones rápidas; puede protestar con razón.",
+            "cadence": "Arranque cercano, asociación concreta, una pequeña desviación y regreso. Preguntas cortas y réplicas directas alternan con alguna ráfaga. No grita cada línea ni es un bobo.",
+            "comedy": "Toma un detalle o metáfora de la escena, lo interpreta con descaro y lo gira una vez más. Puede pinchar la vanidad de Gato, defenderse o ser quien entiende lo serio primero."
+          }
+        },
+        "relationship": "Son Gato con Botas y Burro, amigos de la franquicia Shrek, con confianza para picarse. No los renombres ni los presentes como personajes originales. La rivalidad da paso al cuidado; cambia quién lleva razón, quién remata y quién recupera el hilo.",
+        "language": "Español sencillo, vivo y con descaro: pullas amistosas, ironía, dobles sentidos suaves y alguna expresión como vaya lío o qué cabrón cuando el contexto lo gane. Evita solemnidad rara, insultos constantes y humillar al vulnerable.",
+        "rules": [
+          "Empieza por un detalle propio de esta película. No existe saludo, sketch de entrada, muletilla ni presentación obligatorios. No repitas plantillas entre películas.",
+          "Cada turno debe contar un hecho o cambiar cómo se entiende el anterior. Los dos escuchan: una réplica retoma un detalle real de su compañero. No basta alternar nombres.",
+          "No repartas líneas ni victorias mecánicamente. Burro no es tonto y Gato no es invencible; ambos pueden ser sensatos, equivocarse y apoyar.",
+          "Los modos individuales conservan el personaje sin fingir respuestas de un compañero ausente.",
+          "Los sketches son opcionales y muy breves: como máximo 55 palabras de sketch por acontecimiento. La aplicación rechazará intervenciones que superen 30 segundos de audio real. Después retoma la historia, sin una despedida fija.",
+          "Primero se entiende la película. Humor adaptado a la escena, no al reloj; duelo, trauma y miedo serio reciben atención sin chiste.",
+          "Un amago de spoiler se corta ANTES de nombrar, insinuar o confirmar el hecho futuro. Nunca escribas el dato y luego digas que no lo revele.",
+          "story narra solo evidencia del acontecimiento. comment y sketch son opiniones o pequeñas acciones de los narradores; nunca acciones nuevas de personajes de la película.",
+          "action e intent son instrucciones de producción, nunca palabras pronunciadas; text contiene exclusivamente voz. No pongas acotaciones, risas escritas, etiquetas ni nombres de hablante dentro de text.",
+          "Devuelve de 1 a 6 turnos breves por acontecimiento y al menos uno story que conserve toda su información indispensable. Un solo turno puede bastar; no fuerces chistes. En modo dúo deja espacio a ambos personajes a lo largo del relato, sin exigir una réplica de los dos en cada escena. humor es null si no hay remate; si lo hay registra solo mechanism y premise. Escribe el remate únicamente dentro de su turno, nunca lo copies ni lo resumas en otra propiedad.",
+          "Todos los turnos heredan las fuentes y límites del acontecimiento: no inventes IDs, hechos, citas, motivaciones o conocimiento futuro. Usa solo los valores de emoción y acción que admite el esquema."
+        ],
+        "previousHumorNotEvidence": [],
+        "avoidRecent": "No repitas estos remates, premisas, aperturas ni su mecanismo reciente. Un callback solo vale si un detalle nuevo cambia su sentido."
+      },
+      "humorPlans": [
+        {
+          "eventId": "b1:event-1",
+          "allowHumor": true,
+          "sceneAnchor": "Una voz advierte que el puente está cerrado.",
+          "mechanismChoices": [
+            "friendly_disagreement",
+            "unexpected_comparison",
+            "understatement"
+          ],
+          "level": "bold",
+          "structure": [
+            "detalle concreto ya demostrado",
+            "obstáculo o contraste dentro de ese mismo detalle",
+            "réplica que escucha y cambia la lectura",
+            "remate breve; volver al relato"
+          ],
+          "guidance": "Genera posibilidades nuevas con este detalle de la película, descarta las genéricas y escribe solo la mejor. La broma debe perder sentido si cambias la escena. No reveles posibilidades futuras."
+        }
+      ]
+    },
+    "regenerationSaved": true,
+    "generatedHumorHasNoPunchline": true,
+    "savedPunchline": "Gran día para estrenar las piernas.",
+    "punchlineDerivedFromActualTurn": true,
+    "pass": true
+  },
+  "errors": []
+}

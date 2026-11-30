@@ -1,0 +1,371 @@
+{
+  "version": 2,
+  "title": "Tears of Steel — muestra editorial de Resumen Labs",
+  "authorship": "Assistant-authored and reviewed against the independent reference, after rejecting the local model candidate. Not an automatic local-model script.",
+  "reviewMode": "assistant-editorial-review",
+  "humanReviewPerformed": false,
+  "sources": {
+    "film": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+    "subtitles": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-es.srt",
+    "license": "https://mango.blender.org/sharing/",
+    "attribution": "(CC) Blender Foundation | mango.blender.org",
+    "licenseName": "CC BY 3.0"
+  },
+  "visualRangePolicy": "Editorial scene ranges explicitly reviewed using sampled frames and subtitles. They include silent context and are not claimed to be exact speech-only ranges from the production writer.",
+  "segments": [
+    {
+      "key": "breakup",
+      "description": "Thom expresa su deseo de ir al espacio, admite miedo al brazo robótico de Celia y ella termina la relación.",
+      "cues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 27,
+          "end": 43
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "text": "Thom quiere ser alguien en el espacio. Pero admite que le asusta el brazo robótico de Celia, y ella termina la relación.",
+          "intent": "sad",
+          "action": "talk"
+        }
+      ],
+      "humor": null
+    },
+    {
+      "key": "memory",
+      "description": "El rótulo indica cuarenta años después; una voz del equipo anuncia que la memoria del robot fue sincronizada y guardada.",
+      "cues": [
+        10
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 43,
+          "end": 55
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "text": "Cuarenta años después, un equipo anuncia que la memoria de un robot quedó guardada.",
+          "intent": "curious",
+          "action": "talk"
+        }
+      ],
+      "humor": null
+    },
+    {
+      "key": "operation",
+      "description": "El equipo prepara a Thom y comienza una sobrescritura de memoria que recrea el encuentro con Celia; le piden ternura y honestidad.",
+      "cues": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 191,
+          "end": 211
+        },
+        {
+          "start": 231,
+          "end": 248
+        },
+        {
+          "start": 252,
+          "end": 280
+        },
+        {
+          "start": 292,
+          "end": 308
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "text": "El equipo prepara a Thom para recrear el encuentro con Celia y sobrescribir esa memoria. Le piden que sea tierno y honesto.",
+          "intent": "confident",
+          "action": "talk"
+        },
+        {
+          "speaker": "burro",
+          "kind": "comment",
+          "text": "¡Le dan más instrucciones que a un mueble para montar!",
+          "intent": "excited",
+          "action": "talk"
+        },
+        {
+          "speaker": "gato",
+          "kind": "comment",
+          "text": "Y ninguna trae una llave para arreglar lo que dijo.",
+          "intent": "sarcastic",
+          "action": "talk"
+        }
+      ],
+      "humor": {
+        "mechanism": "unexpected_comparison",
+        "premise": "El equipo da varias instrucciones a Thom antes de recrear el encuentro."
+      }
+    },
+    {
+      "key": "urgency_apology",
+      "description": "Avisan que quedan dos minutos; Thom admite que fue un idiota; Celia le reprocha haberle roto el corazón y haberla dejado en la Tierra; él pide perdón.",
+      "cues": [
+        41,
+        42,
+        45,
+        46,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 339,
+          "end": 343
+        },
+        {
+          "start": 356,
+          "end": 362
+        },
+        {
+          "start": 383,
+          "end": 390
+        },
+        {
+          "start": 405,
+          "end": 409
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "text": "Avisan que quedan dos minutos. Thom admite que fue un idiota, pero Celia le reprocha que le rompiera el corazón y la dejara en la Tierra.",
+          "intent": "worried",
+          "action": "talk"
+        },
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "text": "Él lo reconoce y pide perdón.",
+          "intent": "tender",
+          "action": "talk"
+        }
+      ],
+      "humor": null
+    },
+    {
+      "key": "combat",
+      "description": "Se ven máquinas armadas y combate mientras el equipo intenta resistir. Afirmación visual revisada, no inferida del diálogo.",
+      "cues": [
+        66,
+        67,
+        68
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 470,
+          "end": 478
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "text": "Mientras la operación sigue, las máquinas atacan y el equipo intenta resistir.",
+          "intent": "worried",
+          "action": "talk"
+        }
+      ],
+      "humor": null
+    },
+    {
+      "key": "progress",
+      "description": "Se anuncia el noventa por ciento de la sobrescritura y alguien pide cancelar la misión.",
+      "cues": [
+        69,
+        70
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 504,
+          "end": 510
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "text": "La sobrescritura llega al noventa por ciento, y alguien exige cancelar la misión.",
+          "intent": "worried",
+          "action": "talk"
+        },
+        {
+          "speaker": "burro",
+          "kind": "sketch",
+          "text": "¡Noventa! Hasta el fin del mundo tiene barra de carga.",
+          "intent": "excited",
+          "action": "talk"
+        },
+        {
+          "speaker": "gato",
+          "kind": "sketch",
+          "text": "Yo habría leído la letra pequeña antes de empezar.",
+          "intent": "sarcastic",
+          "action": "talk"
+        }
+      ],
+      "humor": {
+        "mechanism": "unexpected_comparison",
+        "premise": "Se anuncia que la sobrescritura de memoria está al noventa por ciento."
+      }
+    },
+    {
+      "key": "proposal",
+      "description": "Thom propone a Celia que quizá ellos también puedan cambiar.",
+      "cues": [
+        71,
+        72
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 518,
+          "end": 521.5
+        },
+        {
+          "start": 532,
+          "end": 537
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "text": "Thom le dice a Celia que el mundo cambió y que quizá ellos también puedan cambiar.",
+          "intent": "tender",
+          "action": "talk"
+        }
+      ],
+      "humor": null
+    },
+    {
+      "key": "completed",
+      "description": "Se anuncia que la sobrescritura de memoria se ha completado.",
+      "cues": [
+        73
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 538,
+          "end": 544
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "text": "Entonces llega el aviso: la sobrescritura de la memoria se ha completado.",
+          "intent": "neutral",
+          "action": "talk"
+        }
+      ],
+      "humor": null
+    },
+    {
+      "key": "epilogue",
+      "description": "En el epílogo alguien dice que hay una lección que aprender y que podría haber ido peor.",
+      "cues": [
+        74,
+        75,
+        76
+      ],
+      "reviewedVisualRanges": [
+        {
+          "start": 559,
+          "end": 575
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "text": "Después, alguien dice que hay una lección que aprender... y que podría haber ido peor.",
+          "intent": "neutral",
+          "action": "talk"
+        },
+        {
+          "speaker": "gato",
+          "kind": "comment",
+          "text": "Una conclusión prudente.",
+          "intent": "confident",
+          "action": "talk"
+        },
+        {
+          "speaker": "burro",
+          "kind": "comment",
+          "text": "¡Mira quién habla! ¿Vas a guardar también una copia de esa humildad?",
+          "intent": "sarcastic",
+          "action": "talk"
+        },
+        {
+          "speaker": "gato",
+          "kind": "comment",
+          "text": "Dos copias. Por si acaso.",
+          "intent": "confident",
+          "action": "talk"
+        }
+      ],
+      "humor": {
+        "mechanism": "earned_callback",
+        "premise": "Al principio el equipo guarda una memoria; al final se dice que podría haber ido peor. La copia de humildad es una broma entre presentadores, no un hecho del filme."
+      }
+    }
+  ],
+  "editorialChangesAfterFirstMontage": [
+    "Added the visible 40 YEARS LATER title after further frame review.",
+    "Split combat, 90% progress, final proposal and completion so their pictures match their own spoken beats.",
+    "Two brief presenter sketches hold the cited progress scene; no action loop or invented footage.",
+    "Expanded the isolated word Dos to Dos copias after an automatic retranscription ambiguity; this is an intelligibility check, not human listening."
+  ]
+}

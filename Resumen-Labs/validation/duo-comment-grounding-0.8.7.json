@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-08",
+  "priorRealRun": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42558359289",
+  "priorTechnicalValidationPassed": true,
+  "assistantTextReviewFoundUnsupportedInference": true,
+  "actualLine": "¡Qué cabrón! Parece que Nora se olvidó del horario de trabajo.",
+  "sourceFacts": [
+    "Nora dice que trae un paquete.",
+    "El portero le informa de que la oficina está cerrada."
+  ],
+  "issue": "The source says nothing about forgetting the schedule. A stock insult is not evidence of comic quality.",
+  "changes": [
+    "Remove ready-made profanity example from style guidance",
+    "Explicitly forbid unsupported intentions, forgetting, gestures and feelings inside comic comments as well as story turns"
+  ],
+  "validation": {
+    "latestBuildPassed": true,
+    "targetedTestsPassed": 75,
+    "lastFullCoreRegressionPassed": 463,
+    "lastFullCoreRegressionSkipped": 3,
+    "realModelPilot": "pending"
+  },
+  "narrativeQualityCertified": false
+}

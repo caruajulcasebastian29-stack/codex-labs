@@ -1,0 +1,3 @@
+
+# Private signed containers keep exact transport bytes on Windows.
+*.rlupdate -text

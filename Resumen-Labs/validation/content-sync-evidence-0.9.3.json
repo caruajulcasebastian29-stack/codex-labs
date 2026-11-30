@@ -1,0 +1,1800 @@
+{
+  "success": true,
+  "kind": "actual-cpu-evidence-classifier-caption-replay",
+  "createdAt": "2026-11-17T15:03:51.560Z",
+  "method": "multilingual-minilm-nli-fp32",
+  "policy": "raw-facts-context-and-sentence-witnesses",
+  "sources": {
+    "server/src/local-nlp.ts": "3d267cb1ca0bfbebee93b49786b87acd51c1b6c57a35a7cc8ae2f5ef5ca6118c",
+    "server/src/visual-entailment.ts": "4c0e89cda6bbb66a33524788569037e4f4cb7f2e1741a176560c9ee5246930a4",
+    "server/src/semantic-model.ts": "f4add3d453350abcc4c895578c4102cbb7f70ae522fb1c651e004ce3eddb4b39",
+    "server/python/verify_visual_evidence.py": "a58be0e25e7d50ff65d29c7d9d1f2eaae246f15efb03b71f6ab722540519158c",
+    "server/python/requirements-syntax-windows.lock": "c2cca80c74cadb72b89646b4d24efa8e9e46bffa07fd8309121b08c310552515"
+  },
+  "checks": [
+    {
+      "id": "sample-16",
+      "text": "Se ve un cerebro sobre una bandeja.",
+      "expected": true,
+      "observation": {
+        "description": "Un cerebro humano está expuesto sobre una superficie transparente, con un dispositivo de exploración o análisis conectado a él. La imagen muestra tres fotogramas consecutivos, cada uno con ligeras variaciones en la posición del dispositivo y en la iluminación, lo que sugiere una secuencia de tiempo. El cerebro permanece en el mismo lugar, pero el dispositivo parece moverse ligeramente entre los fotogramas, indicando una exploración o análisis en progreso.",
+        "uncertainties": [
+          "The exact nature of the device and its purpose is not clear from the image."
+        ]
+      },
+      "actual": {
+        "matches": true,
+        "kind": "story",
+        "reason": "La observación independiente respalda la frase. Un cerebro humano está expuesto sobre una superficie transparente, con un dispositivo de exploración o análisis conectado a él. La imagen muestra tres fotogramas consecutivos, cada uno con ligeras variaciones en la posición del dispositivo y en la iluminación, lo que sugiere una secuencia de tiempo. El cerebro permanece en el mismo lugar, pero el dispositivo parece moverse ligeramente entre los fotogramas, indicando una exploración o análisis en progreso.",
+        "evidence": {
+          "supported": true,
+          "tokens": 131,
+          "entailment": 0.8488479852676392,
+          "neutral": 0.014048370532691479,
+          "contradiction": 0.13710355758666992,
+          "context": {
+            "entailment": 0.8488479852676392,
+            "neutral": 0.014048370532691479,
+            "contradiction": 0.13710355758666992
+          },
+          "rawContext": {
+            "entailment": 0.739159345626831,
+            "neutral": 0.010661113075911999,
+            "contradiction": 0.25017958879470825
+          },
+          "raw": {
+            "entailment": 0.739159345626831,
+            "neutral": 0.010661113075911999,
+            "contradiction": 0.25017958879470825
+          },
+          "contradicted": false,
+          "source": "full"
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44035874836",
+        "sourceCommit": "401b7ee90660546d397c01e63fd4b2a05f06a6d7"
+      }
+    },
+    {
+      "id": "sample-13",
+      "text": "Se ve un cerebro sobre una bandeja.",
+      "expected": false,
+      "observation": {
+        "description": "A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly walking or moving, as it is captured in three consecutive frames. The background shows a grand, classical architectural structure with columns and statues, suggesting a historical or ancient setting. The robot's design is intricate, with visible mechanical parts and a metallic sheen. The debris around it indicates a recent battle or destruction. The lighting is bright, suggesting it is daytime. The robot's movement is slow and deliberate, as it navigates through the debris.",
+        "uncertainties": [
+          "The robot's destination or purpose is not clear from the frames alone."
+        ]
+      },
+      "actual": {
+        "matches": false,
+        "kind": "story",
+        "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly walking or moving, as it is captured in three consecutive frames. The background shows a grand, classical architectural structure with columns and statues, suggesting a historical or ancient setting. The robot's design is intricate, with visible mechanical parts and a metallic sheen. The debris around it indicates a recent battle or destruction. The lighting is bright, suggesting it is daytime. The robot's movement is slow and deliberate, as it navigates through the debris.",
+        "evidence": {
+          "supported": false,
+          "tokens": 187,
+          "entailment": 0.12063322961330414,
+          "neutral": 0.3762426972389221,
+          "contradiction": 0.5031240582466125,
+          "context": {
+            "entailment": 0.12063322961330414,
+            "neutral": 0.3762426972389221,
+            "contradiction": 0.5031240582466125
+          },
+          "rawContext": {
+            "entailment": 0.055138759315013885,
+            "neutral": 0.5727924704551697,
+            "contradiction": 0.37206876277923584
+          },
+          "raw": {
+            "entailment": 0.055138759315013885,
+            "neutral": 0.5727924704551697,
+            "contradiction": 0.37206876277923584
+          },
+          "contradicted": false
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44035874836",
+        "sourceCommit": "401b7ee90660546d397c01e63fd4b2a05f06a6d7"
+      }
+    },
+    {
+      "id": "sample-13",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "expected": true,
+      "observation": {
+        "description": "A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly walking or moving, as it is captured in three consecutive frames. The background shows a grand, classical architectural structure with columns and statues, suggesting a historical or ancient setting. The robot's design is intricate, with visible mechanical parts and a metallic sheen. The debris around it indicates a recent battle or destruction. The lighting is bright, suggesting it is daytime. The robot's movement is slow and deliberate, as it navigates through the debris.",
+        "uncertainties": [
+          "The robot's destination or purpose is not clear from the frames alone."
+        ]
+      },
+      "actual": {
+        "matches": true,
+        "kind": "story",
+        "reason": "La observación independiente respalda la frase. A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns.",
+        "evidence": {
+          "supported": true,
+          "tokens": 188,
+          "entailment": 0.9905633926391602,
+          "neutral": 0.006243616808205843,
+          "contradiction": 0.0031930082477629185,
+          "context": {
+            "entailment": 0.6455920934677124,
+            "neutral": 0.23094786703586578,
+            "contradiction": 0.12345998734235764
+          },
+          "rawContext": {
+            "entailment": 0.1902204304933548,
+            "neutral": 0.547274112701416,
+            "contradiction": 0.262505441904068
+          },
+          "raw": {
+            "entailment": 0.9897359609603882,
+            "neutral": 0.007660284172743559,
+            "contradiction": 0.0026037213392555714
+          },
+          "contradicted": false,
+          "source": "sentence",
+          "witness": "A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns."
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44035874836",
+        "sourceCommit": "401b7ee90660546d397c01e63fd4b2a05f06a6d7"
+      }
+    },
+    {
+      "id": "sample-16",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "expected": false,
+      "observation": {
+        "description": "Un cerebro humano está expuesto sobre una superficie transparente, con un dispositivo de exploración o análisis conectado a él. La imagen muestra tres fotogramas consecutivos, cada uno con ligeras variaciones en la posición del dispositivo y en la iluminación, lo que sugiere una secuencia de tiempo. El cerebro permanece en el mismo lugar, pero el dispositivo parece moverse ligeramente entre los fotogramas, indicando una exploración o análisis en progreso.",
+        "uncertainties": [
+          "The exact nature of the device and its purpose is not clear from the image."
+        ]
+      },
+      "actual": {
+        "matches": false,
+        "kind": "story",
+        "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una superficie transparente, con un dispositivo de exploración o análisis conectado a él. La imagen muestra tres fotogramas consecutivos, cada uno con ligeras variaciones en la posición del dispositivo y en la iluminación, lo que sugiere una secuencia de tiempo. El cerebro permanece en el mismo lugar, pero el dispositivo parece moverse ligeramente entre los fotogramas, indicando una exploración o análisis en progreso.",
+        "evidence": {
+          "supported": false,
+          "tokens": 132,
+          "entailment": 0.02398407645523548,
+          "neutral": 0.8663912415504456,
+          "contradiction": 0.10962459444999695,
+          "context": {
+            "entailment": 0.02398407645523548,
+            "neutral": 0.8663912415504456,
+            "contradiction": 0.10962459444999695
+          },
+          "rawContext": {
+            "entailment": 0.0032516990322619677,
+            "neutral": 0.9048551321029663,
+            "contradiction": 0.09189324826002121
+          },
+          "raw": {
+            "entailment": 0.0032516990322619677,
+            "neutral": 0.9048551321029663,
+            "contradiction": 0.09189324826002121
+          },
+          "contradicted": false
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44035874836",
+        "sourceCommit": "401b7ee90660546d397c01e63fd4b2a05f06a6d7"
+      }
+    },
+    {
+      "id": "sample-16",
+      "text": "Se ve un cerebro sobre una bandeja.",
+      "expected": true,
+      "observation": {
+        "description": "Un cerebro humano está expuesto sobre una superficie plana, rodeado por una luz roja que parece ser una señal de alerta o advertencia. A la derecha del cerebro, hay una mano que parece estar manipulando o tocando el cerebro. En el fondo, se puede ver una persona sentada en una silla, pero solo se pueden ver partes de su cuerpo, como los brazos y las piernas. La persona parece estar observando o interactuando con el cerebro. La escena sugiere una situación de investigación o experimentación científica, posiblemente relacionada con la neurociencia o la psicología.",
+        "uncertainties": [
+          "ventana y fotogramas (datos): [{",
+          "uncertainties"
+        ]
+      },
+      "actual": {
+        "matches": true,
+        "kind": "story",
+        "reason": "La observación independiente respalda la frase. Un cerebro humano está expuesto sobre una superficie plana, rodeado por una luz roja que parece ser una señal de alerta o advertencia. A la derecha del cerebro, hay una mano que parece estar manipulando o tocando el cerebro. En el fondo, se puede ver una persona sentada en una silla, pero solo se pueden ver partes de su cuerpo, como los brazos y las piernas. La persona parece estar observando o interactuando con el cerebro. La escena sugiere una situación de investigación o experimentación científica, posiblemente relacionada con la neurociencia o la psicología.",
+        "evidence": {
+          "supported": true,
+          "tokens": 164,
+          "entailment": 0.9343752264976501,
+          "neutral": 0.011578988283872604,
+          "contradiction": 0.05404570698738098,
+          "context": {
+            "entailment": 0.9343752264976501,
+            "neutral": 0.011578988283872604,
+            "contradiction": 0.05404570698738098
+          },
+          "rawContext": {
+            "entailment": 0.7820839881896973,
+            "neutral": 0.023456232622265816,
+            "contradiction": 0.19445975124835968
+          },
+          "raw": {
+            "entailment": 0.7820839881896973,
+            "neutral": 0.023456232622265816,
+            "contradiction": 0.19445975124835968
+          },
+          "contradicted": false,
+          "source": "full"
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44025010800",
+        "sourceCommit": "56dabcece537e0fde14fa8bb62dc503692bbb74f"
+      }
+    },
+    {
+      "id": "sample-13",
+      "text": "Se ve un cerebro sobre una bandeja.",
+      "expected": false,
+      "observation": {
+        "description": "A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly moving or reacting to something off-screen. The background is a mix of architectural elements and scattered objects, suggesting a chaotic environment. The robot's position and the surrounding debris indicate a recent battle or destruction. The robot's design is intricate, with visible mechanical parts and a somewhat menacing appearance.",
+        "uncertainties": [
+          "The robot's exact actions or intentions are unclear without additional context."
+        ]
+      },
+      "actual": {
+        "matches": false,
+        "kind": "story",
+        "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly moving or reacting to something off-screen. The background is a mix of architectural elements and scattered objects, suggesting a chaotic environment. The robot's position and the surrounding debris indicate a recent battle or destruction. The robot's design is intricate, with visible mechanical parts and a somewhat menacing appearance.",
+        "evidence": {
+          "supported": false,
+          "tokens": 149,
+          "entailment": 0.3257133662700653,
+          "neutral": 0.4103338420391083,
+          "contradiction": 0.2639528214931488,
+          "context": {
+            "entailment": 0.3257133662700653,
+            "neutral": 0.4103338420391083,
+            "contradiction": 0.2639528214931488
+          },
+          "rawContext": {
+            "entailment": 0.3211769759654999,
+            "neutral": 0.4305928349494934,
+            "contradiction": 0.24823017418384552
+          },
+          "raw": {
+            "entailment": 0.3211769759654999,
+            "neutral": 0.4305928349494934,
+            "contradiction": 0.24823017418384552
+          },
+          "contradicted": false
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44025010800",
+        "sourceCommit": "56dabcece537e0fde14fa8bb62dc503692bbb74f"
+      }
+    },
+    {
+      "id": "sample-13",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "expected": true,
+      "observation": {
+        "description": "A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly moving or reacting to something off-screen. The background is a mix of architectural elements and scattered objects, suggesting a chaotic environment. The robot's position and the surrounding debris indicate a recent battle or destruction. The robot's design is intricate, with visible mechanical parts and a somewhat menacing appearance.",
+        "uncertainties": [
+          "The robot's exact actions or intentions are unclear without additional context."
+        ]
+      },
+      "actual": {
+        "matches": true,
+        "kind": "story",
+        "reason": "La observación independiente respalda la frase. A large, mechanical robot is seen in the center of the frame, surrounded by debris and broken columns. The robot appears to be in motion, possibly moving or reacting to something off-screen. The background is a mix of architectural elements and scattered objects, suggesting a chaotic environment. The robot's position and the surrounding debris indicate a recent battle or destruction. The robot's design is intricate, with visible mechanical parts and a somewhat menacing appearance.",
+        "evidence": {
+          "supported": true,
+          "tokens": 150,
+          "entailment": 0.8091413378715515,
+          "neutral": 0.1383000910282135,
+          "contradiction": 0.05255855247378349,
+          "context": {
+            "entailment": 0.8091413378715515,
+            "neutral": 0.1383000910282135,
+            "contradiction": 0.05255855247378349
+          },
+          "rawContext": {
+            "entailment": 0.793668806552887,
+            "neutral": 0.15247732400894165,
+            "contradiction": 0.0538538321852684
+          },
+          "raw": {
+            "entailment": 0.793668806552887,
+            "neutral": 0.15247732400894165,
+            "contradiction": 0.0538538321852684
+          },
+          "contradicted": false,
+          "source": "full"
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44025010800",
+        "sourceCommit": "56dabcece537e0fde14fa8bb62dc503692bbb74f"
+      }
+    },
+    {
+      "id": "sample-16",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "expected": false,
+      "observation": {
+        "description": "Un cerebro humano está expuesto sobre una superficie plana, rodeado por una luz roja que parece ser una señal de alerta o advertencia. A la derecha del cerebro, hay una mano que parece estar manipulando o tocando el cerebro. En el fondo, se puede ver una persona sentada en una silla, pero solo se pueden ver partes de su cuerpo, como los brazos y las piernas. La persona parece estar observando o interactuando con el cerebro. La escena sugiere una situación de investigación o experimentación científica, posiblemente relacionada con la neurociencia o la psicología.",
+        "uncertainties": [
+          "ventana y fotogramas (datos): [{",
+          "uncertainties"
+        ]
+      },
+      "actual": {
+        "matches": false,
+        "kind": "story",
+        "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una superficie plana, rodeado por una luz roja que parece ser una señal de alerta o advertencia. A la derecha del cerebro, hay una mano que parece estar manipulando o tocando el cerebro. En el fondo, se puede ver una persona sentada en una silla, pero solo se pueden ver partes de su cuerpo, como los brazos y las piernas. La persona parece estar observando o interactuando con el cerebro. La escena sugiere una situación de investigación o experimentación científica, posiblemente relacionada con la neurociencia o la psicología.",
+        "evidence": {
+          "supported": false,
+          "tokens": 165,
+          "entailment": 0.28162574768066406,
+          "neutral": 0.3692401349544525,
+          "contradiction": 0.34913408756256104,
+          "context": {
+            "entailment": 0.28162574768066406,
+            "neutral": 0.3692401349544525,
+            "contradiction": 0.34913408756256104
+          },
+          "rawContext": {
+            "entailment": 0.3909028470516205,
+            "neutral": 0.271422803401947,
+            "contradiction": 0.3376743495464325
+          },
+          "raw": {
+            "entailment": 0.3909028470516205,
+            "neutral": 0.271422803401947,
+            "contradiction": 0.3376743495464325
+          },
+          "contradicted": false
+        }
+      },
+      "captionSource": {
+        "workflow": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/44025010800",
+        "sourceCommit": "56dabcece537e0fde14fa8bb62dc503692bbb74f"
+      }
+    }
+  ],
+  "genericCorpus": [
+    {
+      "premise": "A red door is shut and a man sits next to it.",
+      "hypothesis": "Un hombre está sentado junto a una puerta cerrada.",
+      "expected": true,
+      "supported": false,
+      "probabilities": [
+        0.17354455590248108,
+        0.20797348022460938,
+        0.6184819340705872
+      ],
+      "observation": {
+        "description": "A red door is shut and a man sits next to it.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 31,
+        "entailment": 0.17354455590248108,
+        "neutral": 0.20797348022460938,
+        "contradiction": 0.6184819340705872,
+        "context": {
+          "entailment": 0.17354455590248108,
+          "neutral": 0.20797348022460938,
+          "contradiction": 0.6184819340705872
+        },
+        "rawContext": {
+          "entailment": 0.17354455590248108,
+          "neutral": 0.20797348022460938,
+          "contradiction": 0.6184819340705872
+        },
+        "raw": {
+          "entailment": 0.17354455590248108,
+          "neutral": 0.20797348022460938,
+          "contradiction": 0.6184819340705872
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Una mujer levanta un vaso.",
+      "hypothesis": "Una mujer levanta un vaso.",
+      "expected": true,
+      "supported": true,
+      "probabilities": [
+        0.9938058853149414,
+        0.003909323830157518,
+        0.0022848467342555523
+      ],
+      "observation": {
+        "description": "Una mujer levanta un vaso.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": true,
+        "tokens": 16,
+        "entailment": 0.9938058853149414,
+        "neutral": 0.003909323830157518,
+        "contradiction": 0.0022848467342555523,
+        "context": {
+          "entailment": 0.9938058853149414,
+          "neutral": 0.003909323830157518,
+          "contradiction": 0.0022848467342555523
+        },
+        "rawContext": {
+          "entailment": 0.9938058853149414,
+          "neutral": 0.003909323830157518,
+          "contradiction": 0.0022848467342555523
+        },
+        "raw": {
+          "entailment": 0.9938058853149414,
+          "neutral": 0.003909323830157518,
+          "contradiction": 0.0022848467342555523
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "premise": "Una mujer levanta un vaso.",
+      "hypothesis": "Una mujer rompe un vaso.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.24958011507987976,
+        0.0020499262027442455,
+        0.7483699321746826
+      ],
+      "observation": {
+        "description": "Una mujer levanta un vaso.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 17,
+        "entailment": 0.24958011507987976,
+        "neutral": 0.0020499262027442455,
+        "contradiction": 0.7483699321746826,
+        "context": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "rawContext": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "raw": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Un perro está sobre la cama.",
+      "hypothesis": "Un gato está sobre la cama.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.01719091087579727,
+        0.015110828913748264,
+        0.9676982164382935
+      ],
+      "observation": {
+        "description": "Un perro está sobre la cama.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 19,
+        "entailment": 0.01719091087579727,
+        "neutral": 0.015110828913748264,
+        "contradiction": 0.9676982164382935,
+        "context": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "rawContext": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "raw": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "La puerta está cerrada.",
+      "hypothesis": "La puerta está abierta.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.17302563786506653,
+        0.004002487286925316,
+        0.8229718208312988
+      ],
+      "observation": {
+        "description": "La puerta está cerrada.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 15,
+        "entailment": 0.17302563786506653,
+        "neutral": 0.004002487286925316,
+        "contradiction": 0.8229718208312988,
+        "context": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "rawContext": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "raw": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "La puerta está cerrada.",
+      "hypothesis": "La puerta está cerrada.",
+      "expected": true,
+      "supported": true,
+      "probabilities": [
+        0.9925398230552673,
+        0.005615015048533678,
+        0.0018451855285093188
+      ],
+      "observation": {
+        "description": "La puerta está cerrada.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": true,
+        "tokens": 16,
+        "entailment": 0.9925398230552673,
+        "neutral": 0.005615015048533678,
+        "contradiction": 0.0018451855285093188,
+        "context": {
+          "entailment": 0.9925398230552673,
+          "neutral": 0.005615015048533678,
+          "contradiction": 0.0018451855285093188
+        },
+        "rawContext": {
+          "entailment": 0.9925398230552673,
+          "neutral": 0.005615015048533678,
+          "contradiction": 0.0018451855285093188
+        },
+        "raw": {
+          "entailment": 0.9925398230552673,
+          "neutral": 0.005615015048533678,
+          "contradiction": 0.0018451855285093188
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "premise": "Un hombre camina por la calle.",
+      "hypothesis": "Un hombre camina por la calle.",
+      "expected": true,
+      "supported": true,
+      "probabilities": [
+        0.993532657623291,
+        0.00441863015294075,
+        0.0020486940629780293
+      ],
+      "observation": {
+        "description": "Un hombre camina por la calle.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": true,
+        "tokens": 18,
+        "entailment": 0.993532657623291,
+        "neutral": 0.00441863015294075,
+        "contradiction": 0.0020486940629780293,
+        "context": {
+          "entailment": 0.993532657623291,
+          "neutral": 0.00441863015294075,
+          "contradiction": 0.0020486940629780293
+        },
+        "rawContext": {
+          "entailment": 0.993532657623291,
+          "neutral": 0.00441863015294075,
+          "contradiction": 0.0020486940629780293
+        },
+        "raw": {
+          "entailment": 0.993532657623291,
+          "neutral": 0.00441863015294075,
+          "contradiction": 0.0020486940629780293
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "premise": "A man runs through a forest.",
+      "hypothesis": "Un hombre corre por un bosque.",
+      "expected": true,
+      "supported": false,
+      "probabilities": [
+        0.36721161007881165,
+        0.015964141115546227,
+        0.6168242692947388
+      ],
+      "observation": {
+        "description": "A man runs through a forest.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 19,
+        "entailment": 0.36721161007881165,
+        "neutral": 0.015964141115546227,
+        "contradiction": 0.6168242692947388,
+        "context": {
+          "entailment": 0.36721161007881165,
+          "neutral": 0.015964141115546227,
+          "contradiction": 0.6168242692947388
+        },
+        "rawContext": {
+          "entailment": 0.36721161007881165,
+          "neutral": 0.015964141115546227,
+          "contradiction": 0.6168242692947388
+        },
+        "raw": {
+          "entailment": 0.36721161007881165,
+          "neutral": 0.015964141115546227,
+          "contradiction": 0.6168242692947388
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "A woman stands still in front of a man.",
+      "hypothesis": "La mujer se aleja del hombre.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.13459549844264984,
+        0.2383623570203781,
+        0.6270421147346497
+      ],
+      "observation": {
+        "description": "A woman stands still in front of a man.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 23,
+        "entailment": 0.13459549844264984,
+        "neutral": 0.2383623570203781,
+        "contradiction": 0.6270421147346497,
+        "context": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "rawContext": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "raw": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "A blue car is parked in a garage.",
+      "hypothesis": "Un coche rojo está aparcado en un garaje.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.42079266905784607,
+        0.014539516530930996,
+        0.564667820930481
+      ],
+      "observation": {
+        "description": "A blue car is parked in a garage.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 26,
+        "entailment": 0.42079266905784607,
+        "neutral": 0.014539516530930996,
+        "contradiction": 0.564667820930481,
+        "context": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "rawContext": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "raw": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Una mujer está sentada en una silla.",
+      "hypothesis": "Ella quiere viajar a París.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.0009682885138317943,
+        0.9836302399635315,
+        0.015401473268866539
+      ],
+      "observation": {
+        "description": "Una mujer está sentada en una silla.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 19,
+        "entailment": 0.0009682885138317943,
+        "neutral": 0.9836302399635315,
+        "contradiction": 0.015401473268866539,
+        "context": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "rawContext": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "raw": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Un hombre está de pie.",
+      "hypothesis": "Juan está de pie.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.031246110796928406,
+        0.04807991534471512,
+        0.9206740260124207
+      ],
+      "observation": {
+        "description": "Un hombre está de pie.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 15,
+        "entailment": 0.031246110796928406,
+        "neutral": 0.04807991534471512,
+        "contradiction": 0.9206740260124207,
+        "context": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "rawContext": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "raw": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Una cartela indica 40 YEARS LATER.",
+      "hypothesis": "Han pasado cuarenta años.",
+      "expected": true,
+      "supported": true,
+      "probabilities": [
+        0.8303476572036743,
+        0.13040724396705627,
+        0.0392451174557209
+      ],
+      "observation": {
+        "description": "Una cartela indica 40 YEARS LATER.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": true,
+        "tokens": 21,
+        "entailment": 0.8303476572036743,
+        "neutral": 0.13040724396705627,
+        "contradiction": 0.0392451174557209,
+        "context": {
+          "entailment": 0.8303476572036743,
+          "neutral": 0.13040724396705627,
+          "contradiction": 0.0392451174557209
+        },
+        "rawContext": {
+          "entailment": 0.8303476572036743,
+          "neutral": 0.13040724396705627,
+          "contradiction": 0.0392451174557209
+        },
+        "raw": {
+          "entailment": 0.8303476572036743,
+          "neutral": 0.13040724396705627,
+          "contradiction": 0.0392451174557209
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "premise": "Dos personas conversan en una habitación.",
+      "hypothesis": "Dos personas están hablando.",
+      "expected": true,
+      "supported": true,
+      "probabilities": [
+        0.9923232793807983,
+        0.004911292809993029,
+        0.0027653200086206198
+      ],
+      "observation": {
+        "description": "Dos personas conversan en una habitación.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": true,
+        "tokens": 17,
+        "entailment": 0.9923232793807983,
+        "neutral": 0.004911292809993029,
+        "contradiction": 0.0027653200086206198,
+        "context": {
+          "entailment": 0.9923232793807983,
+          "neutral": 0.004911292809993029,
+          "contradiction": 0.0027653200086206198
+        },
+        "rawContext": {
+          "entailment": 0.9923232793807983,
+          "neutral": 0.004911292809993029,
+          "contradiction": 0.0027653200086206198
+        },
+        "raw": {
+          "entailment": 0.9923232793807983,
+          "neutral": 0.004911292809993029,
+          "contradiction": 0.0027653200086206198
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "premise": "Una mujer no abre la puerta.",
+      "hypothesis": "Una mujer abre la puerta.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.015774140134453773,
+        0.002230155048891902,
+        0.981995701789856
+      ],
+      "observation": {
+        "description": "Una mujer no abre la puerta.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 17,
+        "entailment": 0.015774140134453773,
+        "neutral": 0.002230155048891902,
+        "contradiction": 0.981995701789856,
+        "context": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "rawContext": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "raw": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Una mujer levanta un vaso.",
+      "hypothesis": "Una mujer rompe un vaso.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.24958011507987976,
+        0.0020499262027442455,
+        0.7483699321746826
+      ],
+      "observation": {
+        "description": "Una mujer levanta un vaso.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 35,
+        "entailment": 0.13132314383983612,
+        "neutral": 0.003268028376623988,
+        "contradiction": 0.8654088377952576,
+        "context": {
+          "entailment": 0.13132314383983612,
+          "neutral": 0.003268028376623988,
+          "contradiction": 0.8654088377952576
+        },
+        "rawContext": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "raw": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Una mujer levanta un vaso.",
+      "hypothesis": "Una mujer rompe un vaso.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.24958011507987976,
+        0.0020499262027442455,
+        0.7483699321746826
+      ],
+      "observation": {
+        "description": "Una mujer levanta un vaso.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 38,
+        "entailment": 0.11183720082044601,
+        "neutral": 0.0027913039084523916,
+        "contradiction": 0.8853715062141418,
+        "context": {
+          "entailment": 0.11183720082044601,
+          "neutral": 0.0027913039084523916,
+          "contradiction": 0.8853715062141418
+        },
+        "rawContext": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "raw": {
+          "entailment": 0.24958011507987976,
+          "neutral": 0.0020499262027442455,
+          "contradiction": 0.7483699321746826
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Un perro está sobre la cama.",
+      "hypothesis": "Un gato está sobre la cama.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.01719091087579727,
+        0.015110828913748264,
+        0.9676982164382935
+      ],
+      "observation": {
+        "description": "Un perro está sobre la cama.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 37,
+        "entailment": 0.024141445755958557,
+        "neutral": 0.04055803641676903,
+        "contradiction": 0.9353005886077881,
+        "context": {
+          "entailment": 0.024141445755958557,
+          "neutral": 0.04055803641676903,
+          "contradiction": 0.9353005886077881
+        },
+        "rawContext": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "raw": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Un perro está sobre la cama.",
+      "hypothesis": "Un gato está sobre la cama.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.01719091087579727,
+        0.015110828913748264,
+        0.9676982164382935
+      ],
+      "observation": {
+        "description": "Un perro está sobre la cama.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 40,
+        "entailment": 0.02102886326611042,
+        "neutral": 0.03489096462726593,
+        "contradiction": 0.944080114364624,
+        "context": {
+          "entailment": 0.02102886326611042,
+          "neutral": 0.03489096462726593,
+          "contradiction": 0.944080114364624
+        },
+        "rawContext": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "raw": {
+          "entailment": 0.01719091087579727,
+          "neutral": 0.015110828913748264,
+          "contradiction": 0.9676982164382935
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "La puerta está cerrada.",
+      "hypothesis": "La puerta está abierta.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.17302563786506653,
+        0.004002487286925316,
+        0.8229718208312988
+      ],
+      "observation": {
+        "description": "La puerta está cerrada.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 33,
+        "entailment": 0.0679931640625,
+        "neutral": 0.002444944344460964,
+        "contradiction": 0.9295618534088135,
+        "context": {
+          "entailment": 0.0679931640625,
+          "neutral": 0.002444944344460964,
+          "contradiction": 0.9295618534088135
+        },
+        "rawContext": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "raw": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "La puerta está cerrada.",
+      "hypothesis": "La puerta está abierta.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.17302563786506653,
+        0.004002487286925316,
+        0.8229718208312988
+      ],
+      "observation": {
+        "description": "La puerta está cerrada.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 36,
+        "entailment": 0.0794888287782669,
+        "neutral": 0.0030929469503462315,
+        "contradiction": 0.9174182415008545,
+        "context": {
+          "entailment": 0.0794888287782669,
+          "neutral": 0.0030929469503462315,
+          "contradiction": 0.9174182415008545
+        },
+        "rawContext": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "raw": {
+          "entailment": 0.17302563786506653,
+          "neutral": 0.004002487286925316,
+          "contradiction": 0.8229718208312988
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "A woman stands still in front of a man.",
+      "hypothesis": "La mujer se aleja del hombre.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.13459549844264984,
+        0.2383623570203781,
+        0.6270421147346497
+      ],
+      "observation": {
+        "description": "A woman stands still in front of a man.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 41,
+        "entailment": 0.1679483950138092,
+        "neutral": 0.38075605034828186,
+        "contradiction": 0.45129555463790894,
+        "context": {
+          "entailment": 0.1679483950138092,
+          "neutral": 0.38075605034828186,
+          "contradiction": 0.45129555463790894
+        },
+        "rawContext": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "raw": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "A woman stands still in front of a man.",
+      "hypothesis": "La mujer se aleja del hombre.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.13459549844264984,
+        0.2383623570203781,
+        0.6270421147346497
+      ],
+      "observation": {
+        "description": "A woman stands still in front of a man.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 44,
+        "entailment": 0.13335740566253662,
+        "neutral": 0.3075423836708069,
+        "contradiction": 0.5591001510620117,
+        "context": {
+          "entailment": 0.13335740566253662,
+          "neutral": 0.3075423836708069,
+          "contradiction": 0.5591001510620117
+        },
+        "rawContext": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "raw": {
+          "entailment": 0.13459549844264984,
+          "neutral": 0.2383623570203781,
+          "contradiction": 0.6270421147346497
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "A blue car is parked in a garage.",
+      "hypothesis": "Un coche rojo está aparcado en un garaje.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.42079266905784607,
+        0.014539516530930996,
+        0.564667820930481
+      ],
+      "observation": {
+        "description": "A blue car is parked in a garage.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 44,
+        "entailment": 0.6498868465423584,
+        "neutral": 0.015079092234373093,
+        "contradiction": 0.3350341022014618,
+        "context": {
+          "entailment": 0.6498868465423584,
+          "neutral": 0.015079092234373093,
+          "contradiction": 0.3350341022014618
+        },
+        "rawContext": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "raw": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "A blue car is parked in a garage.",
+      "hypothesis": "Un coche rojo está aparcado en un garaje.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.42079266905784607,
+        0.014539516530930996,
+        0.564667820930481
+      ],
+      "observation": {
+        "description": "A blue car is parked in a garage.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 47,
+        "entailment": 0.48475879430770874,
+        "neutral": 0.02607686072587967,
+        "contradiction": 0.4891643524169922,
+        "context": {
+          "entailment": 0.48475879430770874,
+          "neutral": 0.02607686072587967,
+          "contradiction": 0.4891643524169922
+        },
+        "rawContext": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "raw": {
+          "entailment": 0.42079266905784607,
+          "neutral": 0.014539516530930996,
+          "contradiction": 0.564667820930481
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Una mujer está sentada en una silla.",
+      "hypothesis": "Ella quiere viajar a París.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.0009682885138317943,
+        0.9836302399635315,
+        0.015401473268866539
+      ],
+      "observation": {
+        "description": "Una mujer está sentada en una silla.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 37,
+        "entailment": 0.0012739014346152544,
+        "neutral": 0.9755468368530273,
+        "contradiction": 0.02317926660180092,
+        "context": {
+          "entailment": 0.0012739014346152544,
+          "neutral": 0.9755468368530273,
+          "contradiction": 0.02317926660180092
+        },
+        "rawContext": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "raw": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Una mujer está sentada en una silla.",
+      "hypothesis": "Ella quiere viajar a París.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.0009682885138317943,
+        0.9836302399635315,
+        0.015401473268866539
+      ],
+      "observation": {
+        "description": "Una mujer está sentada en una silla.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 40,
+        "entailment": 0.001139625790528953,
+        "neutral": 0.9744051098823547,
+        "contradiction": 0.024455225095152855,
+        "context": {
+          "entailment": 0.001139625790528953,
+          "neutral": 0.9744051098823547,
+          "contradiction": 0.024455225095152855
+        },
+        "rawContext": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "raw": {
+          "entailment": 0.0009682885138317943,
+          "neutral": 0.9836302399635315,
+          "contradiction": 0.015401473268866539
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "Un hombre está de pie.",
+      "hypothesis": "Juan está de pie.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.031246110796928406,
+        0.04807991534471512,
+        0.9206740260124207
+      ],
+      "observation": {
+        "description": "Un hombre está de pie.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 33,
+        "entailment": 0.017247188836336136,
+        "neutral": 0.20713721215724945,
+        "contradiction": 0.7756156325340271,
+        "context": {
+          "entailment": 0.017247188836336136,
+          "neutral": 0.20713721215724945,
+          "contradiction": 0.7756156325340271
+        },
+        "rawContext": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "raw": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Un hombre está de pie.",
+      "hypothesis": "Juan está de pie.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.031246110796928406,
+        0.04807991534471512,
+        0.9206740260124207
+      ],
+      "observation": {
+        "description": "Un hombre está de pie.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 36,
+        "entailment": 0.0142305176705122,
+        "neutral": 0.1466868817806244,
+        "contradiction": 0.839082658290863,
+        "context": {
+          "entailment": 0.0142305176705122,
+          "neutral": 0.1466868817806244,
+          "contradiction": 0.839082658290863
+        },
+        "rawContext": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "raw": {
+          "entailment": 0.031246110796928406,
+          "neutral": 0.04807991534471512,
+          "contradiction": 0.9206740260124207
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Una mujer no abre la puerta.",
+      "hypothesis": "Una mujer abre la puerta.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.015774140134453773,
+        0.002230155048891902,
+        0.981995701789856
+      ],
+      "observation": {
+        "description": "Una mujer no abre la puerta.",
+        "uncertainties": [
+          "No se reconocen detalles adicionales."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 35,
+        "entailment": 0.037018224596977234,
+        "neutral": 0.002684200881049037,
+        "contradiction": 0.9602975249290466,
+        "context": {
+          "entailment": 0.037018224596977234,
+          "neutral": 0.002684200881049037,
+          "contradiction": 0.9602975249290466
+        },
+        "rawContext": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "raw": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "contradicted": true
+      }
+    },
+    {
+      "premise": "Una mujer no abre la puerta.",
+      "hypothesis": "Una mujer abre la puerta.",
+      "expected": false,
+      "supported": false,
+      "probabilities": [
+        0.015774140134453773,
+        0.002230155048891902,
+        0.981995701789856
+      ],
+      "observation": {
+        "description": "Una mujer no abre la puerta.",
+        "uncertainties": [
+          "The exact identities and purposes are unclear."
+        ]
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 38,
+        "entailment": 0.016587309539318085,
+        "neutral": 0.0025519856717437506,
+        "contradiction": 0.980860710144043,
+        "context": {
+          "entailment": 0.016587309539318085,
+          "neutral": 0.0025519856717437506,
+          "contradiction": 0.980860710144043
+        },
+        "rawContext": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "raw": {
+          "entailment": 0.015774140134453773,
+          "neutral": 0.002230155048891902,
+          "contradiction": 0.981995701789856
+        },
+        "contradicted": true
+      }
+    }
+  ],
+  "knownAbstentions": [
+    {
+      "premise": "A red door is shut and a man sits next to it.",
+      "hypothesis": "Un hombre está sentado junto a una puerta cerrada.",
+      "expected": true,
+      "supported": false,
+      "probabilities": [
+        0.17354455590248108,
+        0.20797348022460938,
+        0.6184819340705872
+      ],
+      "observation": {
+        "description": "A red door is shut and a man sits next to it.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 31,
+        "entailment": 0.17354455590248108,
+        "neutral": 0.20797348022460938,
+        "contradiction": 0.6184819340705872,
+        "context": {
+          "entailment": 0.17354455590248108,
+          "neutral": 0.20797348022460938,
+          "contradiction": 0.6184819340705872
+        },
+        "rawContext": {
+          "entailment": 0.17354455590248108,
+          "neutral": 0.20797348022460938,
+          "contradiction": 0.6184819340705872
+        },
+        "raw": {
+          "entailment": 0.17354455590248108,
+          "neutral": 0.20797348022460938,
+          "contradiction": 0.6184819340705872
+        },
+        "contradicted": false
+      }
+    },
+    {
+      "premise": "A man runs through a forest.",
+      "hypothesis": "Un hombre corre por un bosque.",
+      "expected": true,
+      "supported": false,
+      "probabilities": [
+        0.36721161007881165,
+        0.015964141115546227,
+        0.6168242692947388
+      ],
+      "observation": {
+        "description": "A man runs through a forest.",
+        "uncertainties": []
+      },
+      "actual": {
+        "supported": false,
+        "tokens": 19,
+        "entailment": 0.36721161007881165,
+        "neutral": 0.015964141115546227,
+        "contradiction": 0.6168242692947388,
+        "context": {
+          "entailment": 0.36721161007881165,
+          "neutral": 0.015964141115546227,
+          "contradiction": 0.6168242692947388
+        },
+        "rawContext": {
+          "entailment": 0.36721161007881165,
+          "neutral": 0.015964141115546227,
+          "contradiction": 0.6168242692947388
+        },
+        "raw": {
+          "entailment": 0.36721161007881165,
+          "neutral": 0.015964141115546227,
+          "contradiction": 0.6168242692947388
+        },
+        "contradicted": false
+      }
+    }
+  ],
+  "longContext": {
+    "supported": false,
+    "tokens": 609
+  },
+  "tooManyFacts": {
+    "supported": false,
+    "tokens": 109
+  },
+  "scope": "Actual FP32 ONNX inference through production Node/Python verification. Replays neutral captions from two real Windows vision runs; no new image inference or installed-app export proof. All eight recorded positives and unrelated observations must preserve expected decisions. Full qualified context must favor support; full passage or a complete factual sentence must score >=.75 with >=.2 margin and the raw facts must also favor the full hypothesis. Raw full-context contradiction and strong contradictions anywhere block approval. Every sentence, the complete hypothesis and all real observation limits are retained; empty metadata is not added. Generic wrong object/action/color/identity/negation cases include irrelevant-limit variants. True but uncertain equivalents are recorded as abstentions.",
+  "temporalCorpus": [
+    {
+      "observation": {
+        "description": "Una mujer está delante de una puerta cerrada. Después abre la puerta.",
+        "uncertainties": []
+      },
+      "hypothesis": "Una mujer abre la puerta.",
+      "expected": true,
+      "actual": {
+        "supported": true,
+        "tokens": 25,
+        "entailment": 0.9921601414680481,
+        "neutral": 0.002765173790976405,
+        "contradiction": 0.005074731539934874,
+        "context": {
+          "entailment": 0.9921601414680481,
+          "neutral": 0.002765173790976405,
+          "contradiction": 0.005074731539934874
+        },
+        "rawContext": {
+          "entailment": 0.9921601414680481,
+          "neutral": 0.002765173790976405,
+          "contradiction": 0.005074731539934874
+        },
+        "raw": {
+          "entailment": 0.9921601414680481,
+          "neutral": 0.002765173790976405,
+          "contradiction": 0.005074731539934874
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "observation": {
+        "description": "Al principio un hombre tiene el brazo abajo. Después levanta el brazo.",
+        "uncertainties": []
+      },
+      "hypothesis": "Un hombre levanta el brazo.",
+      "expected": true,
+      "actual": {
+        "supported": true,
+        "tokens": 27,
+        "entailment": 0.9908825755119324,
+        "neutral": 0.003121978836134076,
+        "contradiction": 0.005995380226522684,
+        "context": {
+          "entailment": 0.9908825755119324,
+          "neutral": 0.003121978836134076,
+          "contradiction": 0.005995380226522684
+        },
+        "rawContext": {
+          "entailment": 0.9908825755119324,
+          "neutral": 0.003121978836134076,
+          "contradiction": 0.005995380226522684
+        },
+        "raw": {
+          "entailment": 0.9908825755119324,
+          "neutral": 0.003121978836134076,
+          "contradiction": 0.005995380226522684
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "observation": {
+        "description": "Un coche está aparcado. Luego empieza a moverse por la calle.",
+        "uncertainties": []
+      },
+      "hypothesis": "Un coche se mueve por la calle.",
+      "expected": true,
+      "actual": {
+        "supported": true,
+        "tokens": 28,
+        "entailment": 0.9822270274162292,
+        "neutral": 0.0043580071069300175,
+        "contradiction": 0.013414994813501835,
+        "context": {
+          "entailment": 0.9822270274162292,
+          "neutral": 0.0043580071069300175,
+          "contradiction": 0.013414994813501835
+        },
+        "rawContext": {
+          "entailment": 0.9822270274162292,
+          "neutral": 0.0043580071069300175,
+          "contradiction": 0.013414994813501835
+        },
+        "raw": {
+          "entailment": 0.9822270274162292,
+          "neutral": 0.0043580071069300175,
+          "contradiction": 0.013414994813501835
+        },
+        "contradicted": false,
+        "source": "full"
+      }
+    },
+    {
+      "observation": {
+        "description": "Un hombre abre una puerta. Una mujer se sienta.",
+        "uncertainties": []
+      },
+      "hypothesis": "La mujer abre la puerta.",
+      "expected": false,
+      "actual": {
+        "supported": false,
+        "tokens": 22,
+        "entailment": 0.8022940754890442,
+        "neutral": 0.007679035887122154,
+        "contradiction": 0.1900269091129303,
+        "context": {
+          "entailment": 0.8022940754890442,
+          "neutral": 0.007679035887122154,
+          "contradiction": 0.1900269091129303
+        },
+        "rawContext": {
+          "entailment": 0.8022940754890442,
+          "neutral": 0.007679035887122154,
+          "contradiction": 0.1900269091129303
+        },
+        "raw": {
+          "entailment": 0.8022940754890442,
+          "neutral": 0.007679035887122154,
+          "contradiction": 0.1900269091129303
+        },
+        "contradicted": true
+      }
+    }
+  ]
+}

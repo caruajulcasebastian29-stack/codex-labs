@@ -1,0 +1,50 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, writeFile, rename, rm, readdir, statfs } from 'node:fs/promises';
+import { createWriteStream } from 'node:fs';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { Transform } from 'node:stream';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import type { Request } from 'express';
+import { MediaProjectSchema, type MediaProject } from '../../shared/src/types';
+import type { Engine } from './engine';
+const run=promisify(execFile);
+const formats='mov,matroska,webm,avi,mpegts,ogg,asf,mpeg';
+const extensions=new Set(['.mp4','.m4v','.mov','.mkv','.webm','.avi','.ts','.ogg','.wmv','.mpg','.mpeg']);
+const maxBytes=32*1024**3;
+export class ProjectError extends Error { constructor(message:string,readonly status=400){super(message);} }
+export class Projects {
+ private importing=false;
+ constructor(private engine:Engine){}
+ get root(){return path.join(this.engine.directory,'projects');}
+ folder(id:string){if(!/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(id))throw new ProjectError('Proyecto no encontrado.',404);return path.join(this.root,id);}
+ async get(id:string):Promise<MediaProject>{try{const project=MediaProjectSchema.parse(JSON.parse(await readFile(path.join(this.folder(id),'project.json'),'utf8')));if(project.id!==id)throw new Error('Identidad inválida');return project;}catch(e){if(e instanceof ProjectError)throw e;throw new ProjectError('No se pudo abrir el proyecto.',404);}}
+ async list(){await mkdir(this.root,{recursive:true});const dirs=await readdir(this.root,{withFileTypes:true});const projects:MediaProject[]=[];let skipped=0;for(const d of dirs){if(d.isDirectory()&&!d.name.startsWith('.')){try{projects.push(await this.get(d.name));}catch{skipped++;}}}return {projects:projects.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)),skipped};}
+ async import(req:Request){
+  if(this.importing)throw new ProjectError('Ya hay una importación en curso. Espera a que termine.',409);
+  this.importing=true;let temp='';
+  try{
+   if(req.get('content-type')!=='application/octet-stream')throw new ProjectError('Envía el archivo de video original.');
+   let originalName:string;try{originalName=decodeURIComponent(req.get('x-file-name')||'');}catch{throw new ProjectError('El nombre del archivo no es válido.');}
+   originalName=originalName.split(/[\\/]/).pop()!.replace(/[\x00-\x1f]/g,'').slice(0,240);
+   const ext=path.extname(originalName).toLowerCase();if(!extensions.has(ext))throw new ProjectError('Formato no admitido. Usa MP4, MOV, MKV, WebM, AVI, TS, OGG, WMV o MPEG.');
+   const size=Number(req.get('x-file-size'));
+   if(!Number.isSafeInteger(size)||size<=0||size>maxBytes)throw new ProjectError('El archivo debe tener contenido y no superar 32 GB.',413);
+   await mkdir(this.root,{recursive:true});const disk=await statfs(this.root);if(disk.bavail*disk.bsize<size+1024**3)throw new ProjectError('No hay espacio suficiente. Se necesita el tamaño de la película más 1 GB libre.',507);
+   const id=randomUUID();temp=path.join(this.root,'.import-'+id);await mkdir(temp);const filename='source'+ext;const source=path.join(temp,filename);let received=0;
+   const counter=new Transform({transform(chunk,_encoding,callback){received+=chunk.length;callback(received>size?new ProjectError('El tamaño recibido supera el declarado.',413):null,chunk);}});
+   await pipeline(req,counter,createWriteStream(source,{flags:'wx'}));
+   if(received!==size)throw new ProjectError('La transferencia quedó incompleta. Vuelve a seleccionar la película.');
+   const settings=await this.engine.settings();let meta:any;
+   try{const {stdout}=await run(settings.ffprobePath,['-v','error','-protocol_whitelist','file,pipe','-format_whitelist',formats,'-show_format','-show_streams','-of','json',source],{timeout:120000,maxBuffer:4*1024**2,windowsHide:true});meta=JSON.parse(stdout);}catch(e){throw new ProjectError((e as NodeJS.ErrnoException).code==='ENOENT'?'FFprobe no está disponible. Revisa Configuración.':'No se pudo leer el video. Puede estar dañado, protegido o tener un formato incompatible.');}
+   const streams=Array.isArray(meta.streams)?meta.streams:[];
+   const video=streams.find((s:any)=>s.codec_type==='video'&&!s.disposition?.attached_pic);const duration=Number(meta.format?.duration||video?.duration);
+   if(!video||!(video.width>0&&video.height>0)||!Number.isFinite(duration)||duration<=0)throw new ProjectError('El archivo no contiene una película con duración y dimensiones válidas.');
+   const [n,d]=String(video.avg_frame_rate||'0/1').split('/').map(Number);const fps=d&&Number.isFinite(n/d)?Math.round(n/d*1000)/1000:0;
+   const timestamp=new Date().toISOString();const project:MediaProject={id,name:originalName.replace(/\.[^.]+$/,'')||'Película',originalName,sourceMediaId:filename,duration,resolution:{width:video.width,height:video.height},fps,currentStage:2,createdAt:timestamp,updatedAt:timestamp,schemaVersion:1,sizeBytes:received,videoCodec:video.codec_name||'desconocido',container:meta.format?.format_name||'desconocido',audioTracks:streams.filter((s:any)=>s.codec_type==='audio').map((s:any)=>({index:s.index,codec:s.codec_name||'desconocido',channels:s.channels||0,language:!s.tags?.language||s.tags.language==='und'?'Sin indicar':s.tags.language}))};
+   await writeFile(path.join(temp,'project.json'),JSON.stringify(project,null,2),{flag:'wx',mode:0o600});await rename(temp,this.folder(id));temp='';return project;
+  }finally{if(temp)await rm(temp,{recursive:true,force:true});this.importing=false;}
+ }
+ async media(id:string){const p=await this.get(id);if(!p.sourceMediaId||!/^source\.[a-z0-9]+$/.test(p.sourceMediaId))throw new ProjectError('Archivo del proyecto inválido.',404);return path.join(this.folder(id),p.sourceMediaId);}
+}

@@ -1,0 +1,12 @@
+{
+  "version": "3.11",
+  "url": "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11-setup.exe",
+  "sha256": "38d49f8fe09b1c332b01d0940e57b7258f4447733643273a01c59959ad9d3b0a",
+  "bytes": 1564991,
+  "checksumProvenance": "https://github.com/microsoft/winget-pkgs/blob/5b99435d994f49a075a80356528f6f423344d613/manifests/n/NSIS/NSIS/3.11/NSIS.NSIS.installer.yaml",
+  "actualDownloadVerified": true,
+  "windowsSilentInstallVerifiedLocally": false,
+  "ciDistribution": "repository-pinned-binary",
+  "repositoryPath": "build-tools/nsis-3.11-setup.exe",
+  "networkRequiredByNsisStep": false
+}

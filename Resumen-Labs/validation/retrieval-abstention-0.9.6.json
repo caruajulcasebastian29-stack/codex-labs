@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "retrieval-abstention-visual-verification",
+  "scope": "General retrieval correction: a text-only null selection no longer skips remaining ranked candidates. Every accepted candidate still requires independent visual verification with unchanged thresholds. Not yet verified on native Windows real models.",
+  "triggerRun": 45279239783,
+  "nativeWindowsVerified": false,
+  "synchronizationTestsPassed": 36,
+  "buildPassed": true,
+  "candidateExhaustion": "Remove the actually inspected window even when the text selector returned null; remember abstention within the batch to avoid repeating the same text request.",
+  "regressions": [
+    "Reject text decoy and verify a remaining valid image.",
+    "Reject all images when none passes visual verification.",
+    "Retain manual fallback and explicit approval requirements.",
+    "Do not reuse old approvals after forced fresh study."
+  ],
+  "acceptanceThresholdsChanged": false,
+  "sourceSha256": {
+    "server/src/synchronization.ts": "a7dce9a5769dcc5dc3ede4ee667122e74f72ed8fcee4135d90c51498f5bd13c8",
+    "tests/synchronization.test.ts": "35bcddcf5802714e4b0856a4c5f172f1542c44daa5e676facfab7cdced428740"
+  }
+}

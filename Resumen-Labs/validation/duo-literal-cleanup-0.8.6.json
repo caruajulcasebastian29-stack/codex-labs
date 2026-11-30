@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-08",
+  "previousRealRun": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42521755192",
+  "observed": {
+    "presenterDirectionsAbsent": true,
+    "repeatedSentencesAbsent": false,
+    "actualCommentOrSketchTurns": 2
+  },
+  "fix": "Literal sentence cleanup within each source event, with full raw draft archived for restoration; direct-script sampling variation only; factual-analysis settings retained.",
+  "sourcePreservation": "All unique sentences and original evidence references retained; question/statement, accent, case, title and decimal distinctions are not merged.",
+  "scope": "Generated duo drafts only, never manual edits.",
+  "realModelPilot": "pending",
+  "narrativeQualityVerified": false
+}

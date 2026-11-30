@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-08",
+  "observedWithRealModel": "qwen2.5:3b",
+  "failedRun": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42519134604",
+  "failure": "Duplicated punchline metadata was paraphrased rather than identical to the spoken turn; three validation retries failed.",
+  "verifiedBeforeFailure": {
+    "updatedVersion": "0.8.4",
+    "nativeBridgeApplyVerified": true,
+    "dataPreserved": true,
+    "targetedTestsVerified": true,
+    "voiceSynthesisVerified": true,
+    "duoTimelineVerified": true,
+    "duoCacheReuseVerified": true,
+    "transcriberUnchanged": true
+  },
+  "fix": "Generate the spoken line only once. Derive saved punchline metadata from the last real comic turn on the server. Keep event IDs, source ranges, scene protection and manual edits unchanged.",
+  "newRealModelValidation": "pending",
+  "narrativeQualityVerified": false
+}

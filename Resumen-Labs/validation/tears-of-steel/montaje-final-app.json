@@ -1,0 +1,381 @@
+{
+  "plan": {
+    "version": 1,
+    "revision": "01e4053f-4a5e-4d21-8ec3-aec0b29338d7",
+    "voiceRunId": "ea194baa-10aa-4e19-a663-25498f9c4504",
+    "createdAt": "2026-11-14T19:42:14.992Z",
+    "reviewedAt": "2026-11-14T19:42:20.468Z",
+    "settings": {
+      "format": "youtube",
+      "resolution": "720",
+      "fit": "contain",
+      "captions": "standard",
+      "repetition": "reject"
+    },
+    "clips": [
+      {
+        "id": "clip-1",
+        "paragraphId": "block-1:event-1:block-1:event-1:turn-1",
+        "text": "Thom quiere ser alguien en el espacio. Pero admite que le asusta el brazo robótico de Celia, y ella termina la relación.",
+        "sourceStart": 27,
+        "frameStart": 0,
+        "frames": 120,
+        "evidenceStart": 27,
+        "evidenceEnd": 43,
+        "sourceGroup": "block-1:event-1"
+      },
+      {
+        "id": "clip-2",
+        "paragraphId": "block-1:event-1:block-1:event-1:turn-1",
+        "text": "Thom quiere ser alguien en el espacio. Pero admite que le asusta el brazo robótico de Celia, y ella termina la relación.",
+        "sourceStart": 31,
+        "frameStart": 120,
+        "frames": 82,
+        "evidenceStart": 27,
+        "evidenceEnd": 43,
+        "sourceGroup": "block-1:event-1"
+      },
+      {
+        "id": "clip-3",
+        "paragraphId": "block-1:event-2:block-1:event-2:turn-1",
+        "text": "Cuarenta años después, un equipo anuncia que la memoria de un robot quedó guardada.",
+        "sourceStart": 43,
+        "frameStart": 202,
+        "frames": 120,
+        "evidenceStart": 43,
+        "evidenceEnd": 55,
+        "sourceGroup": "block-1:event-2"
+      },
+      {
+        "id": "clip-4",
+        "paragraphId": "block-1:event-2:block-1:event-2:turn-1",
+        "text": "Cuarenta años después, un equipo anuncia que la memoria de un robot quedó guardada.",
+        "sourceStart": 47,
+        "frameStart": 322,
+        "frames": 33,
+        "evidenceStart": 43,
+        "evidenceEnd": 55,
+        "sourceGroup": "block-1:event-2"
+      },
+      {
+        "id": "clip-5",
+        "paragraphId": "block-1:event-3:block-1:event-3:turn-1",
+        "text": "El equipo prepara a Thom para recrear el encuentro con Celia y sobrescribir esa memoria. Le piden que sea tierno y honesto.",
+        "sourceStart": 191,
+        "frameStart": 355,
+        "frames": 106,
+        "evidenceStart": 191,
+        "evidenceEnd": 211,
+        "sourceGroup": "block-1:event-3"
+      },
+      {
+        "id": "clip-6",
+        "paragraphId": "block-1:event-3:block-1:event-3:turn-1",
+        "text": "El equipo prepara a Thom para recrear el encuentro con Celia y sobrescribir esa memoria. Le piden que sea tierno y honesto.",
+        "sourceStart": 231,
+        "frameStart": 461,
+        "frames": 90,
+        "evidenceStart": 231,
+        "evidenceEnd": 248,
+        "sourceGroup": "block-1:event-3"
+      },
+      {
+        "id": "clip-7",
+        "paragraphId": "block-1:event-3:block-1:event-3:turn-1",
+        "text": "El equipo prepara a Thom para recrear el encuentro con Celia y sobrescribir esa memoria. Le piden que sea tierno y honesto.",
+        "sourceStart": 252,
+        "frameStart": 551,
+        "frames": 40,
+        "evidenceStart": 252,
+        "evidenceEnd": 280,
+        "sourceGroup": "block-1:event-3"
+      },
+      {
+        "id": "clip-8",
+        "paragraphId": "block-1:event-3:block-1:event-3:turn-2",
+        "text": "¡Le dan más instrucciones que a un mueble para montar!",
+        "sourceStart": 253.33333333333334,
+        "frameStart": 591,
+        "frames": 100,
+        "evidenceStart": 252,
+        "evidenceEnd": 280,
+        "sourceGroup": "block-1:event-3"
+      },
+      {
+        "id": "clip-9",
+        "paragraphId": "block-1:event-3:block-1:event-3:turn-3",
+        "text": "Y ninguna trae una llave para arreglar lo que dijo.",
+        "sourceStart": 256.6666666666667,
+        "frameStart": 691,
+        "frames": 8,
+        "evidenceStart": 252,
+        "evidenceEnd": 280,
+        "sourceGroup": "block-1:event-3"
+      },
+      {
+        "id": "clip-10",
+        "paragraphId": "block-1:event-3:block-1:event-3:turn-3",
+        "text": "Y ninguna trae una llave para arreglar lo que dijo.",
+        "sourceStart": 292,
+        "frameStart": 699,
+        "frames": 84,
+        "evidenceStart": 292,
+        "evidenceEnd": 308,
+        "sourceGroup": "block-1:event-3"
+      },
+      {
+        "id": "clip-11",
+        "paragraphId": "block-1:event-4:block-1:event-4:turn-1",
+        "text": "Avisan que quedan dos minutos. Thom admite que fue un idiota, pero Celia le reprocha que le rompiera el corazón y la dejara en la Tierra.",
+        "sourceStart": 339,
+        "frameStart": 783,
+        "frames": 63,
+        "evidenceStart": 339,
+        "evidenceEnd": 343,
+        "sourceGroup": "block-1:event-4"
+      },
+      {
+        "id": "clip-12",
+        "paragraphId": "block-1:event-4:block-1:event-4:turn-1",
+        "text": "Avisan que quedan dos minutos. Thom admite que fue un idiota, pero Celia le reprocha que le rompiera el corazón y la dejara en la Tierra.",
+        "sourceStart": 356,
+        "frameStart": 846,
+        "frames": 93,
+        "evidenceStart": 356,
+        "evidenceEnd": 362,
+        "sourceGroup": "block-1:event-4"
+      },
+      {
+        "id": "clip-13",
+        "paragraphId": "block-1:event-4:block-1:event-4:turn-1",
+        "text": "Avisan que quedan dos minutos. Thom admite que fue un idiota, pero Celia le reprocha que le rompiera el corazón y la dejara en la Tierra.",
+        "sourceStart": 383,
+        "frameStart": 939,
+        "frames": 105,
+        "evidenceStart": 383,
+        "evidenceEnd": 390,
+        "sourceGroup": "block-1:event-4"
+      },
+      {
+        "id": "clip-14",
+        "paragraphId": "block-1:event-4:block-1:event-4:turn-2",
+        "text": "Él lo reconoce y pide perdón.",
+        "sourceStart": 386.5,
+        "frameStart": 1044,
+        "frames": 3,
+        "evidenceStart": 383,
+        "evidenceEnd": 390,
+        "sourceGroup": "block-1:event-4"
+      },
+      {
+        "id": "clip-15",
+        "paragraphId": "block-1:event-4:block-1:event-4:turn-2",
+        "text": "Él lo reconoce y pide perdón.",
+        "sourceStart": 405,
+        "frameStart": 1047,
+        "frames": 62,
+        "evidenceStart": 405,
+        "evidenceEnd": 409,
+        "sourceGroup": "block-1:event-4"
+      },
+      {
+        "id": "clip-16",
+        "paragraphId": "block-1:event-5:block-1:event-5:turn-1",
+        "text": "Mientras la operación sigue, las máquinas atacan y el equipo intenta resistir.",
+        "sourceStart": 470,
+        "frameStart": 1109,
+        "frames": 120,
+        "evidenceStart": 470,
+        "evidenceEnd": 478,
+        "sourceGroup": "block-1:event-5"
+      },
+      {
+        "id": "clip-17",
+        "paragraphId": "block-1:event-5:block-1:event-5:turn-1",
+        "text": "Mientras la operación sigue, las máquinas atacan y el equipo intenta resistir.",
+        "sourceStart": 474,
+        "frameStart": 1229,
+        "frames": 23,
+        "evidenceStart": 470,
+        "evidenceEnd": 478,
+        "sourceGroup": "block-1:event-5"
+      },
+      {
+        "id": "clip-18",
+        "paragraphId": "block-1:event-6:block-1:event-6:turn-1",
+        "text": "La sobrescritura llega al noventa por ciento, y alguien exige cancelar la misión.",
+        "sourceStart": 504,
+        "frameStart": 1252,
+        "frames": 120,
+        "evidenceStart": 504,
+        "evidenceEnd": 510,
+        "sourceGroup": "block-1:event-6"
+      },
+      {
+        "id": "clip-19",
+        "paragraphId": "block-1:event-6:block-1:event-6:turn-1",
+        "text": "La sobrescritura llega al noventa por ciento, y alguien exige cancelar la misión.",
+        "sourceStart": 508,
+        "frameStart": 1372,
+        "frames": 27,
+        "evidenceStart": 504,
+        "evidenceEnd": 510,
+        "sourceGroup": "block-1:event-6"
+      },
+      {
+        "id": "clip-20",
+        "paragraphId": "block-1:event-6:block-1:event-6:turn-2",
+        "text": "¡Noventa! Hasta el fin del mundo tiene barra de carga.",
+        "sourceStart": 508.8666666666667,
+        "frameStart": 1399,
+        "frames": 118,
+        "evidenceStart": 504,
+        "evidenceEnd": 510,
+        "freeze": true
+      },
+      {
+        "id": "clip-21",
+        "paragraphId": "block-1:event-6:block-1:event-6:turn-3",
+        "text": "Yo habría leído la letra pequeña antes de empezar.",
+        "sourceStart": 508.8666666666667,
+        "frameStart": 1517,
+        "frames": 85,
+        "evidenceStart": 504,
+        "evidenceEnd": 510,
+        "freeze": true
+      },
+      {
+        "id": "clip-22",
+        "paragraphId": "block-1:event-7:block-1:event-7:turn-1",
+        "text": "Thom le dice a Celia que el mundo cambió y que quizá ellos también puedan cambiar.",
+        "sourceStart": 518,
+        "frameStart": 1602,
+        "frames": 61,
+        "evidenceStart": 518,
+        "evidenceEnd": 521.5,
+        "sourceGroup": "block-1:event-7"
+      },
+      {
+        "id": "clip-23",
+        "paragraphId": "block-1:event-7:block-1:event-7:turn-1",
+        "text": "Thom le dice a Celia que el mundo cambió y que quizá ellos también puedan cambiar.",
+        "sourceStart": 532,
+        "frameStart": 1663,
+        "frames": 85,
+        "evidenceStart": 532,
+        "evidenceEnd": 537,
+        "sourceGroup": "block-1:event-7"
+      },
+      {
+        "id": "clip-24",
+        "paragraphId": "block-1:event-8:block-1:event-8:turn-1",
+        "text": "Entonces llega el aviso: la sobrescritura de la memoria se ha completado.",
+        "sourceStart": 538,
+        "frameStart": 1748,
+        "frames": 120,
+        "evidenceStart": 538,
+        "evidenceEnd": 544,
+        "sourceGroup": "block-1:event-8"
+      },
+      {
+        "id": "clip-25",
+        "paragraphId": "block-1:event-8:block-1:event-8:turn-1",
+        "text": "Entonces llega el aviso: la sobrescritura de la memoria se ha completado.",
+        "sourceStart": 542,
+        "frameStart": 1868,
+        "frames": 19,
+        "evidenceStart": 538,
+        "evidenceEnd": 544,
+        "sourceGroup": "block-1:event-8"
+      },
+      {
+        "id": "clip-26",
+        "paragraphId": "block-1:event-9:block-1:event-9:turn-1",
+        "text": "Después, alguien dice que hay una lección que aprender... y que podría haber ido peor.",
+        "sourceStart": 559,
+        "frameStart": 1887,
+        "frames": 120,
+        "evidenceStart": 559,
+        "evidenceEnd": 575,
+        "sourceGroup": "block-1:event-9"
+      },
+      {
+        "id": "clip-27",
+        "paragraphId": "block-1:event-9:block-1:event-9:turn-1",
+        "text": "Después, alguien dice que hay una lección que aprender... y que podría haber ido peor.",
+        "sourceStart": 563,
+        "frameStart": 2007,
+        "frames": 41,
+        "evidenceStart": 559,
+        "evidenceEnd": 575,
+        "sourceGroup": "block-1:event-9"
+      },
+      {
+        "id": "clip-28",
+        "paragraphId": "block-1:event-9:block-1:event-9:turn-2",
+        "text": "Una conclusión prudente.",
+        "sourceStart": 564.3666666666667,
+        "frameStart": 2048,
+        "frames": 56,
+        "evidenceStart": 559,
+        "evidenceEnd": 575,
+        "sourceGroup": "block-1:event-9"
+      },
+      {
+        "id": "clip-29",
+        "paragraphId": "block-1:event-9:block-1:event-9:turn-3",
+        "text": "¡Mira quién habla! ¿Vas a guardar también una copia de esa humildad?",
+        "sourceStart": 566.2333333333333,
+        "frameStart": 2104,
+        "frames": 120,
+        "evidenceStart": 559,
+        "evidenceEnd": 575,
+        "sourceGroup": "block-1:event-9"
+      },
+      {
+        "id": "clip-30",
+        "paragraphId": "block-1:event-9:block-1:event-9:turn-3",
+        "text": "¡Mira quién habla! ¿Vas a guardar también una copia de esa humildad?",
+        "sourceStart": 570.2333333333333,
+        "frameStart": 2224,
+        "frames": 9,
+        "evidenceStart": 559,
+        "evidenceEnd": 575,
+        "sourceGroup": "block-1:event-9"
+      },
+      {
+        "id": "clip-31",
+        "paragraphId": "block-1:event-9:block-1:event-9:turn-4",
+        "text": "Dos copias. Por si acaso.",
+        "sourceStart": 570.5333333333333,
+        "frameStart": 2233,
+        "frames": 74,
+        "evidenceStart": 559,
+        "evidenceEnd": 575,
+        "sourceGroup": "block-1:event-9"
+      }
+    ],
+    "duration": 76.88839583333333,
+    "totalFrames": 2307
+  },
+  "result": {
+    "runId": "6fb01bd9-20e9-490b-b509-02f38df07d40",
+    "planRevision": "01e4053f-4a5e-4d21-8ec3-aec0b29338d7",
+    "voiceRunId": "ea194baa-10aa-4e19-a663-25498f9c4504",
+    "duration": 76.9,
+    "width": 1280,
+    "height": 720,
+    "reusedClips": 30,
+    "renderedClips": 1,
+    "createdAt": "2026-11-14T19:43:03.549Z"
+  },
+  "job": {
+    "status": "completed",
+    "progress": 100,
+    "message": "MP4 terminado. Revisa que las imágenes acompañen correctamente la narración."
+  },
+  "stale": false,
+  "resultStale": false,
+  "voiceReady": true,
+  "sourceDuration": 734.166667
+}

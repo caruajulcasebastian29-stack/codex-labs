@@ -1,0 +1,1 @@
+Este paquete firmado 0.8.0 es exclusivamente una fixture para probar actualizaciones y reversión en Windows. No es la entrega actual de Resumen Labs. La entrega aprobada se publica en `entregas` por CI.

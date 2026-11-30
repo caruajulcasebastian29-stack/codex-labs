@@ -1,0 +1,35 @@
+{
+  "kind": "real-delayed-local-http-headers-check",
+  "syntheticInput": true,
+  "modelInferenceVerified": false,
+  "scope": "Actual local HTTP response delayed305seconds; compares default fetch with explicit native Ollama deadline. No model or narrative assessment.",
+  "delayMs": 305000,
+  "configuredDeadlineMs": 325000,
+  "node": "v24.22.1",
+  "success": true,
+  "sourceSha256": "598830d431e32ec3e96895cb2d111fe9115faa8fc21b64744a26c4a73b1afce9",
+  "results": [
+    {
+      "label": "native-explicit-deadline",
+      "status": "fulfilled",
+      "elapsedMs": 305040,
+      "value": {
+        "version": "controlled-delayed-response"
+      }
+    },
+    {
+      "label": "default-fetch",
+      "status": "rejected",
+      "elapsedMs": 301381,
+      "error": {
+        "name": "TypeError",
+        "message": "fetch failed",
+        "causeCode": "UND_ERR_HEADERS_TIMEOUT"
+      }
+    }
+  ],
+  "elapsedMs": 305054,
+  "finishedAt": "2026-11-07T08:41:12.853Z",
+  "appSourceCommit": "4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c",
+  "limitation": "This controlled transport test confirms the default fetch headers cap. The prior Windows error cause was not captured; this does not establish that every model failure has the same cause."
+}

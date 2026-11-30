@@ -1,0 +1,88 @@
+{
+  "success": true,
+  "wholeWav": true,
+  "durationSeconds": 21.364083333333333,
+  "wallSecondsIncludingWrongTextRejection": 2.3529834229993867,
+  "maxResidentKB": 251408,
+  "inheritedPythonEncoding": "ascii",
+  "audioSha256": "f6051314f06963d4fbc6b07d1997c1d617b761e7ee7717358237886042ab345b",
+  "helperSha256": "b4a5e175e19f585e6333f2d7064bbadf7de98da3fda80a8dfa28ff89d79724aa",
+  "typescriptSha256": "b854143979f679e87431554d331eb7004fcf2fee9d4e238840eb6a120aad6ce3",
+  "model": {
+    "repository": "Systran/faster-whisper-tiny",
+    "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+    "source": "https://huggingface.co/api/models/Systran/faster-whisper-tiny",
+    "files": {
+      "config.json": {
+        "bytes": 2249,
+        "sha256": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8"
+      },
+      "model.bin": {
+        "bytes": 75538270,
+        "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+      },
+      "tokenizer.json": {
+        "bytes": 2203239,
+        "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+      },
+      "vocabulary.txt": {
+        "bytes": 459861,
+        "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+      }
+    },
+    "downloadSeconds": 58.832073053003114
+  },
+  "alignment": {
+    "schemaVersion": 1,
+    "method": "whisper-cross-attention-dtw",
+    "duration": 21.364083333333333,
+    "sampleRate": 24000,
+    "language": "es",
+    "tokenCount": 85,
+    "meanProbability": 0.7043801671613928,
+    "chunks": [
+      {
+        "id": "rex-a",
+        "text": "¡No, espérate! Le mintió, le escondió el teléfono y olvidó su cumpleaños.",
+        "start": 0,
+        "end": 6.18,
+        "tokenStart": 0,
+        "tokenEnd": 30,
+        "meanProbability": 0.6273544826843164
+      },
+      {
+        "id": "rex-b",
+        "text": "¿Y todavía lo perdona porque en el fondo es bueno?",
+        "start": 6.18,
+        "end": 9.76,
+        "tokenStart": 30,
+        "tokenEnd": 46,
+        "meanProbability": 0.6724207305853724
+      },
+      {
+        "id": "max-a",
+        "text": "Es el amor verdadero, amigo mío.",
+        "start": 9.76,
+        "end": 13.52,
+        "tokenStart": 46,
+        "tokenEnd": 56,
+        "meanProbability": 0.7693642854690552
+      },
+      {
+        "id": "max-b",
+        "text": "Ella vio la pureza de su alma... justo debajo de las tres excusas baratas que le acaba de inventar.",
+        "start": 13.52,
+        "end": 21.34,
+        "tokenStart": 56,
+        "tokenEnd": 85,
+        "meanProbability": 0.7792863856597376
+      }
+    ]
+  },
+  "mismatch": {
+    "rejected": true,
+    "error": "La correspondencia entre voz y guion es demasiado incierta. Revisa el texto o el audio."
+  },
+  "stderr": "",
+  "scope": "Actual TypeScript wrapper -> Python worker -> cross-attention DTW on the whole existing 21-second Chatterbox audition and four exact text chunks, plus rejection of unrelated known text on the same audio. UTF-8 output tested with ASCII caller environment. CT2 tiny pinned fixture only; production uses separately prepared small. No free-ASR generation, resynthesis or proportional timing. This is not a human pronunciation or acting assessment."
+}

@@ -1,0 +1,24 @@
+{
+  "method": "Real local Spanish NeMo CTC int8 inference on real generated Piper samples",
+  "humanListeningPerformed": false,
+  "naturalnessVerified": false,
+  "caveat": "Automatic recognition is an intelligibility check with recognition errors; it does not evaluate emotion, humor or narrative appeal.",
+  "results": [
+    {
+      "filename": "Narracion-0.8.3-cuentacuentos.wav",
+      "voice": "es_ES-davefx-medium~0",
+      "delivery": "storyteller",
+      "expectedText": "Lucía abre la carta. Al otro lado del puente, una luz le indica el camino. ¿Quién la dejó allí?",
+      "recognizedText": "abre la carta. Al otro lado del puente, una luz le indica el camino. ¿Quién la dejó allí",
+      "automaticWordErrorRate": 0.05263157894736842
+    },
+    {
+      "filename": "Narracion-0.8.3-comedia.wav",
+      "voice": "es_AR-daniela-high~0",
+      "delivery": "comedy",
+      "expectedText": "Bruno llega con un plan perfecto. Solo olvida una cosa: la llave sigue dentro.",
+      "recognizedText": "pero uno llega con un plan perfecto. sololo volvlvía una cosa. la llave sigue dentro",
+      "automaticWordErrorRate": 0.2857142857142857
+    }
+  ]
+}

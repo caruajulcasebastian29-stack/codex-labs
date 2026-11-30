@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "active-progress-response-followup",
+  "scope": "Follow-up to Windows run 45242643180, which completed image study and two trailer matches but timed out reading synchronization state. The active status endpoint now serves its initial state and current job/study progress from memory; runtime source/voice validation before result publication is retained. This reduces dependence on disk during inference; the precise cause of the original whole-server or project-only stall remains unconfirmed.",
+  "localSynchronizationTestsPassed": 34,
+  "localHttpTestsPassed": 3,
+  "buildPassed": true,
+  "validatorTypecheckPassed": true,
+  "nativeWindowsFollowupVerified": false,
+  "mutationReplayAdded": false,
+  "modelAcceptanceThresholdsChanged": false,
+  "nativeFailureDiagnostics": "A separate bounded engine health probe now distinguishes unavailable project state from unavailable engine.",
+  "sourceSha256": {
+    "server/src/synchronization.ts": "eda0fc5ce56672367d880e12ee169ad5828094f7fc2a99537b93aa3a23ba8998",
+    "scripts/validate-trailer-dialogue-app.ts": "6904c3de2909c2291e4172017099b84b61412d1d434692cc794356ae2d4fa13a",
+    "tests/synchronization.test.ts": "5921a746dd319df84a296498987185e897da8577898131f20b4251e2604e2c5e"
+  }
+}

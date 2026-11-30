@@ -1,0 +1,7 @@
+import { create } from 'zustand';
+import type { Health,EngineSettings } from '../../shared/src/types';
+type State={health:Health|null;busy:boolean;error:string|null;saving:boolean;check:()=>Promise<void>;save:(settings:EngineSettings)=>Promise<boolean>};
+export const useEngine=create<State>((set,get)=>({health:null,busy:false,error:null,saving:false,
+ async check(){if(get().busy)return;set({busy:true,error:null});try{const r=await fetch('/api/health',{signal:AbortSignal.timeout(15000)});if(!r.headers.get('content-type')?.includes('application/json'))throw new Error('El motor local no está disponible en esta dirección. Abre la aplicación local y vuelve a comprobar.');const data=await r.json();if(!r.ok)throw new Error(data.error||'El motor no respondió.');set({health:data});}catch(e){set({health:null,error:e instanceof Error&&e.message!=='Failed to fetch'?e.message:'No hay conexión con el motor local. Abre Resumen Labs en tu equipo y vuelve a comprobar.'});}finally{set({busy:false});}},
+ async save(settings){set({saving:true,error:null});try{const r=await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(settings),signal:AbortSignal.timeout(10000)});const data=await r.json();if(!r.ok)throw new Error(data.error);await get().check();return true;}catch(e){set({error:(e as Error).message});return false;}finally{set({saving:false});}}
+}));

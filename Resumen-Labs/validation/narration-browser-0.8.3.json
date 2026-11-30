@@ -1,0 +1,54 @@
+{
+  "controlledProviders": true,
+  "qualityEvaluated": false,
+  "checks": {
+    "openProject": {
+      "disabled": false,
+      "text": "Narration browser fixture01:30 · 640 × 360 · 0.0 MB8/11/2026"
+    },
+    "sixStyles": 6,
+    "legacyStyle": "storyteller",
+    "legacyVoice": "storyteller",
+    "selection": "Seleccionar los disponibles (1)",
+    "regenerateButton": {
+      "disabled": false,
+      "text": "Regenerar borrador"
+    },
+    "writerStyle": "comedy",
+    "historySaved": true,
+    "historySelect": "bcc101a4-3ed0-4204-b1a4-6dffca4ff540",
+    "restoredStyle": "storyteller",
+    "historyPreservesCurrent": true,
+    "pendingHint": true,
+    "previewAudio": true,
+    "previewProvider": {
+      "voice": "es_ES-davefx-medium~0",
+      "text": "Solo tenía que llevar el pastel. Fácil, ¿no? Pues eligió el autobús más lleno de la ciudad. Al llegar, todavía tenía la caja. El pastel… había cambiado de forma.",
+      "speed": 1,
+      "delivery": "comedy"
+    },
+    "voiceUnchanged": true,
+    "voiceCatalog": [
+      {
+        "text": "Comprobar esta voz",
+        "disabled": true
+      },
+      {
+        "text": "Preparar esta voz",
+        "disabled": true
+      },
+      {
+        "text": "Preparar esta voz",
+        "disabled": true
+      },
+      {
+        "text": "Preparar esta voz",
+        "disabled": true
+      }
+    ],
+    "desktopOverflow": -15,
+    "mobileOverflow": 0
+  },
+  "errors": [],
+  "logs": "READY\n"
+}

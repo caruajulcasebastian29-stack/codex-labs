@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "voiceRunId": "ea194baa-10aa-4e19-a663-25498f9c4504",
+  "frames": 2307,
+  "clips": 31,
+  "sourceReferencesRespected": true,
+  "nonSketchRepetition": false,
+  "sketchFreezeFrames": [
+    {
+      "seconds": 3.933333333333333,
+      "sourceSecond": 508.8666666666667
+    },
+    {
+      "seconds": 2.8333333333333335,
+      "sourceSecond": 508.8666666666667
+    }
+  ],
+  "reviewActor": "assistant",
+  "humanReviewPerformed": false
+}

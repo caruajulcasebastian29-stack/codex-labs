@@ -1,0 +1,279 @@
+name: Windows installer validation
+
+on:
+  push:
+    branches: [instalador-resumen-labs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resumen-labs-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[web-only]') }}
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      REUSE_MODEL_EVIDENCE: '0'
+      RESUMEN_MODEL_PROOF: ${{ github.workspace }}/.resumen-ci/model-proof-${{ github.run_id }}.json
+      RESUMEN_WINDOWS_REPORT: ${{ github.workspace }}/.resumen-ci/resumen-windows-${{ github.run_id }}-${{ github.run_attempt }}.json
+      RESUMEN_WINDOWS_TEST_REPORT: ${{ github.workspace }}/.resumen-ci/tests-${{ github.run_id }}-${{ github.run_attempt }}.json
+      RESUMEN_WINDOWS_TEST_LOG: ${{ github.workspace }}/.resumen-ci/tests-${{ github.run_id }}-${{ github.run_attempt }}.log
+      RESUMEN_WINDOWS_INSTALLER_LOG: ${{ github.workspace }}/.resumen-ci/installer-${{ github.run_id }}-${{ github.run_attempt }}.log
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: Resumen-Labs
+    steps:
+      - name: Check out the requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Record that the Windows worker has started
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location $env:GITHUB_WORKSPACE
+          New-Item -ItemType Directory -Path entregas -Force | Out-Null
+          $state = @{status='running'; sourceCommit=$env:GITHUB_SHA; startedAt=[DateTime]::UtcNow.ToString('o'); workflowUrl="https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"}
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'entregas/estado-instalador-windows.json'), ($state | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
+          git add -- entregas/estado-instalador-windows.json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stage the Windows worker state.' }
+          git -c user.name='Resumen Labs CI' -c user.email='resumen-labs-ci@users.noreply.github.com' commit -m 'Record Windows validation start [skip ci]'
+          if ($LASTEXITCODE -ne 0) { throw 'Could not record Windows worker startup.' }
+          git push origin "HEAD:refs/heads/$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not publish Windows worker startup.' }
+
+      - name: Read the pinned runtime version
+        id: catalog
+        run: |
+          $catalog = Get-Content desktop/runtime-catalog.json -Raw | ConvertFrom-Json
+          $version = ([string]$catalog.components.node.version) -replace '^v', ''
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'The pinned Node version is invalid.' }
+          "node_version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Set up the pinned build Node
+        id: node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ steps.catalog.outputs.node_version }}
+          cache: npm
+          cache-dependency-path: Resumen-Labs/package-lock.json
+
+      - name: Prepare verified public FFmpeg for the test suite
+        id: video-tools
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $catalog = Get-Content desktop/runtime-catalog.json -Raw | ConvertFrom-Json
+          $artifact = $catalog.components.ffmpeg
+          if (([Uri]$artifact.url).Scheme -ne 'https' -or $artifact.sha256 -notmatch '^[0-9a-fA-F]{64}$') { throw 'Invalid FFmpeg download metadata.' }
+          $directory = Join-Path $env:RUNNER_TEMP ('resumen-ci-ffmpeg-' + [Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory $directory | Out-Null
+          $archive = Join-Path $directory 'ffmpeg.zip'
+          Invoke-WebRequest -Uri $artifact.url -OutFile $archive -TimeoutSec 600
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $artifact.sha256.ToLowerInvariant()) { throw 'The FFmpeg checksum does not match the pinned catalog.' }
+          $destination = Join-Path $directory 'extracted'
+          [IO.Directory]::CreateDirectory($destination) | Out-Null
+          $prefix = [IO.Path]::GetFullPath($destination) + [IO.Path]::DirectorySeparatorChar
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+          try {
+            foreach ($entry in $zip.Entries) {
+              if (-not [IO.Path]::GetFullPath((Join-Path $destination $entry.FullName)).StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe path in the FFmpeg archive.' }
+            }
+          } finally { $zip.Dispose() }
+          Expand-Archive -LiteralPath $archive -DestinationPath $destination
+          $bin = Join-Path (Join-Path $destination $artifact.extractDirectory) 'bin'
+          if (-not (Test-Path (Join-Path $bin 'ffmpeg.exe')) -or -not (Test-Path (Join-Path $bin 'ffprobe.exe'))) { throw 'The pinned FFmpeg archive layout changed.' }
+          $bin >> $env:GITHUB_PATH
+
+      - name: Install frozen JavaScript dependencies
+        id: dependencies
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { throw 'npm ci failed.' }
+
+      - name: Compile the application
+        id: build
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'The application build failed.' }
+
+      - name: Execute the existing tests on Windows
+        id: tests
+        run: |
+          [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($env:RESUMEN_WINDOWS_TEST_REPORT)) | Out-Null
+          npm test -- --maxWorkers=1 --reporter=json --outputFile="$env:RESUMEN_WINDOWS_TEST_REPORT" 2>&1 | Tee-Object -FilePath $env:RESUMEN_WINDOWS_TEST_LOG
+          $testExit = $LASTEXITCODE
+          if ($testExit -ne 0) { throw 'The Windows test suite failed; its current-run report is retained for diagnosis.' }
+          if (-not (Test-Path -LiteralPath $env:RESUMEN_WINDOWS_TEST_REPORT)) { throw 'The Windows test runner did not write its result file.' }
+          $result = Get-Content -LiteralPath $env:RESUMEN_WINDOWS_TEST_REPORT -Raw | ConvertFrom-Json
+          if ($result.numTotalTests -lt 1) { throw 'No tests executed; the workflow is not validated.' }
+
+      - name: Build the self-contained application payload
+        id: payload
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          node desktop/build-payload.mjs --skip-client-build
+          if ($LASTEXITCODE -ne 0) { throw 'The runtime payload build failed.' }
+
+      - name: Prepare pinned official NSIS with SHA256 verification
+        id: nsis
+        if: ${{ !cancelled() && steps.payload.outcome == 'success' }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          # Microsoft WinGet NSIS.NSIS 3.11 manifest, commit
+          # 5b99435d994f49a075a80356528f6f423344d613. No Chocolatey feed.
+          # Use the exact verified bytes in source, never a mirror response.
+          $setup = Join-Path $env:GITHUB_WORKSPACE 'build-tools/nsis-3.11-setup.exe'
+          $expected = '38d49f8fe09b1c332b01d0940e57b7258f4447733643273a01c59959ad9d3b0a'
+          if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'The official NSIS installer checksum is invalid.' }
+          $process = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          if ($process.ExitCode -notin @(0, 1641, 3010)) { throw "Official NSIS setup failed: $($process.ExitCode)." }
+          $directory = Join-Path ${env:ProgramFiles(x86)} 'NSIS'
+          $compiler = Join-Path $directory 'makensis.exe'
+          if (-not (Test-Path $compiler) -or -not (Test-Path (Join-Path $directory 'Include/MUI2.nsh'))) { throw 'The NSIS compiler or includes are missing.' }
+          $version = & $compiler /VERSION
+          if ($LASTEXITCODE -ne 0 -or ([string]$version).Trim() -ne 'v3.11') { throw 'The installed NSIS compiler version is not 3.11.' }
+          $directory >> $env:GITHUB_PATH
+          "NSISDIR=$directory" >> $env:GITHUB_ENV
+
+      - name: Compile the Windows online installer
+        id: installer
+        if: ${{ !cancelled() && steps.nsis.outcome == 'success' && steps.payload.outcome == 'success' }}
+        run: |
+          [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($env:RESUMEN_WINDOWS_INSTALLER_LOG)) | Out-Null
+          node desktop/build-installer.mjs 2>&1 | Tee-Object -FilePath $env:RESUMEN_WINDOWS_INSTALLER_LOG
+          $installerExit = $LASTEXITCODE
+          if ($installerExit -ne 0) { throw 'The Windows installer build failed; its compiler output is retained for diagnosis.' }
+
+      - name: Verify the exact source of reusable real model evidence
+        id: model-proof
+        if: env.REUSE_MODEL_EVIDENCE == '1'
+        run: |
+          node scripts/model-evidence.mjs $env:GITHUB_SHA $env:RESUMEN_MODEL_PROOF
+          if ($LASTEXITCODE -ne 0) { throw 'The production code differs from the verified model evidence. No cached inference was accepted.' }
+
+      - name: Install, run and uninstall the actual Windows application
+        id: smoke
+        if: ${{ !cancelled() && steps.installer.outcome == 'success' && steps.tests.outcome == 'success' }}
+        env:
+          RESUMEN_CI_PROGRESS: '1'
+        run: |
+          ./desktop/test-windows.ps1 -Installer ./desktop/dist/ResumenLabs-Instalar.exe -ReportPath $env:RESUMEN_WINDOWS_REPORT -CutsOnly
+          if ($LASTEXITCODE -ne 0) { throw 'The installed Windows application did not pass validation.' }
+
+      - name: Publish the report and only a successfully tested installer
+        if: always()
+        env:
+          CATALOG_OUTCOME: ${{ steps.catalog.outcome }}
+          NODE_OUTCOME: ${{ steps.node.outcome }}
+          VIDEO_OUTCOME: ${{ steps.video-tools.outcome }}
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          PAYLOAD_OUTCOME: ${{ steps.payload.outcome }}
+          NSIS_OUTCOME: ${{ steps.nsis.outcome }}
+          INSTALLER_OUTCOME: ${{ steps.installer.outcome }}
+          SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
+          MODEL_PROOF_OUTCOME: ${{ steps.model-proof.outcome }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF_TYPE -ne 'branch' -or $env:GITHUB_REF_NAME -ne 'instalador-resumen-labs') { throw 'Installer delivery is only allowed on its dedicated branch.' }
+          $destination = Join-Path $env:GITHUB_WORKSPACE 'entregas'
+          [IO.Directory]::CreateDirectory($destination) | Out-Null
+          $reportPath = Join-Path $destination 'validacion-windows.json'
+          if (Test-Path -LiteralPath $env:RESUMEN_WINDOWS_REPORT) {
+            $report = Get-Content -LiteralPath $env:RESUMEN_WINDOWS_REPORT -Raw | ConvertFrom-Json -AsHashtable
+          } else {
+            $report = @{schemaVersion=1; kind='windows-installer-build-report'; success=$false; windowsExecutionVerified=$false; freshWindowsPrerequisitesVerified=$false; pythonPackagesVerified=$false; componentsPreparedVerified=$false; realModelLoadingVerified=$false; desktopInteractionVerified=$false; realModelsVerified=$false; narrativeQualityVerified=$false; error='The workflow failed before it could test an installed application.'}
+          }
+          $report.sourceCommit = $env:GITHUB_SHA
+          $report.workflowUrl = "https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $report.workflowSteps = @{catalog=$env:CATALOG_OUTCOME; buildNode=$env:NODE_OUTCOME; videoTools=$env:VIDEO_OUTCOME; dependencies=$env:DEPENDENCIES_OUTCOME; applicationBuild=$env:BUILD_OUTCOME; tests=$env:TESTS_OUTCOME; payload=$env:PAYLOAD_OUTCOME; nsis=$env:NSIS_OUTCOME; installer=$env:INSTALLER_OUTCOME; installedSmoke=$env:SMOKE_OUTCOME}
+          function Safe-DiagnosticText([string]$text, [int]$limit = 3000) {
+            $text = $text -replace 'https?://\S+', '[remote URL]'
+            $text = $text -replace '(?i)(github_pat_[a-z0-9_]+|gh[pousr]_[a-z0-9_]+)', '[credential]'
+            if ($text.Length -gt $limit) { $text = $text.Substring(0, $limit) }
+            return $text
+          }
+          if (Test-Path -LiteralPath $env:RESUMEN_WINDOWS_TEST_REPORT) {
+            $tests = Get-Content -LiteralPath $env:RESUMEN_WINDOWS_TEST_REPORT -Raw | ConvertFrom-Json
+            $failures = @()
+            foreach ($suite in @($tests.testResults)) {
+              foreach ($case in @($suite.assertionResults)) {
+                if ($case.status -eq 'failed' -and $failures.Count -lt 8) {
+                  $failures += @{name=$case.fullName; message=(Safe-DiagnosticText (@($case.failureMessages) -join "`n"))}
+                }
+              }
+              if ($suite.status -eq 'failed' -and $suite.message -and $failures.Count -lt 8) {
+                $failures += @{name=$suite.name; message=(Safe-DiagnosticText ([string]$suite.message))}
+              }
+            }
+            $report.testResults = @{passed=$tests.numPassedTests; failed=$tests.numFailedTests; skipped=$tests.numPendingTests; total=$tests.numTotalTests; failures=$failures}
+          }
+          if ($env:TESTS_OUTCOME -eq 'failure' -and (Test-Path -LiteralPath $env:RESUMEN_WINDOWS_TEST_LOG)) {
+            $report.testOutputTail = Safe-DiagnosticText ((Get-Content -LiteralPath $env:RESUMEN_WINDOWS_TEST_LOG -Tail 60) -join "`n") 10000
+          }
+          if ($env:INSTALLER_OUTCOME -eq 'failure' -and (Test-Path -LiteralPath $env:RESUMEN_WINDOWS_INSTALLER_LOG)) {
+            $report.installerOutputTail = Safe-DiagnosticText ((Get-Content -LiteralPath $env:RESUMEN_WINDOWS_INSTALLER_LOG -Tail 100) -join "`n") 14000
+          }
+          $modelChecksPassed = $report.componentsPreparedVerified -eq $true -and $report.realDialogueCitationsVerified -eq $true -and $report.referenceStagesVerified -eq $true
+          if ($env:REUSE_MODEL_EVIDENCE -eq '1') {
+            $report.workflowSteps.modelEvidence = $env:MODEL_PROOF_OUTCOME
+            $modelChecksPassed = $false
+            if ($env:MODEL_PROOF_OUTCOME -eq 'success' -and (Test-Path -LiteralPath $env:RESUMEN_MODEL_PROOF)) {
+              $proof=Get-Content -LiteralPath $env:RESUMEN_MODEL_PROOF -Raw | ConvertFrom-Json -AsHashtable
+              if ($proof.sourceCommit -eq $env:GITHUB_SHA -and $proof.mode -eq 'reused-prior-real-model-inference' -and $proof.performedThisRun -eq $false) {
+                $report.reusedEvidence=$proof
+                $report.scope += ' Model downloads and inference were not repeated in this run. Separate pinned real-model evidence is attached after an exact production-code comparison; only the documented timeout extensions are allowed. Current-run model flags remain false.'
+                $modelChecksPassed = $true
+              }
+            }
+          }
+          # Product 0.10: structural cuts, original audio, separate narration.
+          # Semantic/voice/avatar flags remain false; never certify those retired flows.
+          $cutsPassed = $report.cutsInstalledApp.editingSignalsVerified -eq $true -and $report.cutsInstalledApp.sourcePixelsVerified -eq $true -and $report.cutsInstalledApp.sourceAudioToneVerified -eq $true -and $report.cutsInstalledApp.realShotDetectionVerified -eq $true -and $report.cutsInstalledApp.srtImportVerified -eq $true -and $report.cutsInstalledApp.success -eq $true -and $report.cutsInstalledApp.originalAudioVerified -eq $true -and $report.cutsInstalledApp.dialogueTimingVerified -eq $true -and $report.cutsInstalledApp.separateNarrationVerified -eq $true
+          $passed = $report.success -eq $true -and $cutsPassed -and $report.realWebUpdateVerified -eq $true -and $report.updateRollbackVerified -eq $true -and @($report.workflowSteps.Values | Where-Object { $_ -ne 'success' }).Count -eq 0
+          $report.success = $passed
+          $report.installerPublished = $passed
+          $report.finishedAt = [DateTime]::UtcNow.ToString('o')
+          Set-Location $env:GITHUB_WORKSPACE
+          if ($passed) {
+            $installerSource = Join-Path $env:GITHUB_WORKSPACE 'Resumen-Labs/desktop/dist/ResumenLabs-Instalar.exe'
+            $installerTarget = Join-Path $destination 'ResumenLabs-Instalar.exe'
+            Copy-Item -LiteralPath $installerSource -Destination $installerTarget -Force
+            $checksum = (Get-FileHash -LiteralPath $installerTarget -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($checksum -ne $report.installerSha256) { throw 'The tested installer changed before publication.' }
+            $report.publishedInstaller = @{filename='ResumenLabs-Instalar.exe'; sha256=$checksum; sourceCommit=$env:GITHUB_SHA}
+            [IO.File]::WriteAllText(($installerTarget + '.sha256'), ($checksum + '  ResumenLabs-Instalar.exe' + "`n"), (New-Object Text.UTF8Encoding($false)))
+            $payloadSource=Join-Path $env:GITHUB_WORKSPACE 'Resumen-Labs/desktop/dist/ResumenLabs-payload.zip'
+            $payloadTarget=Join-Path $destination 'ResumenLabs-payload.zip'
+            $metadata=Get-Content -LiteralPath ($installerSource+'.metadata.json') -Raw|ConvertFrom-Json
+            $payloadHash=(Get-FileHash -LiteralPath $payloadSource -Algorithm SHA256).Hash.ToLowerInvariant()
+            if($metadata.payloadSha256 -ne $payloadHash) { throw 'The application package differs from the one embedded in the tested installer.' }
+            Copy-Item -LiteralPath $payloadSource -Destination $payloadTarget -Force
+            $report.publishedPayload=@{filename='ResumenLabs-payload.zip';sha256=$payloadHash;bytes=(Get-Item -LiteralPath $payloadTarget).Length;version=$metadata.appVersion;sourceCommit=$env:GITHUB_SHA}
+            git add -- entregas/ResumenLabs-payload.zip
+            if($LASTEXITCODE -ne 0) { throw 'Could not stage the verified application package.' }
+            git add -- entregas/ResumenLabs-Instalar.exe entregas/ResumenLabs-Instalar.exe.sha256
+            if ($LASTEXITCODE -ne 0) { throw 'Could not stage the validated installer.' }
+          }
+          [IO.File]::WriteAllText($reportPath, ($report | ConvertTo-Json -Depth 12), (New-Object Text.UTF8Encoding($false)))
+          $state = @{status=$(if ($passed) {'succeeded'} else {'failed'}); sourceCommit=$env:GITHUB_SHA; finishedAt=$report.finishedAt; workflowUrl=$report.workflowUrl}
+          [IO.File]::WriteAllText((Join-Path $destination 'estado-instalador-windows.json'), ($state | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
+          git add -- entregas/validacion-windows.json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stage the validation report.' }
+          git add -- entregas/estado-instalador-windows.json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stage Windows validation state.' }
+          git -c user.name='Resumen Labs CI' -c user.email='resumen-labs-ci@users.noreply.github.com' commit -m 'Record Windows installer validation [skip ci]'
+          if ($LASTEXITCODE -ne 0) { throw 'Could not commit the validation results.' }
+          git push origin "HEAD:refs/heads/$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not publish the report; a newer source commit may have superseded this run.' }

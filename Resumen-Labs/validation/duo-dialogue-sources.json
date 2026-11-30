@@ -1,0 +1,57 @@
+{
+  "read_date": "2026-11-08",
+  "method": "Read public repository text only; no scripts executed; no audiovisual viewing",
+  "sources": [
+    {
+      "id": "shrek_es",
+      "url": "https://github.com/Arsenicko/script-shrek-espanol.js/blob/df251e52b0945a548bc8bb78f7da18f105a494d8/shrek.js",
+      "commit": "df251e52b0945a548bc8bb78f7da18f105a494d8",
+      "path": "shrek.js",
+      "language": "Spanish",
+      "speaker_labels": false,
+      "attribution": "inferred from scene context",
+      "provenance": "unverified public transcription; no Latin American dub claim",
+      "film": "Shrek"
+    },
+    {
+      "id": "shrek2_pt",
+      "url": "https://github.com/arthur3429/Trava-Zap-do-Shrek-2/blob/2033b30da6382158c03c4fb9ff3b445b43700ce0/shrek-2.js",
+      "commit": "2033b30da6382158c03c4fb9ff3b445b43700ce0",
+      "path": "shrek-2.js",
+      "language": "Portuguese; contains European Portuguese constructions",
+      "speaker_labels": false,
+      "attribution": "inferred from scene context",
+      "provenance": "unverified public transcription; not Spanish dub evidence",
+      "film": "Shrek 2"
+    }
+  ],
+  "observations": [
+    {"character":"Burro","source":"shrek_es","lines":[244,306],"scene":"First encounter after guards","paraphrase":"Praise turns into breath teasing and an embarrassing personal association","mechanism":"affiliative insult and associative escalation","rhythm":"enthusiastic burst, jab, extra explanatory beat","adaptation":"Use the user's concrete detail as the premise"},
+    {"character":"Burro","source":"shrek_es","lines":[308,338],"scene":"Following Shrek","paraphrase":"Rejection is reframed as friendship; menace receives an innocent literal answer","mechanism":"status deflation through confident misreading","adaptation":"Familiarity and resilience, not endless submissiveness"},
+    {"character":"Burro","source":"shrek_es","lines":[1090,1170],"scene":"Onion metaphor","paraphrase":"Several literal properties lead to layered dessert and appetite","mechanism":"literalization, correction, related escalation","rhythm":"short question, correction, another twist","adaptation":"Follow one semantic thread rather than random jokes"},
+    {"character":"Burro","source":"shrek_es","lines":[1906,1976],"scene":"Wall and stargazing","paraphrase":"Persistent emotional questions give way to reassurance about being judged","mechanism":"comic intrusiveness becomes emotional accuracy","adaptation":"Lower joke density when vulnerability emerges"},
+    {"character":"Burro","source":"shrek_es","lines":[2828,2898],"scene":"Swamp reconciliation","paraphrase":"Mutual insults become direct confrontation and a defense of forgiveness","mechanism":"equal-status banter and sincere loyalty","adaptation":"Allow indignation and emotional agency"},
+    {"character":"Burro","source":"shrek2_pt","lines":[1740,1778],"scene":"Puss joins","paraphrase":"The cat's acceptance triggers jealous disbelief and protest","mechanism":"competition for intimacy and status","adaptation":"Duo friction needs a current conversational reason"},
+    {"character":"Gato con Botas","source":"shrek2_pt","lines":[1564,1632],"scene":"Forest attack","paraphrase":"Grand challenge collapses into a hairball, followed by pleading and family excuses","mechanism":"grandiosity, physical deflation, tactical status reversal","adaptation":"Allow confidence to be punctured and recalibrated"},
+    {"character":"Gato con Botas","source":"shrek2_pt","lines":[1740,1748],"scene":"Joining Shrek","paraphrase":"Admits misjudgment and offers service to repay being spared","mechanism":"ceremonious honor grounded in gratitude","adaptation":"Formality should motivate concrete help"},
+    {"character":"Gato con Botas","source":"shrek2_pt","lines":[2034,2042],"scene":"Cramped infiltration","paraphrase":"A complaint about smell receives a compact reciprocal barb","mechanism":"same-premise reversal","adaptation":"Use a shorter polished retort than Burro's association chain","attribution_confidence":"contextual; unlabeled transcript"},
+    {"character":"Gato con Botas","source":"shrek2_pt","lines":[2060,2070],"scene":"Potion shelves","paraphrase":"Accepts the task and adds a legendary past-life competence boast","mechanism":"useful competence plus miniature self-mythology","adaptation":"Connect flourish to the requested action"},
+    {"character":"Gato con Botas","source":"shrek2_pt","lines":[3443,3455],"scene":"Castle rescue","paraphrase":"Sends Shrek toward Fiona and faces guards to repay his debt","mechanism":"performed status becomes genuine courage","adaptation":"Permit decisive sincerity without a required punchline"}
+  ],
+  "generation_constraints": [
+    "Original Spanish dialogue; no copied script turns",
+    "No claim of watching films or verified Latin American dubbing",
+    "Vary entry moves and avoid recently repeated greetings, premises, pet names, and punchline ownership",
+    "Ground jokes in current conversational detail",
+    "Burro: informal, quick, associative, familiar, emotionally perceptive",
+    "Gato: compact, ceremonious, theatrical, adaptive under embarrassment, loyal",
+    "Let emotional stakes change the register",
+    "Duo characters should build or reverse a shared premise; labels alone do not create interplay"
+  ],
+  "rejected_source": {
+    "url":"https://github.com/bdvolwiler/Shrek-2-Social-Network-Graph/tree/9133bbc8ee08e6b8930a47fbefb2154f6137b8b5",
+    "reason":"Referenced Shrek_2.txt missing; notebook stores no relevant Burro/Puss dialogue"
+  },
+  "unverified": ["official script authenticity", "actor timing and delivery", "Latin American dub", "Shrek 3 or 4 dialogue"],
+  "search_limit": "GitHub repository search rate limited after targeted source discovery"
+}

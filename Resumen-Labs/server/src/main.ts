@@ -1,0 +1,10 @@
+import 'dotenv/config';
+import { createApp } from './app';
+const port=Number(process.env.ENGINE_PORT||3711);
+const app=createApp();
+await app.locals.initializeRuntime();
+app.locals.requestShutdown=()=>process.emit('SIGTERM');
+const server=app.listen(port,'127.0.0.1',()=>console.log(`Resumen Labs: http://127.0.0.1:${port}`));
+server.requestTimeout=2*60*60*1000;
+server.on('error',(e:NodeJS.ErrnoException)=>{console.error(e.code==='EADDRINUSE'?'El puerto está ocupado. Cierra otra instancia de Resumen Labs o cambia ENGINE_PORT.':e.message);process.exit(1);});
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{app.locals.stopAnalysis();server.close(()=>process.exit(0));});

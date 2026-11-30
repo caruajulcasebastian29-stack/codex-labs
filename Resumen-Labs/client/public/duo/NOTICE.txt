@@ -1,0 +1,10 @@
+Presentadores: Max (gato) y Rex (burro).
+Original cartoon presenter artwork generated for Resumen Labs, 2026-11-14.
+Cat: silver tuxedo fur, teal waistcoat and burgundy bowtie.
+Donkey: caramel fur, turquoise shirt and orange suspenders.
+These are original avatar designs, not DreamWorks images or actor likenesses.
+
+Atlas layout: 4 columns x 2 rows. Reading order:
+listening, speaking, laughing, surprise, facepalm, pointing, reassurance, skeptical.
+The ordinary gato.png and burro.png are previews of the first atlas cell.
+Project-specific user PNG files override bundled artwork without inheriting its atlas.

@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "revision": "de3b3069-fac0-43f5-be2b-9fc9b6b6e8a3",
+  "runId": "ea194baa-10aa-4e19-a663-25498f9c4504",
+  "duration": 76.88839583333333,
+  "turns": 17,
+  "words": 217,
+  "voices": {
+    "gato": "es_ES-davefx-medium~0",
+    "burro": "es_ES-sharvard-medium~0"
+  },
+  "exactTextPreserved": true,
+  "sampleTimelineContinuous": true,
+  "sourceRangesPreserved": true,
+  "rate": 48000,
+  "totalSamples": 3690643,
+  "peak": 0.794342041015625,
+  "rms": 0.1172756014516429,
+  "clippedSampleFraction": 0.0,
+  "humanListeningPerformed": false,
+  "actorImitationCertified": false,
+  "reusedAudioSegments": 16
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "launcher-readiness-race-followup",
+  "scope": "Six isolated real Windows launcher fixtures passed after confirmed readiness and canonical temporary paths. Checks include recovery with/without a requested tray, preserved identity/settings/logs/project sentinel, normal exit without restart, installer stop during recovery, three-attempt limit and initial startup failure without recovery. No installed-application delivery or model inference is certified by this diagnostic.",
+  "localRelatedTestsPassed": 24,
+  "localRelatedTestsOmitted": 10,
+  "typecheckPassed": true,
+  "nativeWindowsExecutionVerified": true,
+  "nativeScenarios": 6,
+  "initialStartupFailureIsNotRecovered": true,
+  "sourceSha256": {
+    "desktop/launch.ps1": "412faee36d00c2da03a13630b10898d0484dacd0e15507aff598f66da71f4aad",
+    "tests/launcher-recovery.test.ts": "b10c19f143f350075e7d24be3e8b2b22de72deb276660065b62306f1ea499e31",
+    "desktop/test-windows.ps1": "5e1de8861bd9b307c13fcdf0e96795eef19312fb06ecd227b948ab0b18d8b2a9"
+  },
+  "nativeTestsPassed": 6,
+  "nativeTestsSkipped": 0,
+  "sourceCommit": "3cdb78d3c784fcb91ed8f4e4c3f820c3b0a7eb71",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/RESUMEN-LABS-/actions/runs/45242224086"
+}

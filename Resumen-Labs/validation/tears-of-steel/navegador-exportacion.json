@@ -1,0 +1,15 @@
+{
+  "statuses": [
+    {
+      "step": "review",
+      "status": 200
+    },
+    {
+      "step": "render",
+      "status": 202
+    }
+  ],
+  "errors": [],
+  "reviewActor": "assistant",
+  "humanReviewPerformed": false
+}

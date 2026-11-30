@@ -1,0 +1,71 @@
+{
+  "version": "0.9.3",
+  "checks": [
+    {
+      "name": "content study is the primary montage action and needs no external rewriting",
+      "passed": true
+    },
+    {
+      "name": "actual study API searches outside misleading cue and excludes opening author frames",
+      "passed": true,
+      "details": {
+        "start": 4,
+        "match": {
+          "windowId": "garden:window-1",
+          "start": 8,
+          "end": 11,
+          "description": "Una mujer cruza el jardín.",
+          "reason": "La acción está dentro del fragmento seleccionado.",
+          "verification": "model"
+        }
+      }
+    },
+    {
+      "name": "phrase preview seeks to the matched scene and follows measured narration time",
+      "passed": true,
+      "details": {
+        "video": 8.1047,
+        "audio": 0.012605,
+        "drift": 0.09209499999999934,
+        "playing": true
+      }
+    },
+    {
+      "name": "changing steps stops hidden narration and original media",
+      "passed": true
+    },
+    {
+      "name": "semantic preparation unlocks after concrete per-phrase and global review",
+      "passed": true
+    },
+    {
+      "name": "the proposed cuts use semantic mapping rather than the old source timestamps",
+      "passed": true
+    },
+    {
+      "name": "switching previews cannot play two narrations over one another",
+      "passed": true
+    },
+    {
+      "name": "approved study is recovered after reopening and does not ask for voice regeneration",
+      "passed": true
+    },
+    {
+      "name": "mobile view has no horizontal overflow",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "validation/content-sync-desktop-0.9.3.png",
+    "validation/content-sync-mobile-0.9.3.png"
+  ],
+  "passed": true,
+  "scope": "Actual application browser, project/script/voice fixture, content-study APIs, review, plan and playback. Local model controlled for UI/flow tests; synthetic video colors and tone do not certify semantic inference or voice quality.",
+  "sourceHashes": {
+    "client/src/SynchronizationPanel.tsx": "17d38274a8cf2ac022b790896eac4eb389c1adaceeed28fb844901612623577a",
+    "client/src/SynchronizedClipPreview.tsx": "090cdcd75284203e0e9c1fe5a47f8a3cd5d945d46ac0a23f1937b31c7533cebd",
+    "client/src/PreparationPanel.tsx": "9b53876e136907c86d6905c4f1370cd20ca802d0ded46d8285b623aa1edb11cf",
+    "client/src/MontagePanel.tsx": "5fbd6202e77809f8b375d0f9804808a0550b5547aaaa3f10995e43e4f1e2150a",
+    "client/src/ProjectWorkflow.tsx": "6bfbe68841a6d82e64b991c66f9fe1cd859453f03c43a3b5219b08827589b0ed"
+  }
+}

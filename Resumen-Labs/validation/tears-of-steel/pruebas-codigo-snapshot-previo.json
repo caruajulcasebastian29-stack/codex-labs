@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-14",
+  "technicalWindowsRun": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/43557803092",
+  "sourceTests": {
+    "build": true,
+    "subtitleAndAnalysisTests": 16,
+    "fullSuitePassed": 512,
+    "fullSuiteTimedOut": 3,
+    "skipped": 3,
+    "voiceFileRetestPassed": 17,
+    "initialSuiteContext": "LLM inference ran concurrently; three tests exceeded 5s. Full failing file passed alone without increasing deadlines."
+  },
+  "browserSubtitleImport": {
+    "status": 200,
+    "count": 76,
+    "errors": []
+  },
+  "shortFilmState": "real narrative evaluation in progress",
+  "installerIncludesSubtitleImport": false,
+  "installerIncludesPremiseGuidanceChange": false
+}

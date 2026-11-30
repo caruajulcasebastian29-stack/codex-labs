@@ -1,0 +1,20 @@
+{
+  "unchangedFirst16AudioUnitsVerified": true,
+  "changedTurnText": "Dos copias. Por si acaso.",
+  "recognizedText": " Mira quien habla. Vas a guardar también una copia de esa humildad.  Dos copias. Por si acaso.",
+  "segments": [
+    {
+      "start": 70.1269375,
+      "end": 74.6069375,
+      "text": " Mira quien habla. Vas a guardar también una copia de esa humildad."
+    },
+    {
+      "start": 74.6069375,
+      "end": 76.6069375,
+      "text": " Dos copias. Por si acaso."
+    }
+  ],
+  "dosCopiasRecognized": true,
+  "humanListeningPerformed": false,
+  "method": "Whisper small retranscription of the two final turns; previous full transcription retained for the 16 unchanged audio units."
+}

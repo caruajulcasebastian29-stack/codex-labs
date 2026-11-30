@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "platform": "windows-x64",
+  "components": {
+    "node": {
+      "version": "24.22.2",
+      "url": "https://nodejs.org/dist/v24.22.2/node-v24.22.2-win-x64.zip",
+      "sha256": "ca1bff5d8ead13c9f2ea404a176db46bd430704d5b5113734049fa365e7799e2",
+      "filename": "node-v24.22.2-win-x64.zip",
+      "archive": "zip",
+      "extractDirectory": "node-v24.22.2-win-x64",
+      "executable": "node.exe",
+      "sizeBytes": 37754834
+    },
+    "ffmpeg": {
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-essentials_build.zip",
+      "filename": "ffmpeg-7.1.1-essentials_build.zip",
+      "sha256": "04861d3339c5ebe38b56c19a15cf2c0cc97f5de4fa8910e4d47e5e6404e4a2d4",
+      "sizeBytes": 92234348,
+      "version": "7.1.1",
+      "archive": "zip",
+      "extractDirectory": "ffmpeg-7.1.1-essentials_build",
+      "executable": "bin/ffmpeg.exe",
+      "ffprobe": "bin/ffprobe.exe"
+    },
+    "python": {
+      "url": "https://api.nuget.org/v3-flatcontainer/python/3.12.10/python.3.12.10.nupkg",
+      "filename": "python.3.12.10.nupkg",
+      "sha256": "0eb85c2dfccccf1b17352de4c397f69194035b7d37149eacc16f1147d93de3b8",
+      "sizeBytes": 14515433,
+      "version": "3.12.10",
+      "archive": "zip",
+      "extractDirectory": "tools",
+      "executable": "python.exe"
+    },
+    "vcredist": {
+      "version": "14.44.35211.0",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/73aabf2e-9532-4f68-99f7-3247081a619c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe",
+      "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+      "filename": "VC_redist.x64.exe",
+      "archive": "exe",
+      "extractDirectory": "",
+      "executable": "VC_redist.x64.exe"
+    },
+    "ollama": {
+      "version": "0.40.14",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.14/ollama-windows-amd64.zip",
+      "sha256": "65d68cade6cf6375f398b518224f8c8a15e062387f38cf477abfc848de7e7e29",
+      "filename": "ollama-windows-amd64.zip",
+      "archive": "zip",
+      "extractDirectory": "",
+      "executable": "ollama.exe",
+      "sizeBytes": 1601954968
+    }
+  },
+  "models": {
+    "story": "qwen2.5:3b",
+    "writer": "qwen3:4b",
+    "vision": "qwen2.5vl:3b"
+  },
+  "verification": {
+    "node": "Official nodejs.org SHASUMS256.txt",
+    "ollama": "Official ollama/ollama v0.40.14 sha256sum.txt",
+    "ffmpeg": "SHA256 computed from the pinned GyanD/codexffmpeg release ZIP downloaded over verified HTTPS; archive checked",
+    "python": "SHA256 computed from the pinned Python Software Foundation NuGet package downloaded over verified HTTPS; archive checked",
+    "vcredist": "Pinned SHA256 and fixed Microsoft URL from microsoft/winget-pkgs Microsoft.VCRedist.2015+.x64 14.44.35211.0; Microsoft Authenticode required before execution"
+  }
+}

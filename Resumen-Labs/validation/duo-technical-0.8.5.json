@@ -1,0 +1,27 @@
+{
+  "version": "0.8.5",
+  "date": "2026-11-08",
+  "suite": {
+    "passed": 416,
+    "failed": 0,
+    "skipped": 3
+  },
+  "buildPassed": true,
+  "browserPassed": true,
+  "realFFmpegValidated": true,
+  "controlledModelsUsedInUnitAndBrowserTests": true,
+  "humanComedyEvaluationPerformed": false,
+  "officialActorVoicesCloned": false,
+  "lipSyncImplemented": false,
+  "characterImagesBundled": false,
+  "realOllamaPilot": "pending-windows-validation",
+  "twoHourFilmValidated": false,
+  "preservedSources": {
+    "server/src/analysis.ts": "82e58c9d36fd6afcef440df7aceff39b30ffeb0354dd6bc359231533ff6b3026",
+    "server/src/processing.ts": "be112ac3849268910dab38767da0608a2d615da2d2fc9b2e798aa82c33094a78",
+    "server/python/transcribe.py": "60d29895d33be8788aab158b444e4ae471f524ebf1e3f13decfa2a7a1af288c2"
+  },
+  "realModelMetadataRegressionFixed": true,
+  "sourceCommit": "c0121a2c0903db858963341593bc77becf105a94",
+  "narrationDirectSpeechAndRepeatRegressionFixed": true
+}

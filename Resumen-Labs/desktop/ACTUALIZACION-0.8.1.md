@@ -1,0 +1,13 @@
+# Corrección privada 0.8.1: recuperación de conexión, revisión 5
+
+El archivo único `ResumenLabs-Reparar-conexion.exe` recupera los auxiliares ausentes y arranca la aplicación local antes de preparar una actualización. Conserva el programa instalado si la verificación de actualización falla. Cambiar los bytes de la aplicación sigue requiriendo un paquete firmado. Una versión ya actual sólo necesita reparar su arranque.
+
+Se corrigió un defecto del lanzador por el que una avería opcional de bandeja o navegador detenía un motor ya preparado. El mismo motor se mantiene activo y los errores quedan registrados. El navegador se abre después de comprobar la identidad y estabilidad de la conexión. El lanzador original conocido se renueva con un respaldo exacto; un lanzador modificado manualmente se conserva.
+
+El instalador usa rutas absolutas para el paquete y el resultado y conserva el código de salida y el registro. Un mensaje de progreso no vuelve a presentarse como causa del fallo. Si aparece un error, el aviso permite abrir su diagnóstico. Esto no determina retroactivamente por qué terminó el proceso del intento anterior en el PC del usuario: no hay registro disponible de esa terminación. El usuario no encontró bloqueos recientes en el historial de protección.
+
+Windows aprobó quince comprobaciones en ocho escenarios, incluido el asistente normal real con Bienvenida y Terminar, un nombre descargado con espacios y (1), ambos scripts ausentes con el motor detenido y funcionando, archivo modificado conservado, respaldo del lanzador original y fallo de bandeja provocado. La prueba de fallo mantuvo el mismo PID y confirmó el cierre explícito. Se conservaron datos manuales, ocho checkpoints sintéticos, modelos de prueba y herramientas. Las pruebas no representan una película completa ni inferencias reales con esta entrega.
+
+Archivo comprobado: 723000 bytes, SHA256 `bd62480bbc4e779bc7703835a58c6df6dcc52de2747e614a47a5d932d6585f85`. [Windows real](https://github.com/Jhonneyri/proyecto-codex/actions/runs/42432673618), fuente `7cf43e73e29f09419d9ab26e2b3abe654f9382de`. El archivo y el informe originales están en `39616aa155859cb948ff2267aa826540b72740fd`, carpeta `entregas`; el nombre de descarga cambia conservando exactamente los bytes. La aplicación 0.8.1 firmada sigue procediendo de `3fde18b6381b42a57d0528797e943ed41424ae88` y contiene las correcciones del JSON global y de la caché anteriores.
+
+No hace falta publicar una web, pagar alojamiento ni volver a descargar los modelos. El equipo del usuario sólo cambia al abrir el reparador. [Detalles de conexión y diagnóstico](CORRECCION-CONEXION-LOCAL.md).

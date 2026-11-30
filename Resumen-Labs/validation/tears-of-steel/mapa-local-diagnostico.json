@@ -1,0 +1,105 @@
+{
+  "mode": "compact-whole-short-evaluation",
+  "scope": "Real inference through production citation-validation helper, with all 76 supplied subtitle cues in one bounded context. This is a diagnostic path, not the normal 90-second UI map workflow. No synthetic model answers.",
+  "model": "qwen2.5:3b",
+  "sourceHash": "facca3b81bb4402c898b1e15416700eace9139618646af3e8a102eab0e4b2ca9",
+  "startedAt": "2026-11-14T13:44:27.367Z",
+  "success": true,
+  "promptCharacters": 5989,
+  "modelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "answer": {
+    "events": [
+      {
+        "description": "Thom y Celia discuten sobre sus pasiones. Thom se queja de ser asustado por su brazo robot, mientras Celia insiste en seguir sus propias pasiones.",
+        "characters": [
+          "Thom",
+          "Celia"
+        ],
+        "evidence": [
+          "srt-1",
+          "srt-2",
+          "srt-3",
+          "srt-4",
+          "srt-5",
+          "srt-6"
+        ],
+        "uncertain": false,
+        "start": 23,
+        "end": 38
+      },
+      {
+        "description": "Celia menciona que su memoria del robot ha sido sincronizada y guardada, mientras Thom pregunta si debería estar abajo.",
+        "characters": [
+          "Celia",
+          "Thom"
+        ],
+        "evidence": [
+          "srt-10",
+          "srt-12",
+          "srt-13"
+        ],
+        "uncertain": false,
+        "start": 50,
+        "end": 133
+      },
+      {
+        "description": "Barley y Thom discuten sobre la misión, mencionando que deben tener diez minutos para prepararse.",
+        "characters": [
+          "Barley",
+          "Thom"
+        ],
+        "evidence": [
+          "srt-17",
+          "srt-18"
+        ],
+        "uncertain": false,
+        "start": 197,
+        "end": 201
+      },
+      {
+        "description": "Los personajes comienzan la misión, Thom ordena a los demás que se muevan y empieza el viaje.",
+        "characters": [
+          "Thom"
+        ],
+        "evidence": [
+          "srt-20",
+          "srt-21"
+        ],
+        "uncertain": false,
+        "start": 203.5,
+        "end": 212
+      },
+      {
+        "description": "Celia se queja de ser asustada por el brazo robot de Thom, mientras Thom intenta disculparse.",
+        "characters": [
+          "Thom",
+          "Celia"
+        ],
+        "evidence": [
+          "srt-43",
+          "srt-44"
+        ],
+        "uncertain": false,
+        "start": 345,
+        "end": 350
+      },
+      {
+        "description": "La misión se cancela debido a una sobreescritura de la memoria, y Thom y Celia discuten sobre el futuro.",
+        "characters": [
+          "Thom",
+          "Celia"
+        ],
+        "evidence": [
+          "srt-69",
+          "srt-70",
+          "srt-71"
+        ],
+        "uncertain": false,
+        "start": 504,
+        "end": 520
+      }
+    ],
+    "questions": []
+  },
+  "elapsedMs": 595656
+}

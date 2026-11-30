@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "kind": "component-readiness-race-regression",
+  "sourceBeforeFix": "f604a16c9a7542c9783dbcab698c6f4074d4896a",
+  "failedWindowsRun": 45334484483,
+  "scope": "Local deterministic scheduling regressions with controlled preparation and probes; not a new Windows or real model load certification.",
+  "problem": "Readiness probes could run while preparation changes packages and complete afterwards, mixing stale false items with terminal completed status. Native failure showed Whisper and voice false after main preparation completed. This race is reproduced locally; the native failure lacked individual probe errors.",
+  "changes": [
+    "No readiness import probes during active preparation; status remains running.",
+    "Revision invalidates any readiness read spanning job start or completion before caching or returning.",
+    "Real readiness probes still run after preparation; no component is forced ready.",
+    "Native report retains main preparation job and component messages."
+  ],
+  "originalSourceRegressionFailures": 2,
+  "fixedSourceComponentTestsPassed": 29,
+  "build": "passed",
+  "sourceSha256": {
+    "server/src/components.ts": "4ddc64373e81e203e7bf0db53633c4770f885be81cb9580ba69a3274116b1c82",
+    "tests/components.test.ts": "25f8850cacd13b7dd120c4e3facdb8ad98eb77e825bda86c6a9532aa7b5ec0f0",
+    "desktop/test-windows.ps1": "d1700c5462dc7fa255e79faa98d0443c39876aa97e68400101cc7e8d6ad6f72c"
+  },
+  "newWindowsValidationPassed": false
+}

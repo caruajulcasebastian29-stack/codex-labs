@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.7",
+  "kind": "saved-study-progress-and-jpeg-regression",
+  "scope": "Linux FFmpeg JPEG generation and filmstrip color/order; synchronization regression uses real FFmpeg with controlled model adapters. Actual React in headless Chromium uses controlled progress state. Not Windows installer certification or full movie inference.",
+  "passed": true,
+  "testsPassed": 49,
+  "uiCasesRecheckedAfterTerminalCopyAdjustment": 4,
+  "browser": {
+    "passed": true,
+    "scope": "Actual React display in headless Chromium with controlled API-shaped progress, not a real film study or a Windows installation.",
+    "checks": [
+      "577/605 renders95.4% rather than global47%",
+      "new state578/605 updates actual progress element and95.5%",
+      "elapsed clock advances while a scene is processing without faking completion",
+      "failed JPEG state stops reading language and exposes technical detail",
+      "390px viewport has no horizontal overflow"
+    ]
+  },
+  "changes": [
+    "Study bar uses saved complete windows / full movie count, independent of overall weighted workflow percent.",
+    "Current film interval, frame preparation/model analysis stage, retry/pass and actual elapsed time are displayed.",
+    "Last saved observation timestamp; bounded lot attempt counts; stopped work no longer described as reading.",
+    "JPEG input extraction and output filmstrip explicitly use full-range yuvj420p and output encoder threads:v=1.",
+    "Legacy study recipe and journal remain compatible; resume test confirms no reread of saved window or changed WAV."
+  ],
+  "sourceSha256": {
+    "client/src/SynchronizationPanel.tsx": "8e35d7805d819400eaa144f63583ee2983b205eaa9262ac6132b238b2b8e407e",
+    "server/src/synchronization.ts": "9a6fc6d934b3b0d1028b3114cc308a0a86ff6149091b66b1caeb95a020da75f8",
+    "server/src/visual-evidence.ts": "17cfd63a12da81acb1597afc01d7ac00233a21e1bf76b70700d127dc5c02071c",
+    "server/src/jpeg-output.ts": "f7d2d837501508e4b0fcf1cd0a562c2258235d9aca7106c78f69081648d8117d",
+    "shared/src/synchronization.ts": "823f326b10dea2781e5c220dac347ef727a3f2a30c301ee637d69bfd08dcfaf7"
+  },
+  "windowsInstallerValidated": false
+}

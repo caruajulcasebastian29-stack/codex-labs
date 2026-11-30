@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "projectId": "eb3fcb2b-97a9-4be2-9b33-fc63f18503cb",
+  "revision": "de3b3069-fac0-43f5-be2b-9fc9b6b6e8a3",
+  "sourceHash": "e41762167598c61efee3e810268573fb22f601b471aee1cdc1e4e9316c2c252c",
+  "options": {
+    "model": "assistant-editorial-review",
+    "format": "youtube",
+    "narrationStyle": "comedy",
+    "narratorMode": "duo",
+    "humorLevel": "bold",
+    "targetSeconds": 90,
+    "wordsPerMinute": 160,
+    "sourceHash": "e41762167598c61efee3e810268573fb22f601b471aee1cdc1e4e9316c2c252c",
+    "eventIds": [
+      "block-1:event-1",
+      "block-1:event-2",
+      "block-1:event-3",
+      "block-1:event-4",
+      "block-1:event-5",
+      "block-1:event-6",
+      "block-1:event-7",
+      "block-1:event-8",
+      "block-1:event-9"
+    ]
+  },
+  "createdAt": "2026-11-14T14:01:16.905Z",
+  "reviewedAt": "2026-11-14T19:41:43.770Z",
+  "segments": [
+    {
+      "eventId": "block-1:event-1",
+      "text": "Thom quiere ser alguien en el espacio. Pero admite que le asusta el brazo robótico de Celia, y ella termina la relación.",
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "intent": "sad",
+          "action": "talk",
+          "text": "Thom quiere ser alguien en el espacio. Pero admite que le asusta el brazo robótico de Celia, y ella termina la relación.",
+          "id": "block-1:event-1:turn-1"
+        }
+      ],
+      "id": "block-1:event-1",
+      "start": 27,
+      "end": 43,
+      "evidence": [
+        "srt-1",
+        "srt-2",
+        "srt-3",
+        "srt-4",
+        "srt-5",
+        "srt-6",
+        "srt-7",
+        "srt-8",
+        "srt-9"
+      ],
+      "sourceRanges": [
+        {
+          "start": 27,
+          "end": 43
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-2",
+      "text": "Cuarenta años después, un equipo anuncia que la memoria de un robot quedó guardada.",
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "intent": "curious",
+          "action": "talk",
+          "text": "Cuarenta años después, un equipo anuncia que la memoria de un robot quedó guardada.",
+          "id": "block-1:event-2:turn-1"
+        }
+      ],
+      "id": "block-1:event-2",
+      "start": 43,
+      "end": 55,
+      "evidence": [
+        "srt-10"
+      ],
+      "sourceRanges": [
+        {
+          "start": 43,
+          "end": 55
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-3",
+      "text": "El equipo prepara a Thom para recrear el encuentro con Celia y sobrescribir esa memoria. Le piden que sea tierno y honesto. ¡Le dan más instrucciones que a un mueble para montar! Y ninguna trae una llave para arreglar lo que dijo.",
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "intent": "confident",
+          "action": "talk",
+          "text": "El equipo prepara a Thom para recrear el encuentro con Celia y sobrescribir esa memoria. Le piden que sea tierno y honesto.",
+          "id": "block-1:event-3:turn-1"
+        },
+        {
+          "speaker": "burro",
+          "kind": "comment",
+          "intent": "excited",
+          "action": "talk",
+          "text": "¡Le dan más instrucciones que a un mueble para montar!",
+          "id": "block-1:event-3:turn-2"
+        },
+        {
+          "speaker": "gato",
+          "kind": "comment",
+          "intent": "sarcastic",
+          "action": "talk",
+          "text": "Y ninguna trae una llave para arreglar lo que dijo.",
+          "id": "block-1:event-3:turn-3"
+        }
+      ],
+      "humor": {
+        "mechanism": "unexpected_comparison",
+        "premise": "El equipo da varias instrucciones a Thom antes de recrear el encuentro.",
+        "punchline": "Y ninguna trae una llave para arreglar lo que dijo."
+      },
+      "id": "block-1:event-3",
+      "start": 191,
+      "end": 308,
+      "evidence": [
+        "srt-15",
+        "srt-16",
+        "srt-17",
+        "srt-18",
+        "srt-19",
+        "srt-20",
+        "srt-21",
+        "srt-22",
+        "srt-23",
+        "srt-24",
+        "srt-25",
+        "srt-26",
+        "srt-27",
+        "srt-28",
+        "srt-29",
+        "srt-30",
+        "srt-31",
+        "srt-32",
+        "srt-33",
+        "srt-34",
+        "srt-35",
+        "srt-36",
+        "srt-37",
+        "srt-38",
+        "srt-39",
+        "srt-40"
+      ],
+      "sourceRanges": [
+        {
+          "start": 191,
+          "end": 211
+        },
+        {
+          "start": 231,
+          "end": 248
+        },
+        {
+          "start": 252,
+          "end": 280
+        },
+        {
+          "start": 292,
+          "end": 308
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-4",
+      "text": "Avisan que quedan dos minutos. Thom admite que fue un idiota, pero Celia le reprocha que le rompiera el corazón y la dejara en la Tierra. Él lo reconoce y pide perdón.",
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "intent": "worried",
+          "action": "talk",
+          "text": "Avisan que quedan dos minutos. Thom admite que fue un idiota, pero Celia le reprocha que le rompiera el corazón y la dejara en la Tierra.",
+          "id": "block-1:event-4:turn-1"
+        },
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "intent": "tender",
+          "action": "talk",
+          "text": "Él lo reconoce y pide perdón.",
+          "id": "block-1:event-4:turn-2"
+        }
+      ],
+      "id": "block-1:event-4",
+      "start": 339,
+      "end": 409,
+      "evidence": [
+        "srt-41",
+        "srt-42",
+        "srt-45",
+        "srt-46",
+        "srt-55",
+        "srt-56",
+        "srt-57",
+        "srt-58",
+        "srt-60",
+        "srt-61"
+      ],
+      "sourceRanges": [
+        {
+          "start": 339,
+          "end": 343
+        },
+        {
+          "start": 356,
+          "end": 362
+        },
+        {
+          "start": 383,
+          "end": 390
+        },
+        {
+          "start": 405,
+          "end": 409
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-5",
+      "text": "Mientras la operación sigue, las máquinas atacan y el equipo intenta resistir.",
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "intent": "worried",
+          "action": "talk",
+          "text": "Mientras la operación sigue, las máquinas atacan y el equipo intenta resistir.",
+          "id": "block-1:event-5:turn-1"
+        }
+      ],
+      "id": "block-1:event-5",
+      "start": 470,
+      "end": 478,
+      "evidence": [
+        "srt-66",
+        "srt-67",
+        "srt-68"
+      ],
+      "sourceRanges": [
+        {
+          "start": 470,
+          "end": 478
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-6",
+      "text": "La sobrescritura llega al noventa por ciento, y alguien exige cancelar la misión. ¡Noventa! Hasta el fin del mundo tiene barra de carga. Yo habría leído la letra pequeña antes de empezar.",
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "intent": "worried",
+          "action": "talk",
+          "text": "La sobrescritura llega al noventa por ciento, y alguien exige cancelar la misión.",
+          "id": "block-1:event-6:turn-1"
+        },
+        {
+          "speaker": "burro",
+          "kind": "sketch",
+          "intent": "excited",
+          "action": "talk",
+          "text": "¡Noventa! Hasta el fin del mundo tiene barra de carga.",
+          "id": "block-1:event-6:turn-2"
+        },
+        {
+          "speaker": "gato",
+          "kind": "sketch",
+          "intent": "sarcastic",
+          "action": "talk",
+          "text": "Yo habría leído la letra pequeña antes de empezar.",
+          "id": "block-1:event-6:turn-3"
+        }
+      ],
+      "humor": {
+        "mechanism": "unexpected_comparison",
+        "premise": "Se anuncia que la sobrescritura de memoria está al noventa por ciento.",
+        "punchline": "Yo habría leído la letra pequeña antes de empezar."
+      },
+      "id": "block-1:event-6",
+      "start": 504,
+      "end": 510,
+      "evidence": [
+        "srt-69",
+        "srt-70"
+      ],
+      "sourceRanges": [
+        {
+          "start": 504,
+          "end": 510
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-7",
+      "text": "Thom le dice a Celia que el mundo cambió y que quizá ellos también puedan cambiar.",
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "intent": "tender",
+          "action": "talk",
+          "text": "Thom le dice a Celia que el mundo cambió y que quizá ellos también puedan cambiar.",
+          "id": "block-1:event-7:turn-1"
+        }
+      ],
+      "id": "block-1:event-7",
+      "start": 518,
+      "end": 537,
+      "evidence": [
+        "srt-71",
+        "srt-72"
+      ],
+      "sourceRanges": [
+        {
+          "start": 518,
+          "end": 521.5
+        },
+        {
+          "start": 532,
+          "end": 537
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-8",
+      "text": "Entonces llega el aviso: la sobrescritura de la memoria se ha completado.",
+      "turns": [
+        {
+          "speaker": "gato",
+          "kind": "story",
+          "intent": "neutral",
+          "action": "talk",
+          "text": "Entonces llega el aviso: la sobrescritura de la memoria se ha completado.",
+          "id": "block-1:event-8:turn-1"
+        }
+      ],
+      "id": "block-1:event-8",
+      "start": 538,
+      "end": 544,
+      "evidence": [
+        "srt-73"
+      ],
+      "sourceRanges": [
+        {
+          "start": 538,
+          "end": 544
+        }
+      ],
+      "edited": true
+    },
+    {
+      "eventId": "block-1:event-9",
+      "text": "Después, alguien dice que hay una lección que aprender... y que podría haber ido peor. Una conclusión prudente. ¡Mira quién habla! ¿Vas a guardar también una copia de esa humildad? Dos copias. Por si acaso.",
+      "turns": [
+        {
+          "speaker": "burro",
+          "kind": "story",
+          "intent": "neutral",
+          "action": "talk",
+          "text": "Después, alguien dice que hay una lección que aprender... y que podría haber ido peor.",
+          "id": "block-1:event-9:turn-1"
+        },
+        {
+          "speaker": "gato",
+          "kind": "comment",
+          "intent": "confident",
+          "action": "talk",
+          "text": "Una conclusión prudente.",
+          "id": "block-1:event-9:turn-2"
+        },
+        {
+          "speaker": "burro",
+          "kind": "comment",
+          "intent": "sarcastic",
+          "action": "talk",
+          "text": "¡Mira quién habla! ¿Vas a guardar también una copia de esa humildad?",
+          "id": "block-1:event-9:turn-3"
+        },
+        {
+          "speaker": "gato",
+          "kind": "comment",
+          "intent": "confident",
+          "action": "talk",
+          "text": "Dos copias. Por si acaso.",
+          "id": "block-1:event-9:turn-4"
+        }
+      ],
+      "id": "block-1:event-9",
+      "start": 559,
+      "end": 575,
+      "evidence": [
+        "srt-74",
+        "srt-75",
+        "srt-76"
+      ],
+      "sourceRanges": [
+        {
+          "start": 559,
+          "end": 575
+        }
+      ],
+      "edited": true
+    }
+  ],
+  "evaluationProvenance": {
+    "reviewMode": "assistant-editorial-review",
+    "humanReviewPerformed": false,
+    "source": "quality/reviewed-fixture.json",
+    "visualEvidence": "Sampled scene frames plus official hosted subtitles; not dialogue-only automatic inference.",
+    "automaticLocalModelOutput": false
+  }
+}

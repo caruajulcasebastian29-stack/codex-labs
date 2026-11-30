@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "success": true,
+  "kind": "actual-local-trailer-dependency-parser",
+  "createdAt": "2026-11-23T02:37:42.423Z",
+  "method": "spacy-spanish-dependencies",
+  "spacy": "3.8.7",
+  "model": "es_core_news_sm",
+  "modelVersion": "3.8.0",
+  "python": "3.12.14",
+  "platform": "linux",
+  "elapsedMs": 16049,
+  "scope": "Actual pinned CPU spaCy dependency parsing and literal noun/clause span extraction through the production TypeScript and Python worker. No generative model computes words or boundaries. The user-provided hook is corpus data only, never a production rule. This report does not validate an LLM visual-anchor selection, image-model inference, movie-frame meaning, audio alignment or narrative quality.",
+  "sources": {
+    "server/src/spanish-syntax.ts": "ba392f2d98c0b792934d42d2ef8220f3a3cb5db9774b900559e7a5d608a7ce1d",
+    "server/python/segment_spanish.py": "a6a4541639391c00743db3133b7472b4c2ef5d3b09605277c2e2272b8eaa7cd0",
+    "server/src/local-nlp.ts": "3d267cb1ca0bfbebee93b49786b87acd51c1b6c57a35a7cc8ae2f5ef5ca6118c",
+    "server/python/requirements-syntax-windows.lock": "c2cca80c74cadb72b89646b4d24efa8e9e46bffa07fd8309121b08c310552515",
+    "tests/spanish-syntax.test.ts": "fbcf3f96f2e1e3bb1cc80d789c9c7cb4c7a45bf1275ab70c00b570ca340c5907",
+    "tests/spanish-syntax-trailer.test.ts": "6a98205b73dae397b6f28739903bf121f8400b96d842af96d38315afa60243c6"
+  },
+  "checks": [
+    {
+      "name": "native-18-word-regression",
+      "text": "Se ve un cerebro humano sobre una bandeja y también se ve una máquina robótica de gran tamaño.",
+      "minimum": 2,
+      "passed": true,
+      "observed": [
+        {
+          "text": "Se ve un cerebro humano sobre una bandeja",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "un cerebro humano sobre una bandeja"
+            },
+            {
+              "id": "v1-2",
+              "text": "un cerebro humano"
+            },
+            {
+              "id": "v1-3",
+              "text": "sobre una bandeja"
+            },
+            {
+              "id": "v1-4",
+              "text": "una bandeja"
+            },
+            {
+              "id": "v1-5",
+              "text": "Se ve un cerebro humano sobre una bandeja"
+            }
+          ]
+        },
+        {
+          "text": "y también se ve una máquina robótica de gran tamaño.",
+          "candidates": [
+            {
+              "id": "v2-1",
+              "text": "una máquina robótica de gran tamaño."
+            },
+            {
+              "id": "v2-2",
+              "text": "una máquina robótica"
+            },
+            {
+              "id": "v2-3",
+              "text": "de gran tamaño."
+            },
+            {
+              "id": "v2-4",
+              "text": "gran tamaño."
+            },
+            {
+              "id": "v2-5",
+              "text": "y también se ve una máquina robótica de gran tamaño."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "user-supplied-long-hook",
+      "text": "En un futuro distópico donde la humanidad lucha por sobrevivir en un planeta devastado, un ex-piloto de la NASA recibe una última misión desesperada: cruzar un agujero de gusano en busca de un nuevo hogar para la especie humana, sabiendo que el viaje podría costarle no volver a ver a sus hijos.",
+      "minimum": 4,
+      "passed": true,
+      "observed": [
+        {
+          "text": "En un futuro distópico donde la humanidad lucha por sobrevivir en un planeta devastado,",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "En un futuro distópico"
+            },
+            {
+              "id": "v1-2",
+              "text": "un futuro distópico"
+            },
+            {
+              "id": "v1-3",
+              "text": "la humanidad"
+            },
+            {
+              "id": "v1-4",
+              "text": "en un planeta devastado,"
+            },
+            {
+              "id": "v1-5",
+              "text": "un planeta devastado,"
+            },
+            {
+              "id": "v1-6",
+              "text": "En un futuro distópico donde la humanidad lucha por sobrevivir en un planeta devastado,"
+            }
+          ]
+        },
+        {
+          "text": "un ex-piloto de la NASA recibe una última misión desesperada:",
+          "candidates": [
+            {
+              "id": "v2-1",
+              "text": "un ex-piloto de la NASA"
+            },
+            {
+              "id": "v2-2",
+              "text": "de la NASA"
+            },
+            {
+              "id": "v2-3",
+              "text": "la NASA"
+            },
+            {
+              "id": "v2-4",
+              "text": "una última misión desesperada:"
+            },
+            {
+              "id": "v2-5",
+              "text": "un ex-piloto de la NASA recibe una última misión desesperada:"
+            }
+          ]
+        },
+        {
+          "text": "cruzar un agujero de gusano en busca de un nuevo hogar para la especie humana,",
+          "candidates": [
+            {
+              "id": "v3-1",
+              "text": "un agujero de gusano"
+            },
+            {
+              "id": "v3-2",
+              "text": "un agujero"
+            },
+            {
+              "id": "v3-3",
+              "text": "de gusano"
+            },
+            {
+              "id": "v3-4",
+              "text": "gusano"
+            },
+            {
+              "id": "v3-5",
+              "text": "en busca de un nuevo hogar para la especie humana,"
+            },
+            {
+              "id": "v3-6",
+              "text": "busca"
+            },
+            {
+              "id": "v3-7",
+              "text": "de un nuevo hogar para la especie humana,"
+            },
+            {
+              "id": "v3-8",
+              "text": "un nuevo hogar"
+            },
+            {
+              "id": "v3-9",
+              "text": "para la especie humana,"
+            },
+            {
+              "id": "v3-10",
+              "text": "la especie humana,"
+            },
+            {
+              "id": "v3-11",
+              "text": "cruzar un agujero de gusano en busca de un nuevo hogar para la especie humana,"
+            }
+          ]
+        },
+        {
+          "text": "sabiendo que el viaje podría costarle no volver a ver a sus hijos.",
+          "candidates": [
+            {
+              "id": "v4-1",
+              "text": "el viaje"
+            },
+            {
+              "id": "v4-2",
+              "text": "a sus hijos."
+            },
+            {
+              "id": "v4-3",
+              "text": "sus hijos."
+            },
+            {
+              "id": "v4-4",
+              "text": "sabiendo que el viaje podría costarle no volver a ver a sus hijos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nominal-coordination",
+      "text": "En una ciudad llena de puentes antiguos, una médica con una mochila azul y un guardián junto a una ventana iluminada.",
+      "minimum": 3,
+      "passed": true,
+      "observed": [
+        {
+          "text": "En una ciudad llena de puentes antiguos,",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "una ciudad llena"
+            },
+            {
+              "id": "v1-2",
+              "text": "de puentes antiguos,"
+            },
+            {
+              "id": "v1-3",
+              "text": "puentes antiguos,"
+            },
+            {
+              "id": "v1-4",
+              "text": "En una ciudad llena de puentes antiguos,"
+            }
+          ]
+        },
+        {
+          "text": "una médica con una mochila azul",
+          "candidates": [
+            {
+              "id": "v2-1",
+              "text": "una médica"
+            },
+            {
+              "id": "v2-2",
+              "text": "con una mochila azul"
+            },
+            {
+              "id": "v2-3",
+              "text": "una mochila azul"
+            },
+            {
+              "id": "v2-4",
+              "text": "una médica con una mochila azul"
+            }
+          ]
+        },
+        {
+          "text": "y un guardián junto a una ventana iluminada.",
+          "candidates": [
+            {
+              "id": "v3-1",
+              "text": "un guardián"
+            },
+            {
+              "id": "v3-2",
+              "text": "junto a una ventana iluminada."
+            },
+            {
+              "id": "v3-3",
+              "text": "y un guardián junto a una ventana iluminada."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nested-prepositional-attributes",
+      "text": "Una casa vieja en la cima de una montaña cubierta de nieve refleja una historia.",
+      "minimum": 1,
+      "passed": true,
+      "observed": [
+        {
+          "text": "Una casa vieja en la cima de una montaña cubierta de nieve refleja una historia.",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "Una casa vieja en la cima de una montaña cubierta de nieve"
+            },
+            {
+              "id": "v1-2",
+              "text": "Una casa vieja"
+            },
+            {
+              "id": "v1-3",
+              "text": "en la cima de una montaña cubierta de nieve"
+            },
+            {
+              "id": "v1-4",
+              "text": "la cima"
+            },
+            {
+              "id": "v1-5",
+              "text": "de una montaña cubierta de nieve"
+            },
+            {
+              "id": "v1-6",
+              "text": "una montaña cubierta"
+            },
+            {
+              "id": "v1-7",
+              "text": "de nieve"
+            },
+            {
+              "id": "v1-8",
+              "text": "nieve"
+            },
+            {
+              "id": "v1-9",
+              "text": "una historia."
+            },
+            {
+              "id": "v1-10",
+              "text": "Una casa vieja en la cima de una montaña cubierta de nieve refleja una historia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "noun-attribute-relation",
+      "text": "Una mujer con una llave plateada abre la puerta.",
+      "minimum": 1,
+      "passed": true,
+      "observed": [
+        {
+          "text": "Una mujer con una llave plateada abre la puerta.",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "Una mujer con una llave plateada"
+            },
+            {
+              "id": "v1-2",
+              "text": "Una mujer"
+            },
+            {
+              "id": "v1-3",
+              "text": "con una llave plateada"
+            },
+            {
+              "id": "v1-4",
+              "text": "una llave plateada"
+            },
+            {
+              "id": "v1-5",
+              "text": "la puerta."
+            },
+            {
+              "id": "v1-6",
+              "text": "Una mujer con una llave plateada abre la puerta."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quoted-accents-and-numbers",
+      "text": "Él lleva «dos llaves» y una brújula roja. Después camina hacia el río con 2 mapas.",
+      "minimum": 2,
+      "passed": true,
+      "observed": [
+        {
+          "text": "Él lleva «dos llaves» y una brújula roja.",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "«dos"
+            },
+            {
+              "id": "v1-2",
+              "text": "«dos llaves»"
+            },
+            {
+              "id": "v1-3",
+              "text": "llaves»"
+            },
+            {
+              "id": "v1-4",
+              "text": "una brújula roja."
+            },
+            {
+              "id": "v1-5",
+              "text": "una brújula"
+            },
+            {
+              "id": "v1-6",
+              "text": "Él lleva «dos llaves» y una brújula roja."
+            }
+          ]
+        },
+        {
+          "text": "Después camina hacia el río con 2 mapas.",
+          "candidates": [
+            {
+              "id": "v2-1",
+              "text": "hacia el río"
+            },
+            {
+              "id": "v2-2",
+              "text": "el río"
+            },
+            {
+              "id": "v2-3",
+              "text": "con 2 mapas."
+            },
+            {
+              "id": "v2-4",
+              "text": "2 mapas."
+            },
+            {
+              "id": "v2-5",
+              "text": "Después camina hacia el río con 2 mapas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "subordinate-actions",
+      "text": "Un hombre busca un lugar para vivir mientras su hija camina por el jardín de la antigua casa.",
+      "minimum": 2,
+      "passed": true,
+      "observed": [
+        {
+          "text": "Un hombre busca un lugar",
+          "candidates": [
+            {
+              "id": "v1-1",
+              "text": "Un hombre"
+            },
+            {
+              "id": "v1-2",
+              "text": "un lugar"
+            },
+            {
+              "id": "v1-3",
+              "text": "Un hombre busca un lugar"
+            }
+          ]
+        },
+        {
+          "text": "para vivir mientras su hija camina por el jardín de la antigua casa.",
+          "candidates": [
+            {
+              "id": "v2-1",
+              "text": "su hija camina por el jardín de la antigua casa."
+            },
+            {
+              "id": "v2-2",
+              "text": "su hija camina"
+            },
+            {
+              "id": "v2-3",
+              "text": "por el jardín de la antigua casa."
+            },
+            {
+              "id": "v2-4",
+              "text": "el jardín"
+            },
+            {
+              "id": "v2-5",
+              "text": "de la antigua casa."
+            },
+            {
+              "id": "v2-6",
+              "text": "la antigua casa."
+            },
+            {
+              "id": "v2-7",
+              "text": "para vivir mientras su hija camina por el jardín de la antigua casa."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogueChecks": [
+    {
+      "text": "Una mujer lleva una mochila roja y azul.",
+      "expected": [
+        "Una mujer lleva una mochila roja y azul."
+      ],
+      "observed": [
+        "Una mujer lleva una mochila roja y azul."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Un hombre y una mujer miran la puerta.",
+      "expected": [
+        "Un hombre y una mujer miran la puerta."
+      ],
+      "observed": [
+        "Un hombre y una mujer miran la puerta."
+      ],
+      "passed": true
+    },
+    {
+      "text": "Quiere ir al espacio, pero ella le muestra el brazo y terminan discutiendo.",
+      "expected": [
+        "Quiere ir al espacio,",
+        "pero ella le muestra el brazo",
+        "y terminan discutiendo."
+      ],
+      "observed": [
+        "Quiere ir al espacio,",
+        "pero ella le muestra el brazo",
+        "y terminan discutiendo."
+      ],
+      "passed": true
+    },
+    {
+      "text": "El hombre que lleva abrigo corre.",
+      "expected": [
+        "El hombre que lleva abrigo corre."
+      ],
+      "observed": [
+        "El hombre que lleva abrigo corre."
+      ],
+      "passed": true
+    }
+  ],
+  "boundedLongInput": {
+    "wordCount": 225,
+    "inputClauses": 45,
+    "outputUnits": 12,
+    "preservedAllWords": true
+  },
+  "version": "0.9.5",
+  "tests": {
+    "command": "RESUMEN_SYNTAX_PYTHON=<private pinned CPU environment> npm test -- tests/spanish-syntax.test.ts tests/spanish-syntax-trailer.test.ts --maxWorkers=1",
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "total": 45,
+    "actualCpuIntegrationTests": 4
+  }
+}

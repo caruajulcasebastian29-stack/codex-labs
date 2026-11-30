@@ -1,0 +1,58 @@
+{
+  "version": "0.10.1",
+  "baseline": "e0688d8dd13112ef21c15bd9bb808b0eff940a25",
+  "repository": "caruajulcasebastian29-stack/codex-labs",
+  "migration": "Fresh code snapshot; old private repository/history and user projects remain unchanged. Only Windows workflow retained, plus signed update baseline fixture. No historical delivery installers copied.",
+  "tools": {
+    "integrated": "FFmpeg scene selection, blackdetect and silencedetect in the existing movie scan",
+    "evaluated_not_installed": "PySceneDetect BSD-3-Clause; deferred to avoid redundant Python/OpenCV dependency",
+    "source": "https://ffmpeg.org/ffmpeg-filters.html"
+  },
+  "fixes": [
+    "Explicit numeric marker on selected scene frames; do not mistake black/silence frame headers for scene cuts.",
+    "Direct metadata output prevents buffered filter output from arriving with ends before starts.",
+    "Cut ranking penalizes measured black/silence and dialogue boundary crossings. Existing analyses without measurements remain usable."
+  ],
+  "verification": {
+    "tests": 35,
+    "failed": 0,
+    "build": "passed",
+    "http_flow": {
+      "success": true,
+      "kind": "installed-cuts-flow",
+      "syntheticInput": true,
+      "scope": "Real installed HTTP import, structural cut proposal, edit, review, original audio/video export, separate script and dialogue timing. Synthetic media, no movie comprehension or narrative-quality claim.",
+      "realShotDetectionVerified": true,
+      "srtImportVerified": true,
+      "editingSignalsVerified": true,
+      "editingSignals": {
+        "version": 1,
+        "method": "ffmpeg-filters",
+        "black": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "silence": [
+          {
+            "start": 0,
+            "end": 1.000063
+          }
+        ],
+        "audioAvailable": true,
+        "blackPixelThreshold": 0.1,
+        "silenceDb": -35
+      },
+      "sourcePixelsVerified": true,
+      "sourceAudioToneVerified": true,
+      "originalAudioVerified": true,
+      "dialogueTimingVerified": true,
+      "separateNarrationVerified": true,
+      "videoSha256": "df9f5c7be62331041c584faf44d6a4cd72a93629be068656642c19e7cf6870de",
+      "duration": 6
+    },
+    "windows": "pending",
+    "scope": "Synthetic real FFmpeg/HTTP checks; not semantic importance, all films, GPU or voice quality."
+  }
+}

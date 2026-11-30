@@ -1,0 +1,70 @@
+{
+  "version": "0.9.1",
+  "checks": [
+    {
+      "name": "existing imported scripts are preserved and identified as using the older style",
+      "passed": true
+    },
+    {
+      "name": "the complete copy block contains the new role, accent, humour and acting guidance",
+      "passed": true
+    },
+    {
+      "name": "the round-trip header identifies the current writing profile",
+      "passed": true
+    },
+    {
+      "name": "the actual import endpoint accepts acting notes without changing spoken text",
+      "passed": true
+    },
+    {
+      "name": "script review displays parenthesized directions and only one current scene",
+      "passed": true
+    },
+    {
+      "name": "the readable script keeps stage directions while narration excludes them",
+      "passed": true
+    },
+    {
+      "name": "new narration starts at a clear conversational pace and suggests a Mexican voice for Rex",
+      "passed": true
+    },
+    {
+      "name": "mobile script directions remain legible without overlapping panels or page overflow",
+      "passed": true
+    },
+    {
+      "name": "the app identifies basic local voices without claiming conversational acting is solved",
+      "passed": true
+    },
+    {
+      "name": "the freshly compiled client preserves current acting notes after reopening the project",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "scene-direction-script-desktop.png",
+    "scene-direction-script-mobile.png"
+  ],
+  "success": true,
+  "scope": "Technical browser validation of the compiled client and actual local HTTP API on synthetic projects. Checks current writing profile, legacy compatibility, acting-note display, exclusion from voice text and mobile layout. Does not establish natural acting, humor quality or local expressive-model inference.",
+  "tests": {
+    "passed": 548,
+    "failed": 0,
+    "skipped": 8,
+    "total": 556
+  },
+  "createdAt": "2026-11-15T20:30:15.535265+00:00",
+  "sourceSha256": {
+    "client/src/ScriptReviewPanel.tsx": "f0f2606fca2005356bd132a384a2ad503678f8cbfa70a418d260bcbc5599ffe3",
+    "client/src/VoicePanel.tsx": "3bf541ddb8c120262c859c02694acd6b162e357b6436f9a3f8fbcc2315447325",
+    "client/src/PreparationPanel.tsx": "8f2a4897264f205b0b06b056a4e58d84a86dcf70a608af9ca906e29a69555f73",
+    "server/src/script-exchange.ts": "ee381dfe9451276efd033c2fcefb5ff43af62bead0e6fe996389ea9023e9a0b2",
+    "server/src/script.ts": "45643f54818fcfb0f758a7f4c690973975f39b22acbbf0a18a61a827b33cb703",
+    "server/src/duo.ts": "f88afe80faf1517dd2c15f8abd26e5e490eb46b7672a04840580860e6be092f0",
+    "shared/src/duo.ts": "252d859d411bf5fe54f2527d40e1c57417bfa7e5d2ff80a8fe08796dbe9081f4",
+    "shared/src/presenter-profiles.ts": "47bbfa2426f0f4083a5d342d08328f591eefd5d71cb78a4dcae468ec427bc32a",
+    "shared/src/voice-catalog.ts": "5e8f450829ea2304f33b7573a9e769c6127b6e1830d92bafc1a777aa3d20c70b",
+    "server/src/components.ts": "859c7b0ce840e0b17e3e68b9c8333f697d56669a633022afac716da54cc14edd"
+  }
+}

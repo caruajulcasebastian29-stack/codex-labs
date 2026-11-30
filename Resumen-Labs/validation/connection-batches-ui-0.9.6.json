@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "local-connection-and-batch-ui-regression",
+  "passed": true,
+  "scope": "Flujo ProjectWorkflow real en Chromium con respuestas HTTP controladas. Se cortaron sockets de las API GET y se perdió la respuesta de un POST que el servidor de prueba ya había aceptado. Acredita presentación, conservación de la vista y reconexión del cliente; no ejecuta modelos neuronales ni acredita liberación real de memoria o durabilidad del diario en disco.",
+  "browser": {
+    "passed": true,
+    "checksPassed": 14,
+    "checks": [
+      {
+        "name": "actual ProjectWorkflow step 6 shows groups of ten independent readings and saved total",
+        "passed": true
+      },
+      {
+        "name": "opening an interrupted saved study does not restart its POST",
+        "passed": true
+      },
+      {
+        "name": "polling keeps the drafted story boundary",
+        "passed": true
+      },
+      {
+        "name": "dropped backend GETs show Spanish recovery guidance instead of raw browser errors",
+        "passed": true
+      },
+      {
+        "name": "workflow outage preserves the last script and disables dependent actions",
+        "passed": true
+      },
+      {
+        "name": "retrying a lost workflow connection sends no new study POST",
+        "passed": true
+      },
+      {
+        "name": "reconnection restores the cached script without rewriting or submitting it",
+        "passed": true
+      },
+      {
+        "name": "saved group progress is refreshed after reconnection while drafts remain intact",
+        "passed": true
+      },
+      {
+        "name": "lost acknowledgement of an explicit start is translated and disables further starts",
+        "passed": true
+      },
+      {
+        "name": "the server accepted exactly one explicit start despite its missing response",
+        "passed": true
+      },
+      {
+        "name": "GET reconnection discovers the already-running study and never repeats the POST",
+        "passed": true
+      },
+      {
+        "name": "a saved group announces memory release without claiming a single ten-frame request",
+        "passed": true
+      },
+      {
+        "name": "a page reload restores saved progress and narration references without restarting the study",
+        "passed": true
+      },
+      {
+        "name": "connection and group review fit mobile width",
+        "passed": true
+      }
+    ],
+    "humanInitiatedStudyPosts": 1,
+    "automaticRepeatedStudyPosts": 0,
+    "desktopViewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "components": [
+      "ProjectWorkflow",
+      "ScriptReviewPanel",
+      "MontagePanel",
+      "SynchronizationPanel"
+    ]
+  },
+  "helper": {
+    "testFile": "tests/local-connection.test.ts",
+    "command": "npx vitest run tests/local-connection.test.ts",
+    "passed": true,
+    "testsPassed": 11,
+    "testsFailed": 0,
+    "coverage": [
+      "Chrome/Firefox/Safari-style transport failures are presented in Spanish.",
+      "Timeout and voluntary abort remain distinct.",
+      "Business rejection is retained without being mistaken for a lost connection.",
+      "Incomplete or non-object replies are not delivered as valid state.",
+      "Every POST is sent once; reconnection uses GET only."
+    ]
+  },
+  "batchPresentation": {
+    "size": 10,
+    "unit": "lecturas independientes de escenas",
+    "savedAfter": "cada lectura",
+    "phases": [
+      "reading",
+      "saved",
+      "releasing"
+    ],
+    "note": "Una lectura utiliza la tira temporal de una escena. No se presenta un grupo de diez lecturas como una sola petición de diez fotogramas."
+  },
+  "limitations": [
+    "Las interrupciones del servidor se simularon cerrando sockets; no se detuvo un motor real ni se agotó la memoria.",
+    "El avance restaurado tras recargar lo proporciona una API de prueba; la persistencia real corresponde a las pruebas del backend.",
+    "No se evaluaron comprensión cinematográfica, voces ni calidad narrativa."
+  ],
+  "sourceSha256": {
+    "client/src/local-connection.ts": "fa518f7658110ef4a26a1f163b72878ecce9ac0ae91557e47d51828f0ce3e07b",
+    "client/src/SynchronizationPanel.tsx": "7b24667abf7022c265d930e68a3ee126a052c0b8e3572b60c7a0b919ba78f5e5",
+    "client/src/ProjectWorkflow.tsx": "8d51c1b9e4fb7c62c0664b82662a7f46a7668e7f95b3caf5265eb91399f3b806",
+    "client/src/ScriptReviewPanel.tsx": "e38b34b2162b1c9a4680b96b7eb255f561330001f619dfefc6048d1d82319386",
+    "tests/local-connection.test.ts": "a07531ed887aaa9382c7f077d6232b7cda5116c721905bccd15bab4a585c46b8"
+  },
+  "reactReview": {
+    "skill": "vercel:react-best-practices",
+    "checks": [
+      "Los sondeos GET tienen cancelación y protección frente a respuestas antiguas.",
+      "Los últimos estados y los borradores se conservan durante la desconexión.",
+      "La reconexión no instala efectos que vuelvan a enviar POST.",
+      "Los botones de recuperación están fuera del grupo de acciones dependientes deshabilitado.",
+      "Los avisos, nombres de campos y estados de progreso se comprueban en el flujo real y en móvil."
+    ]
+  },
+  "sourceCommit": "c2727690b620a3844e67fd5636302bea36df27bd",
+  "followupNote": "This browser proof predates the later text-only stale-study notice mentioning changed image verification. Original source fingerprints are retained; this report does not claim a browser rerun of that notice."
+}

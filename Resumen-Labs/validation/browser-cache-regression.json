@@ -1,0 +1,16 @@
+{
+  "kind": "real-chromium-update-cache-regression",
+  "controlledInput": true,
+  "modelInferencePerformed": false,
+  "before": {
+    "initialRender": true,
+    "reloadAfterSameSizeSameZipDate": false,
+    "freshAddressRecovers": true
+  },
+  "after": {
+    "initialRender": true,
+    "reloadAfterSameSizeSameZipDate": true
+  },
+  "userReportedHardReloadRecovered": true,
+  "scope": "Actual compiled app in Chromium with an isolated update fixture reproducing stale HTML referring to a removed hashed asset. Cache protection is verified in the development package; the user recovered their installed 0.8.0 with hard reload. No new installer or models were used."
+}

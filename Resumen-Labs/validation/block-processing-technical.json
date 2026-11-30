@@ -1,0 +1,21 @@
+{
+  "kind": "technical-synthetic-not-a-film-evaluation",
+  "validatedAt": "2026-11-05T20:40:39.385Z",
+  "source": {
+    "seconds": 7200,
+    "width": 64,
+    "height": 64,
+    "fps": 1,
+    "bytes": 13284439,
+    "audio": false
+  },
+  "blocks": 12,
+  "completed": 12,
+  "reusedAfterCancellation": 3,
+  "elapsedMs": 7390,
+  "peakSampledNodeRssBytes": 88563712,
+  "peakSampledProcessTreeRssBytes": 89444352,
+  "sampleIntervalMs": 100,
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "scope": "Real FFmpeg decoding over all intervals, checkpoint cancellation and resumption, absolute-time shot coverage. No Whisper, Ollama inference, Piper, narrative or Windows evaluation. Process-tree RSS is null if /proc is unavailable; sums can double-count shared pages and exclude an external model server; sampling may miss peaks. This is not a comparison against the legacy workflow."
+}

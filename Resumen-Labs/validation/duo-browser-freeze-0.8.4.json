@@ -1,0 +1,29 @@
+{
+  "controlledProviders": true,
+  "narrativeQualityEvaluated": false,
+  "checks": {
+    "freezeLabel": true,
+    "freezeControls": {
+      "compare": false,
+      "outside": false,
+      "repeat": false,
+      "change": true
+    },
+    "freezePlayback": {
+      "videoTime": 0.25,
+      "videoPaused": true,
+      "audioTime": 0.232633,
+      "audioPaused": false
+    },
+    "manualPlayHeld": true,
+    "audioStops": true,
+    "movingPlayback": {
+      "videoTime": 0.753155,
+      "videoPaused": false,
+      "audioTime": 1.453546,
+      "audioPaused": false
+    },
+    "pass": true
+  },
+  "errors": []
+}

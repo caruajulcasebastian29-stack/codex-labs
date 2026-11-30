@@ -1,0 +1,68 @@
+{
+  "version": "0.9.4",
+  "checks": [
+    {
+      "name": "incomplete model reply leaves two completed intervals and one pending",
+      "passed": true,
+      "details": {
+        "total": 3,
+        "completed": 2,
+        "pending": 1,
+        "pass": 2,
+        "maxPasses": 2
+      }
+    },
+    {
+      "name": "incomplete index is not published as a completed synchronization",
+      "passed": true
+    },
+    {
+      "name": "screen shows saved progress and offers resume",
+      "passed": true
+    },
+    {
+      "name": "screen clears misleading study-started notice after failure",
+      "passed": true
+    },
+    {
+      "name": "resume completes all intervals and preserves the existing narration identity",
+      "passed": true,
+      "details": {
+        "total": 3,
+        "completed": 3,
+        "pending": 0,
+        "pass": 1,
+        "maxPasses": 2
+      }
+    },
+    {
+      "name": "resumed phrase uses the relevant scene outside the misleading cue",
+      "passed": true
+    },
+    {
+      "name": "saved WAV bytes remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "completed progress survives reopening",
+      "passed": true
+    },
+    {
+      "name": "mobile screen has no horizontal overflow",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "/workspace/work/study-recovery-pending-desktop.png",
+    "/workspace/work/study-recovery-completed-desktop.png",
+    "/workspace/work/study-recovery-mobile.png"
+  ],
+  "scope": "Actual compiled application in headless Chromium, controlled visual model with a persistent middle-scene failure, actual HTTP recovery and FFmpeg frame extraction. Synthetic movie and tone; not real-model accuracy or speech-quality certification.",
+  "success": true,
+  "checkedAt": "2026-11-22T19:55:51.617104+00:00",
+  "sourceFiles": {
+    "server/src/synchronization.ts": "9fc252bb879711af71792d8a5f51450aa23a654ae3e642a2f0753fc1202dfd2a",
+    "client/src/SynchronizationPanel.tsx": "03f6690fd0d33b42ba67f2ceb57b6dd6acea0e523436964baedfd3cdc7c27a50",
+    "shared/src/synchronization.ts": "38bd29e59d9fff01fc7ba74920ee6747cbe6db203f883115c43ba83bddf3ad67"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "visual-rejection-diagnostics-followup",
+  "applicationVersion": "0.9.6",
+  "nativeFollowupVerified": false,
+  "previousRun": 45261810254,
+  "finding": "Native sync completed but accepted no image. The old assertion mislabeled a missing match as a wrong image and did not persist the rejected candidate state.",
+  "changes": [
+    "Keep independent visual rejection reason instead of overwriting it with a later text selector abstention.",
+    "Persist fixed-fixture observations, phrases and progress before asserting success.",
+    "Report missing matches separately from wrong image assignments."
+  ],
+  "scope": "Diagnostic improvement, not certification that the visual false negative is fixed. No acceptance thresholds or model prompts changed.",
+  "tests": {
+    "priorSuitePassedBeforeFinalSmallGuard": 34,
+    "newRejectionCasePassedAfterFix": 1,
+    "targetedUnmatchedDecoyRejectionPassed": 3,
+    "targetedFiltered": 32
+  },
+  "buildPassed": true,
+  "validatorTypecheckPassed": true,
+  "sourceSha256": {
+    "server/src/synchronization.ts": "f1c1f3ff37433b23aa0a344a8adc07a6121928ae143243849632a625a352748a",
+    "scripts/validate-semantic-app.ts": "4d719c05009c009c09ea8bbd4cf05b7513234cd4e4093fca2c2db3b7e05eff2e",
+    "tests/synchronization.test.ts": "7b1d132400c1501f951449a23bd900cad6d92463f0b5cd9e2e2a9e6449278b82"
+  }
+}

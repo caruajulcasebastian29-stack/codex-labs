@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "trailer-crop-recovery-local",
+  "scope": "Local orchestrator regressions use real FFmpeg and controlled semantic adapters. Real MiniLM comparisons use complete observations recorded in Windows run45316899035; no fresh vision inference or new Windows installer is certified by this report.",
+  "failureRun": 45316899035,
+  "finding": "One trailer machine query remained unmatched; later dialogue independently matched the same source scene on a shorter crop. Both stored robot descriptions support both query forms under the unchanged real classifier; the earlier rejected robot observation was overwritten by a later brain rejection, so it cannot be reconstructed from that report.",
+  "changes": [
+    "One independently checked centered two-second crop after ordinary crops fail; accepted range alone is played then held.",
+    "Recheck pending phrases after all initial matches using up to eight visually ranked actual found crops. Every claim is reverified, never copied from another phrase.",
+    "Cache only independent verification observations by model, exact sample times and image hashes; not retrieval descriptions or verdicts. New claims always pass the unchanged independent classifier.",
+    "Preserve first and last crop-level checks, bounded to24, including candidate ID, times, kind, acceptance and reason."
+  ],
+  "sourceSha256": {
+    "server/src/synchronization.ts": "ab01935f96090d1e72d2c51c76a407d22e3c75fa996aee5fd5581cd02c4ab477",
+    "server/src/semantic-model.ts": "37f4c49359c956b84cd4c439e7a222dca5672ffdbcd60d8a42ee0279c6a2a100",
+    "shared/src/synchronization.ts": "e513595e13445b892a159cf13d2c3319944b6074a8d579283610632a4fdcba22",
+    "scripts/validate-trailer-dialogue-app.ts": "59c9ea37a8c892f2f0e7f3a4c83345a922acb358f88f3f2b4af8251dfa986bbb",
+    "tests/synchronization.test.ts": "e6b0c5079802f2ef626fca02fa9b0152b68127b6f6af5671146f35fa1cd5d107",
+    "tests/semantic-model.test.ts": "d553266706bcae4746210dad4b29cb59ff24a75fca35518006546baf80bea223",
+    "tests/montage-phrase-render.test.ts": "c588089fdde82a2ccc947833ec40c451dd5a69087d2230ee97f37f8b447046ca"
+  },
+  "localTests": {
+    "relatedSuitePassesBeforeCountAssertionUpdate": 126,
+    "outdatedAssertionFailures": 1,
+    "note": "Old test asserted four total checks; bounded shorter retries correctly made seven. Updated assertion still requires all four distinct candidates in order, every rejected predecessor and the same final accepted source range.",
+    "finalClassifierAndAdapterPassed": 86,
+    "finalFocusedSynchronizationPassed": 5,
+    "finalDecodedVideoRenderPassed": 4,
+    "remainingSynchronizationCasesPassedInRelatedRun": 36,
+    "build": "passed",
+    "nativeScriptsStrictTypecheck": "passed"
+  },
+  "recordedObservationActualClassifierChecks": [
+    {
+      "description": "Un robot gigante se mueve lentamente a través de una estructura monumental con columnas doradas. El robot parece estar explorando o patrullando el lugar. La escena sugiere un entorno histórico o antiguo, posiblemente en una ciudad antigua o en un complejo militar. El robot es el único objeto visible en esta secuencia, y su movimiento es el principal elemento de interés.",
+      "text": "una máquina robótica de gran tamaño.",
+      "score": {
+        "supported": true,
+        "tokens": 87,
+        "entailment": 0.9380624294281006,
+        "neutral": 0.019305331632494926,
+        "contradiction": 0.04263221099972725,
+        "context": {
+          "entailment": 0.9380624294281006,
+          "neutral": 0.019305331632494926,
+          "contradiction": 0.04263221099972725
+        },
+        "rawContext": {
+          "entailment": 0.9380624294281006,
+          "neutral": 0.019305331632494926,
+          "contradiction": 0.04263221099972725
+        },
+        "raw": {
+          "entailment": 0.9380624294281006,
+          "neutral": 0.019305331632494926,
+          "contradiction": 0.04263221099972725
+        },
+        "contradicted": false,
+        "relationConflict": false,
+        "source": "full"
+      }
+    },
+    {
+      "description": "Un robot gigante se mueve lentamente a través de una estructura monumental con columnas doradas. El robot parece estar explorando o patrullando el lugar. La escena sugiere un entorno histórico o antiguo, posiblemente en una ciudad antigua o en un complejo militar. El robot es el único objeto visible en esta secuencia, y su movimiento es el principal elemento de interés.",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "score": {
+        "supported": true,
+        "tokens": 89,
+        "entailment": 0.9526441693305969,
+        "neutral": 0.018067382276058197,
+        "contradiction": 0.02928849682211876,
+        "context": {
+          "entailment": 0.9526441693305969,
+          "neutral": 0.018067382276058197,
+          "contradiction": 0.02928849682211876
+        },
+        "rawContext": {
+          "entailment": 0.9526441693305969,
+          "neutral": 0.018067382276058197,
+          "contradiction": 0.02928849682211876
+        },
+        "raw": {
+          "entailment": 0.9526441693305969,
+          "neutral": 0.018067382276058197,
+          "contradiction": 0.02928849682211876
+        },
+        "contradicted": false,
+        "relationConflict": false,
+        "source": "full"
+      }
+    },
+    {
+      "description": "Un robot gigante se mueve lentamente a través de una estructura monumental con columnas doradas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y sus brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. La luz del sol ilumina la escena, creando sombras y destellos en los materiales metálicos y dorados.",
+      "text": "una máquina robótica de gran tamaño.",
+      "score": {
+        "supported": true,
+        "tokens": 101,
+        "entailment": 0.9825154542922974,
+        "neutral": 0.005790006369352341,
+        "contradiction": 0.011694557033479214,
+        "context": {
+          "entailment": 0.9825154542922974,
+          "neutral": 0.005790006369352341,
+          "contradiction": 0.011694557033479214
+        },
+        "rawContext": {
+          "entailment": 0.9825154542922974,
+          "neutral": 0.005790006369352341,
+          "contradiction": 0.011694557033479214
+        },
+        "raw": {
+          "entailment": 0.9825154542922974,
+          "neutral": 0.005790006369352341,
+          "contradiction": 0.011694557033479214
+        },
+        "contradicted": false,
+        "relationConflict": false,
+        "source": "full"
+      }
+    },
+    {
+      "description": "Un robot gigante se mueve lentamente a través de una estructura monumental con columnas doradas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y sus brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. La luz del sol ilumina la escena, creando sombras y destellos en los materiales metálicos y dorados.",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "score": {
+        "supported": true,
+        "tokens": 103,
+        "entailment": 0.9869437217712402,
+        "neutral": 0.004879797343164682,
+        "contradiction": 0.008176492527127266,
+        "context": {
+          "entailment": 0.9869437217712402,
+          "neutral": 0.004879797343164682,
+          "contradiction": 0.008176492527127266
+        },
+        "rawContext": {
+          "entailment": 0.9869437217712402,
+          "neutral": 0.004879797343164682,
+          "contradiction": 0.008176492527127266
+        },
+        "raw": {
+          "entailment": 0.9869437217712402,
+          "neutral": 0.004879797343164682,
+          "contradiction": 0.008176492527127266
+        },
+        "contradicted": false,
+        "relationConflict": false,
+        "source": "full"
+      }
+    },
+    {
+      "description": "Un cerebro humano está expuesto sobre una placa de vidrio, conectado a un dispositivo que emite una luz roja. El cerebro parece estar en un estado de activación o experimentación, con líneas de luz roja que lo envuelven. A la izquierda, se puede ver una mano que sostiene el cerebro, mientras que a la derecha, se observa una mano que sostiene el dispositivo. En el fondo, se puede ver una mesa con libros abiertos y otros objetos. La escena sugiere un experimento científico o una investigación médica.",
+      "text": "una máquina robótica de gran tamaño.",
+      "score": {
+        "supported": false,
+        "tokens": 122,
+        "entailment": 0.016799015924334526,
+        "neutral": 0.9592215418815613,
+        "contradiction": 0.023979462683200836,
+        "context": {
+          "entailment": 0.016799015924334526,
+          "neutral": 0.9592215418815613,
+          "contradiction": 0.023979462683200836
+        },
+        "rawContext": {
+          "entailment": 0.016799015924334526,
+          "neutral": 0.9592215418815613,
+          "contradiction": 0.023979462683200836
+        },
+        "raw": {
+          "entailment": 0.016799015924334526,
+          "neutral": 0.9592215418815613,
+          "contradiction": 0.023979462683200836
+        },
+        "contradicted": false,
+        "relationConflict": false
+      }
+    },
+    {
+      "description": "Un cerebro humano está expuesto sobre una placa de vidrio, conectado a un dispositivo que emite una luz roja. El cerebro parece estar en un estado de activación o experimentación, con líneas de luz roja que lo envuelven. A la izquierda, se puede ver una mano que sostiene el cerebro, mientras que a la derecha, se observa una mano que sostiene el dispositivo. En el fondo, se puede ver una mesa con libros abiertos y otros objetos. La escena sugiere un experimento científico o una investigación médica.",
+      "text": "Se ve una máquina robótica de gran tamaño.",
+      "score": {
+        "supported": false,
+        "tokens": 124,
+        "entailment": 0.01206694170832634,
+        "neutral": 0.9738587737083435,
+        "contradiction": 0.014074322767555714,
+        "context": {
+          "entailment": 0.01206694170832634,
+          "neutral": 0.9738587737083435,
+          "contradiction": 0.014074322767555714
+        },
+        "rawContext": {
+          "entailment": 0.01206694170832634,
+          "neutral": 0.9738587737083435,
+          "contradiction": 0.014074322767555714
+        },
+        "raw": {
+          "entailment": 0.01206694170832634,
+          "neutral": 0.9738587737083435,
+          "contradiction": 0.014074322767555714
+        },
+        "contradicted": false,
+        "relationConflict": false
+      }
+    }
+  ],
+  "newWindowsValidationPassed": false,
+  "thresholdsChanged": false,
+  "modelWeightsChanged": false,
+  "narrationRegenerated": false
+}

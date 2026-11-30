@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.6",
+  "kind": "packaged-runtime-linux-smoke",
+  "passed": true,
+  "scope": "Actual packaged Node server and compiled client on Linux with a new empty data directory. No Windows installation or model inference.",
+  "payloadFilesVerified": 22,
+  "healthVersionVerified": true,
+  "emptyProjectApiVerified": true,
+  "compiledClientServed": true,
+  "payloadSha256": "1c9261aebc193ec086104783681a56acd146631ad83d1a6435ba8e5addaa530e",
+  "windowsExecutionVerified": false,
+  "realModelsVerified": false
+}

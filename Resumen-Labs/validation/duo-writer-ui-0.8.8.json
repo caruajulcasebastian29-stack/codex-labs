@@ -1,0 +1,60 @@
+{
+  "controlledProviders": true,
+  "narrativeQualityEvaluated": false,
+  "checks": {
+    "primaryReadyWithoutWriter": {
+      "primaryReady": true,
+      "writerMissing": true,
+      "writerOptional": true,
+      "writerButtonEnabled": true
+    },
+    "savedBeforePrepare": {
+      "model": "qwen2.5:3b",
+      "mode": "duo"
+    },
+    "savedAfterPrepare": {
+      "model": "qwen2.5:3b",
+      "mode": "duo"
+    },
+    "manualModelPreserved": true,
+    "explicitWriterButton": {
+      "disabled": false,
+      "text": "Usar redactor local preparado"
+    },
+    "afterExplicitWriter": {
+      "model": "qwen3:4b",
+      "mode": "duo"
+    },
+    "desktopOverflow": -15,
+    "mobileOverflow": 0,
+    "regeneratePayload": {
+      "model": "qwen3:4b",
+      "format": "youtube",
+      "narrationStyle": "comedy",
+      "narratorMode": "duo",
+      "humorLevel": "playful",
+      "targetSeconds": 60,
+      "wordsPerMinute": 160,
+      "sourceHash": "f0ca3e04f41c7b3e77dad81fd090fa9dbdf48694f03b76e7e5b522c6ff4926dd",
+      "eventIds": [
+        "b1:event-1"
+      ]
+    },
+    "savedRegeneration": {
+      "model": "qwen3:4b",
+      "format": "youtube",
+      "narrationStyle": "comedy",
+      "narratorMode": "duo",
+      "humorLevel": "playful",
+      "targetSeconds": 60,
+      "wordsPerMinute": 160,
+      "sourceHash": "f0ca3e04f41c7b3e77dad81fd090fa9dbdf48694f03b76e7e5b522c6ff4926dd",
+      "eventIds": [
+        "b1:event-1"
+      ]
+    },
+    "runtimeExceptionCount": 0,
+    "pass": true
+  },
+  "errors": []
+}

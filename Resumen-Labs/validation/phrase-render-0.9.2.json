@@ -1,0 +1,123 @@
+{
+  "scope": "Technical FFmpeg color-order regression with explicitly supplied phrase timestamps and sine-wave audio. Does not validate speech alignment, movie comprehension or narrative quality.",
+  "sourceOrder": [
+    "blue",
+    "red",
+    "green"
+  ],
+  "montageOrder": [
+    "red",
+    "blue",
+    "green"
+  ],
+  "observed": [
+    {
+      "time": 0.2,
+      "expected": "red",
+      "rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 0.8,
+      "expected": "red",
+      "rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 1.2,
+      "expected": "blue",
+      "rgb": [
+        1,
+        0,
+        255
+      ]
+    },
+    {
+      "time": 1.8,
+      "expected": "blue",
+      "rgb": [
+        1,
+        0,
+        255
+      ]
+    },
+    {
+      "time": 2.2,
+      "expected": "green",
+      "rgb": [
+        1,
+        255,
+        3
+      ]
+    },
+    {
+      "time": 2.8,
+      "expected": "green",
+      "rgb": [
+        1,
+        255,
+        3
+      ]
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "revision": "eab7da99-5fd5-480b-b126-0f66c4c06762",
+    "voiceRunId": "ab71dff9-d55f-40bf-9d67-b2d869afa886",
+    "createdAt": "2026-11-16T02:58:24.493Z",
+    "reviewedAt": "2026-11-16T02:58:24.496Z",
+    "settings": {
+      "format": "youtube",
+      "resolution": "720",
+      "fit": "contain",
+      "repetition": "reject"
+    },
+    "clips": [
+      {
+        "id": "clip-1",
+        "paragraphId": "same-event:rex",
+        "text": "Primero rojo.",
+        "sourceStart": 3.2,
+        "frameStart": 0,
+        "frames": 30,
+        "evidenceStart": 3.2,
+        "evidenceEnd": 5.6,
+        "alignment": "phrase",
+        "sourceGroup": "same-event:rex:beat-1"
+      },
+      {
+        "id": "clip-2",
+        "paragraphId": "same-event:rex",
+        "text": "Después azul.",
+        "sourceStart": 0.2,
+        "frameStart": 30,
+        "frames": 30,
+        "evidenceStart": 0.2,
+        "evidenceEnd": 2.6,
+        "alignment": "phrase",
+        "sourceGroup": "same-event:rex:beat-2"
+      },
+      {
+        "id": "clip-3",
+        "paragraphId": "same-event:max",
+        "text": "Y al final verde.",
+        "sourceStart": 6.2,
+        "frameStart": 60,
+        "frames": 30,
+        "evidenceStart": 6.2,
+        "evidenceEnd": 8.6,
+        "alignment": "phrase",
+        "sourceGroup": "same-event:max:beat-1"
+      }
+    ],
+    "duration": 3,
+    "totalFrames": 90,
+    "synchronization": "phrase"
+  }
+}

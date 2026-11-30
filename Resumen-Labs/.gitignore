@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+data/
+temp/
+*.log
+
+.venv/
+__pycache__/
+*.pyc

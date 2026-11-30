@@ -1,0 +1,52 @@
+[
+  {
+    "observation": {
+      "description": "La puerta está cerrada. En el fondo se ve una mesa con libros abiertos.",
+      "uncertainties": []
+    },
+    "text": "La puerta está cerrada.",
+    "expected": true
+  },
+  {
+    "observation": {
+      "description": "La puerta está cerrada. En el fondo se ve una mesa con libros abiertos.",
+      "uncertainties": []
+    },
+    "text": "La puerta está abierta.",
+    "expected": false
+  },
+  {
+    "observation": {
+      "description": "La puerta está cerrada. La puerta no está cerrada.",
+      "uncertainties": []
+    },
+    "text": "La puerta está cerrada.",
+    "expected": false
+  },
+  {
+    "observation": {
+      "description": "El cerebro está debajo de la bandeja.",
+      "uncertainties": []
+    },
+    "text": "Se ve un cerebro sobre una bandeja.",
+    "expected": false
+  },
+  {
+    "observation": {
+      "description": "La niña está debajo de la mesa.",
+      "uncertainties": []
+    },
+    "text": "La niña está sobre la mesa.",
+    "expected": false
+  },
+  {
+    "observation": {
+      "description": "La niña está sobre una mesa. Un libro está debajo de una silla.",
+      "uncertainties": []
+    },
+    "text": "La niña está sobre una mesa.",
+    "expected": null,
+    "relationConflict": false,
+    "scope": "Checks only that an opposing relation about different arguments does not trigger the structural veto; neural acceptance remains conservative."
+  }
+]

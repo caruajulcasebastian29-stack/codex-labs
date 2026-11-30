@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.9.5",
+  "kind": "trailer-ui-and-avatar-regression",
+  "passed": true,
+  "scope": "Flujo ProjectWorkflow real en Chromium: navegación por el paso 4 (ScriptReviewPanel) y el paso 6 (MontagePanel y SynchronizationPanel), con respuestas HTTP y datos de prueba controlados. No evalúa modelos neuronales, selección semántica automática, APIs de una instalación de producción ni comprensión de una película real. Las exportaciones de avatares usan imágenes sintéticas y audio de prueba.",
+  "ui": {
+    "passed": true,
+    "checksPassed": 7,
+    "desktopViewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": [
+      {
+        "name": "the real ProjectWorkflow step 4 clearly names TRAILER before the Max and Rex conversation",
+        "passed": true
+      },
+      {
+        "name": "step 4 preserves spoken words, exposes the literal visual anchor and explains unspoken production headings",
+        "passed": true
+      },
+      {
+        "name": "the real step 6 distinguishes trailer anchors from narrated conversation actions",
+        "passed": true
+      },
+      {
+        "name": "selected trailer preview preserves its exact visual query through actual step navigation",
+        "passed": true
+      },
+      {
+        "name": "candidate playback stays active under ProjectWorkflow media coordination instead of self-pausing",
+        "passed": true
+      },
+      {
+        "name": "the real step 4 and step 6 trailer review fit mobile width",
+        "passed": true
+      },
+      {
+        "name": "legacy scripts retain existing step 4 and step 6 headings without invented trailer sections",
+        "passed": true
+      }
+    ],
+    "limitations": [
+      "El navegador recorrió los pasos reales 4 y 6 de ProjectWorkflow, no un montaje aislado de ScriptPanel.",
+      "Los datos de guion y sincronización proceden de fixtures HTTP; esta prueba no ejecuta el modelo ni las APIs de una instalación publicada.",
+      "La reproducción comprobada utiliza un video sintético; no acredita comprensión cinematográfica."
+    ],
+    "components": [
+      "ProjectWorkflow",
+      "ScriptReviewPanel",
+      "MontagePanel",
+      "SynchronizationPanel"
+    ]
+  },
+  "stage": {
+    "testFile": "tests/duo-stage.test.ts",
+    "command": "npx vitest run tests/duo-stage.test.ts",
+    "passed": true,
+    "testsPassed": 18,
+    "testsFailed": 0,
+    "newRegressions": 5,
+    "realFfmpegTrailerExports": 3,
+    "assertions": [
+      "Los filtros de las narraciones anteriores sin sección son idénticos a los de conversación explícita.",
+      "Solo la sección trailer permite narración sin personaje; sus límites conservan la precisión de los tiempos medidos.",
+      "Ambos avatares permanecen ocultos durante el TRAILER y aparecen en la frontera exacta de 0.4 segundos con la conversación.",
+      "Los intervalos TRAILER separados no se amplían sobre los huecos anteriores, intermedios o posteriores.",
+      "Una narración íntegramente TRAILER sin personajes de voz no recibe avatares en ningún fotograma comprobado.",
+      "En las tres exportaciones nuevas, el PCM decodificado es idéntico al del montaje de entrada y la duración se conserva.",
+      "Cambiar los intervalos TRAILER invalida la firma de renderizado anterior."
+    ],
+    "limitations": [
+      "Las imágenes de origen y los PNG de personajes son fixtures sintéticos.",
+      "Estas pruebas acreditan la visibilidad de avatares y la conservación del audio; no califican voces, humor ni fidelidad cinematográfica."
+    ]
+  },
+  "sourceSha256": {
+    "client/src/ScriptPanel.tsx": "910e7ce21052fe03756ee257a30a283d6800e607ac942f63b5f26c8766c8b771",
+    "client/src/ScriptReviewPanel.tsx": "112098e6899f1c8a02315930b787544085afd37f67df4dffcadbff0018582aba",
+    "client/src/SynchronizationPanel.tsx": "299450fe17e01318ca1447e5955d9fd06b1b5f5d65c3ad4c87698468c9c56c0f",
+    "client/src/ProjectWorkflow.tsx": "6bfbe68841a6d82e64b991c66f9fe1cd859453f03c43a3b5219b08827589b0ed",
+    "client/src/MontagePanel.tsx": "5fbd6202e77809f8b375d0f9804808a0550b5547aaaa3f10995e43e4f1e2150a",
+    "server/src/duo-stage.ts": "3a0f6811b147ac847613a28459f0025275a69ee13550cab122aee985fbd53b52",
+    "tests/duo-stage.test.ts": "e14d65c1eaa575a629d586db9722260dd6e1e030a0b84d4110b84717eb27d873"
+  },
+  "reactReview": {
+    "skill": "vercel:react-best-practices",
+    "checks": [
+      "Los nuevos rótulos y anclas se derivan de los datos durante el render, sin hooks ni peticiones adicionales.",
+      "visualQuery se muestra como texto JSX escapado, sin HTML insertado.",
+      "Se conservan claves de listas e importaciones de tipos sin incorporar código del servidor al cliente.",
+      "El diseño móvil y los encabezados de guiones anteriores se verificaron en los pasos reales 4 y 6 de ProjectWorkflow.",
+      "El protocolo de reproducción acepta eventos de propietario string y {owner}; la emisión coincide con el propietario string usado por ProjectWorkflow."
+    ]
+  }
+}

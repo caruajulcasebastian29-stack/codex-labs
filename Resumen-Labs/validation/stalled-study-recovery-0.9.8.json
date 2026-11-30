@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.8",
+  "kind": "stalled-study-recovery-local",
+  "scope": "Local real FFmpeg sparse-video extraction, journal/resume orchestration with controlled model responses, and adapter/UI regressions. The user movie was not available. Fresh Windows and actual new per-frame vision verification are pending CI.",
+  "reportedFailure": "User screenshot: ENOENT renaming a missing semantic JPEG temporary file, with577/605 observations retained.",
+  "changes": [
+    "Check complete JPEG bytes before publishing. Bounded original-window decode fallback handles zero-frame successful FFmpeg exits; never chooses a later scene or an image outside that window.",
+    "Resume missing windows directly through every original frame independently; preserve existing journal observations and WAV. New strip-format failures also fall back to separate frames.",
+    "Constrain model-generated IDs to the actual source-window ID in the output grammar. Keep all frame facts, times, text and uncertainties; partial frame reads never publish a complete window.",
+    "Individual caption tasks retain a4096token context and bounded700/1100/1600 output budgets, avoiding large context expansion for this short task.",
+    "Keep independent matching/NLI thresholds and review unchanged. Mixed frame categories remain unclear.",
+    "Session counters distinguish attempts, newly saved and rejected observations; five consecutive no-save window reads stop with all prior state retained."
+  ],
+  "tests": {
+    "relatedPassed": 108,
+    "adapterCasesRecheckedAfterSmallContextChange": 50,
+    "realSparseFfmpegCases": 4,
+    "sparsePositiveCasesProveFallbackExecuted": 2,
+    "build": "passed",
+    "nativeValidatorStrictTypecheck": "passed"
+  },
+  "sourceSha256": {
+    "server/src/frame-extraction.ts": "473fa0534dd60371014d53474b3ecaf16da775511e134202eb447de31c16a8ce",
+    "server/src/semantic-model.ts": "8c55f6494b5c494b98c21fe69a975137d13adf6cb020d15f0faf6aab1ed90eab",
+    "server/src/synchronization.ts": "2748a37a2e17e465c4058666265bc7bc1d940f38fdd0752e211089afbd569eca",
+    "shared/src/synchronization.ts": "8f37c3e687380877fad54b76f4ad58d569f3df2299a0ab93be3fc14fe2649dbc",
+    "client/src/SynchronizationPanel.tsx": "c2029b0c312e97cce103af78bf60d357db0f9c877616c545e30cb1c741633a9c",
+    "scripts/validate-semantic-content.ts": "d1670c6cd8c9633153a69d93a561d0d39b024dd00e9d49e14b8ee98d583abcb1"
+  },
+  "newWindowsVerified": false,
+  "nliThresholdsChanged": false,
+  "journalRecipeChanged": false,
+  "newModelRequired": false
+}

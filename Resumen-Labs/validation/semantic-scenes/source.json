@@ -1,0 +1,91 @@
+{
+  "source": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+  "work": "Tears of Steel",
+  "creator": "Blender Foundation / Mango Open Movie Project",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "filmUrl": "https://mango.blender.org/",
+  "scope": "Real image fixtures for independent model regression. No production condition or timing is specific to this film. Rescaled frames.",
+  "scenes": [
+    {
+      "id": "authors",
+      "frames": [
+        {
+          "path": "validation/semantic-scenes/authors-0.jpg",
+          "sourceTime": 2.75,
+          "sha256": "3f2378abee659f59017ebbe314f6aa7a5335d48b300f1d398f80dcc65447ea16"
+        },
+        {
+          "path": "validation/semantic-scenes/authors-1.jpg",
+          "sourceTime": 3,
+          "sha256": "d75efaa019535e33e5b8c94feb939c63fe333705a957b58878041ed1485fb3c0"
+        },
+        {
+          "path": "validation/semantic-scenes/authors-2.jpg",
+          "sourceTime": 3.25,
+          "sha256": "704a9ec9506135cbffef29da8d7f75cd631875a3bc3cb6d73cf6902e4abf8460"
+        }
+      ]
+    },
+    {
+      "id": "brain",
+      "frames": [
+        {
+          "path": "validation/semantic-scenes/brain-0.jpg",
+          "sourceTime": 56.75,
+          "sha256": "4db5a0b532381fd2ceec9ae1e007590b17643939f1f73e560f810546a5b383a9"
+        },
+        {
+          "path": "validation/semantic-scenes/brain-1.jpg",
+          "sourceTime": 57,
+          "sha256": "85b9a1d05b22a6daa2a47e13144adc1298627b9907d293d27388ff88a0e611a0"
+        },
+        {
+          "path": "validation/semantic-scenes/brain-2.jpg",
+          "sourceTime": 57.25,
+          "sha256": "f42348dba7fc41504fee59ff0c15088631848d1ed8479be106772fdba1ade24a"
+        }
+      ]
+    },
+    {
+      "id": "street-machine",
+      "frames": [
+        {
+          "path": "validation/semantic-scenes/street-machine-0.jpg",
+          "sourceTime": 469.75,
+          "sha256": "42e2827c647b860308a8ec5fd12e4e0ba0065d327f011175236518151dde9b24"
+        },
+        {
+          "path": "validation/semantic-scenes/street-machine-1.jpg",
+          "sourceTime": 470,
+          "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
+        },
+        {
+          "path": "validation/semantic-scenes/street-machine-2.jpg",
+          "sourceTime": 470.25,
+          "sha256": "e75cc47bf3a4fee2bd02e40b3269efe2b6a4f6605feb5ce296474e0603289d12"
+        }
+      ]
+    },
+    {
+      "id": "indoor-room",
+      "frames": [
+        {
+          "path": "validation/semantic-scenes/indoor-room-0.jpg",
+          "sourceTime": 194.75,
+          "sha256": "23798b629735abc25cabacaf8b6eee9a6228a96819697203baba10aa5c374438"
+        },
+        {
+          "path": "validation/semantic-scenes/indoor-room-1.jpg",
+          "sourceTime": 195,
+          "sha256": "9eceb75c8c6c14485d095855eec1976c456274b1ad992614e336c0e1eafffbb6"
+        },
+        {
+          "path": "validation/semantic-scenes/indoor-room-2.jpg",
+          "sourceTime": 195.25,
+          "sha256": "57ee98f85d72b5df3bfc4d741d373959a0ff6b78f5251db152d4783bca937b2a"
+        }
+      ]
+    }
+  ]
+}

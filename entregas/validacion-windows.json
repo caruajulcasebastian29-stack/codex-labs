@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-11-30T02:25:53.8074027Z",
-  "success": true,
-  "windowsExecutionVerified": true,
+  "startedAt": "2026-11-30T22:30:24.4946981Z",
+  "success": false,
+  "windowsExecutionVerified": false,
   "freshWindowsPrerequisitesVerified": false,
   "pythonPackagesVerified": false,
   "componentsPreparedVerified": false,
@@ -11,311 +11,108 @@
   "realDialogueCitationsVerified": false,
   "voiceSynthesisVerified": false,
   "referenceStagesVerified": false,
-  "realWebUpdateVerified": true,
-  "updateRollbackVerified": true,
+  "realWebUpdateVerified": false,
+  "updateRollbackVerified": false,
   "webProtocolRegistrationVerified": true,
-  "customPowerShellModulePathVerified": true,
-  "backgroundInstallerShutdownVerified": true,
-  "unrelatedProcessIsolationVerified": true,
+  "customPowerShellModulePathVerified": false,
+  "backgroundInstallerShutdownVerified": false,
+  "unrelatedProcessIsolationVerified": false,
   "desktopInteractionVerified": false,
   "realModelsVerified": false,
   "narrativeQualityVerified": false,
-  "scope": "Real Windows worker: silent installation, isolated launch, local HTTP requests, FFmpeg export, single instance and uninstall. Optional switches verify native AI packages, prepare/load real main models and check actual model citations on synthetic dialogue. The worker may have Microsoft runtime prerequisites. No clean-PC, interactive desktop, movie-quality or SmartScreen evaluation. Current product: structural cuts with original audio, SRT and separate narration. Generative understanding, synthetic voice and avatar flows are not certified in this mode.",
+  "scope": "Real Windows worker: silent installation, isolated launch, local HTTP requests, FFmpeg export, single instance and uninstall. Optional switches verify native AI packages, prepare/load real main models and check actual model citations on synthetic dialogue. The worker may have Microsoft runtime prerequisites. No clean-PC, interactive desktop, movie-quality or SmartScreen evaluation.",
   "checks": [
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 148
+      "elapsedMs": 144
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 8735
+      "elapsedMs": 8565
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 54
+      "elapsedMs": 61
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 14
+      "elapsedMs": 15
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 296
+      "elapsedMs": 62
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 3648
+      "elapsedMs": 3802
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 79
+      "elapsedMs": 87
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 124
+      "elapsedMs": 455
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
-      "status": "passed",
-      "elapsedMs": 30
-    },
-    {
-      "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
-      "status": "passed",
-      "elapsedMs": 52053
-    },
-    {
-      "name": "Real one-second FFmpeg video-and-audio export diagnostic",
-      "status": "passed",
-      "elapsedMs": 102
-    },
-    {
-      "name": "Installed cut studio exports original audio and separate script without generative models",
-      "status": "passed",
-      "elapsedMs": 1400
-    },
-    {
-      "name": "Application-only update and failed-start rollback on real Windows",
-      "status": "passed",
-      "elapsedMs": 24788
-    },
-    {
-      "name": "Second start reuses the existing application instance",
-      "status": "passed",
-      "elapsedMs": 397
-    },
-    {
-      "name": "Launcher stops its owned engine through private authorization",
-      "status": "passed",
-      "elapsedMs": 470
-    },
-    {
-      "name": "Installer closes its hidden launcher while preserving unrelated processes and project data",
-      "status": "passed",
-      "elapsedMs": 9496
-    },
-    {
-      "name": "Repeat installation keeps project material intact",
-      "status": "passed",
-      "elapsedMs": 5476
-    },
-    {
-      "name": "Uninstall removes application files and shortcuts while keeping projects",
-      "status": "passed",
-      "elapsedMs": 1000
+      "status": "failed",
+      "elapsedMs": 26
     }
   ],
-  "installerBytes": 3906865,
-  "installerSha256": "6c97ea3e2c2613d049e27a4a9e46c76df9afb3db0239579746201194a7df3e2b",
+  "installerBytes": 3941660,
+  "installerSha256": "49432e68690da6f8a9d7fbe4303268c79b48b914ceeb6ca8cfd9360c06da957a",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
     "minimumVersion": "14.44.35211.0",
-    "installedThisRun": false,
-    "detectedVersion": "14.52.37029.0"
+    "detectedVersion": "14.52.37029.0",
+    "installedThisRun": false
   },
-  "installedApplicationVersion": "0.10.1",
+  "installedApplicationVersion": "0.11.0",
   "videoToolVersions": {
-    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
-    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers"
+    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers"
   },
-  "preparationComponents": [
-    {
-      "ready": false,
-      "id": "python"
-    },
-    {
-      "ready": false,
-      "id": "whisper"
-    },
-    {
-      "ready": false,
-      "id": "voice"
-    },
-    {
-      "ready": false,
-      "id": "ollama"
-    },
-    {
-      "ready": false,
-      "id": "story-model"
-    },
-    {
-      "ready": false,
-      "id": "writer-model"
-    },
-    {
-      "ready": false,
-      "id": "vision-model"
-    }
-  ],
-  "launcherRecovery": {
-    "success": true,
-    "passedTests": 6,
-    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed."
+  "failedStep": "Preparation API distinguishes missing models from prepared components",
+  "error": "The installed application does not provide its Windows preparation interface.",
+  "installerState": {
+    "status": "success",
+    "percent": "100",
+    "message": "Instalación completada. Abre Resumen Labs para preparar los modelos locales desde sus botones.",
+    "detail": ""
   },
-  "diagnostics": [
-    {
-      "id": "video",
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
-      "status": "verified"
-    },
-    {
-      "id": "transcription",
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
-      "status": "missing"
-    },
-    {
-      "id": "story",
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
-      "status": "missing"
-    },
-    {
-      "id": "vision",
-      "detail": "No se detectó un modelo visual local compatible.",
-      "status": "missing"
-    },
-    {
-      "id": "voices",
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
-      "status": "missing"
-    },
-    {
-      "id": "captions",
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
-      "status": "detected"
-    }
-  ],
-  "productMode": "cut-studio",
-  "cutsInstalledApp": {
-    "success": true,
-    "kind": "installed-cuts-flow",
-    "syntheticInput": true,
-    "scope": "Real installed HTTP import, structural cut proposal, edit, review, original audio/video export, separate script and dialogue timing. Synthetic media, no movie comprehension or narrative-quality claim.",
-    "realShotDetectionVerified": true,
-    "srtImportVerified": true,
-    "editingSignalsVerified": true,
-    "editingSignals": {
-      "version": 1,
-      "method": "ffmpeg-filters",
-      "black": [
-        {
-          "start": 0,
-          "end": 1
-        }
-      ],
-      "silence": [
-        {
-          "start": 0,
-          "end": 1.000063
-        }
-      ],
-      "audioAvailable": true,
-      "blackPixelThreshold": 0.1,
-      "silenceDb": -35
-    },
-    "sourcePixelsVerified": true,
-    "sourceAudioToneVerified": true,
-    "originalAudioVerified": true,
-    "dialogueTimingVerified": true,
-    "separateNarrationVerified": true,
-    "videoSha256": "f7b2c4d73cd7fd6833a21f627e3de9debe6709e70e89087aacf51768cc5fb949",
-    "duration": 6
-  },
-  "applicationUpdate": {
-    "success": true,
-    "realWebUpdateVerified": true,
-    "updateRollbackVerified": true,
-    "checks": [
-      {
-        "status": "passed",
-        "name": "Current application rejects the signed historical candidate without stopping its engine"
-      },
-      {
-        "status": "passed",
-        "name": "Updater-controlled startup errors exit without a modal dialog in tray mode"
-      },
-      {
-        "status": "passed",
-        "name": "Signed application-only update replaces app and restarts only its owned engine"
-      },
-      {
-        "status": "passed",
-        "name": "A signed but broken application restores the previous version and restarts it"
-      },
-      {
-        "status": "passed",
-        "name": "Application updates and rollback preserve projects, checkpoints, models and tools"
-      },
-      {
-        "status": "passed",
-        "name": "Current application remains unchanged after isolated update and rollback"
-      }
-    ],
-    "scope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
-    "currentVersionUpgradeVerified": false,
-    "currentApplicationPreserved": true,
-    "downgradeRejectedVerified": true,
-    "installedVersion": "0.10.1",
-    "baselineVersion": "0.8.0",
-    "isolatedHistoricalBaseline": true,
-    "updatedVersion": "0.8.1",
-    "rollbackVersion": "0.8.1",
-    "finishedAt": "2026-11-30T02:27:25.3590457Z",
-    "elapsedMs": 24750
-  },
-  "updateValidationScope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
-  "currentVersionUpgradeVerified": false,
-  "backgroundInstallerShutdown": {
-    "scope": "Actual silent installer closes an existing headless launcher and engine without a manual Stop request. A PowerShell command containing the launcher path and an unrelated Node process both remain alive. This does not certify interactive tray behaviour.",
-    "unrelatedProcessesPreserved": 2,
-    "customPort": true,
-    "projectAndModelFilesPreserved": 2,
-    "customDataDirectory": true,
-    "hiddenLauncher": true
-  },
-  "finishedAt": "2026-11-30T02:27:42.5783901Z",
-  "elapsedMs": 108414,
-  "sourceCommit": "a67f84de792563a6d4f1f403a3137f27b5736967",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46340400309",
+  "engineError": "",
+  "finishedAt": "2026-11-30T22:30:38.6560800Z",
+  "elapsedMs": 13613,
+  "sourceCommit": "3d3d5a888a086273311cd9fa35474820fb3ad881",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46526914973",
   "workflowSteps": {
-    "nsis": "success",
-    "payload": "success",
-    "applicationBuild": "success",
     "installer": "success",
-    "dependencies": "success",
-    "installedSmoke": "success",
-    "videoTools": "success",
     "buildNode": "success",
+    "tests": "success",
+    "videoTools": "success",
+    "payload": "success",
+    "dependencies": "success",
     "catalog": "success",
-    "tests": "success"
+    "applicationBuild": "success",
+    "installedSmoke": "failure",
+    "nsis": "success"
   },
   "testResults": {
-    "total": 891,
+    "total": 900,
+    "passed": 891,
     "failed": 0,
     "failures": [],
-    "skipped": 9,
-    "passed": 882
+    "skipped": 9
   },
-  "installerPublished": true,
-  "publishedInstaller": {
-    "filename": "ResumenLabs-Instalar.exe",
-    "sourceCommit": "a67f84de792563a6d4f1f403a3137f27b5736967",
-    "sha256": "6c97ea3e2c2613d049e27a4a9e46c76df9afb3db0239579746201194a7df3e2b"
-  },
-  "publishedPayload": {
-    "filename": "ResumenLabs-payload.zip",
-    "bytes": 3679542,
-    "sourceCommit": "a67f84de792563a6d4f1f403a3137f27b5736967",
-    "version": "0.10.1",
-    "sha256": "627ff8f8616aca8ce630a99c5f2f7657360b2c3a4a68221ce7bed5a759461b2d"
-  }
+  "installerPublished": false
 }

@@ -1,6 +1,6 @@
 {
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46534132562",
-  "startedAt": "2026-11-30T23:10:29.0618139Z",
   "sourceCommit": "153954c24ae56aa4a7b6ddbd3fd80d9537654256",
-  "status": "running"
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46534132562",
+  "finishedAt": "2026-11-30T23:25:36.9290829Z",
+  "status": "failed"
 }

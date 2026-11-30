@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-11-30T22:30:24.4946981Z",
+  "startedAt": "2026-11-30T23:16:19.0630421Z",
   "success": false,
   "windowsExecutionVerified": false,
   "freshWindowsPrerequisitesVerified": false,
@@ -20,70 +20,249 @@
   "desktopInteractionVerified": false,
   "realModelsVerified": false,
   "narrativeQualityVerified": false,
-  "scope": "Real Windows worker: silent installation, isolated launch, local HTTP requests, FFmpeg export, single instance and uninstall. Optional switches verify native AI packages, prepare/load real main models and check actual model citations on synthetic dialogue. The worker may have Microsoft runtime prerequisites. No clean-PC, interactive desktop, movie-quality or SmartScreen evaluation.",
+  "scope": "Real Windows worker: silent installation, isolated launch, local HTTP requests, FFmpeg export, single instance and uninstall. Optional switches verify native AI packages, prepare/load real main models and check actual model citations on synthetic dialogue. The worker may have Microsoft runtime prerequisites. No clean-PC, interactive desktop, movie-quality or SmartScreen evaluation. Script-first editing: real SigLIP retrieval and independent Qwen/NLI checks, silent movie cuts, real Piper narration and preliminary union. No full-film comprehension or fine synchronization claim.",
   "checks": [
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 144
+      "elapsedMs": 182
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 8565
+      "elapsedMs": 11248
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 61
+      "elapsedMs": 72
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 15
+      "elapsedMs": 17
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 62
+      "elapsedMs": 65
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 3802
+      "elapsedMs": 4120
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 87
+      "elapsedMs": 105
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 455
+      "elapsedMs": 185
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
+      "status": "passed",
+      "elapsedMs": 39
+    },
+    {
+      "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
+      "status": "passed",
+      "elapsedMs": 54113
+    },
+    {
+      "name": "Real one-second FFmpeg video-and-audio export diagnostic",
+      "status": "passed",
+      "elapsedMs": 148
+    },
+    {
+      "name": "Prepare local script retrieval, visual verification and Spanish voice",
+      "status": "passed",
+      "elapsedMs": 462713
+    },
+    {
+      "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
       "status": "failed",
-      "elapsedMs": 26
+      "elapsedMs": 14206
     }
   ],
-  "installerBytes": 3941660,
-  "installerSha256": "49432e68690da6f8a9d7fbe4303268c79b48b914ceeb6ca8cfd9360c06da957a",
+  "installerBytes": 3941664,
+  "installerSha256": "21d62dfa2e72588ff102d50b4cf2ef3907564a6ff6f9649dd9a18125e9d3a5a8",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
-    "minimumVersion": "14.44.35211.0",
     "detectedVersion": "14.52.37029.0",
-    "installedThisRun": false
+    "installedThisRun": false,
+    "minimumVersion": "14.44.35211.0"
   },
   "installedApplicationVersion": "0.11.0",
   "videoToolVersions": {
     "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
     "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers"
   },
-  "failedStep": "Preparation API distinguishes missing models from prepared components",
-  "error": "The installed application does not provide its Windows preparation interface.",
+  "preparationComponents": [
+    {
+      "id": "python",
+      "ready": false
+    },
+    {
+      "id": "whisper",
+      "ready": false
+    },
+    {
+      "id": "voice",
+      "ready": false
+    },
+    {
+      "id": "ollama",
+      "ready": false
+    },
+    {
+      "id": "story-model",
+      "ready": false
+    },
+    {
+      "id": "writer-model",
+      "ready": false
+    },
+    {
+      "id": "vision-model",
+      "ready": false
+    },
+    {
+      "id": "script-matcher",
+      "ready": false
+    }
+  ],
+  "launcherRecovery": {
+    "passedTests": 6,
+    "success": true,
+    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed."
+  },
+  "diagnostics": [
+    {
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
+      "id": "video",
+      "status": "verified"
+    },
+    {
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
+      "id": "transcription",
+      "status": "missing"
+    },
+    {
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
+      "id": "story",
+      "status": "missing"
+    },
+    {
+      "detail": "No se detectó un modelo visual local compatible.",
+      "id": "vision",
+      "status": "missing"
+    },
+    {
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
+      "id": "voices",
+      "status": "missing"
+    },
+    {
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
+      "id": "captions",
+      "status": "detected"
+    }
+  ],
+  "productMode": "script-driven",
+  "scriptDrivenInstalledApp": {
+    "success": false,
+    "kind": "installed-script-driven-flow",
+    "syntheticInput": true,
+    "scope": "Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech and preliminary union. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.",
+    "phase": "search-script-images",
+    "elapsedMs": 13110,
+    "projectId": "f4087ac0-6468-4b7f-83b4-a6551531024c",
+    "lastRequest": {
+      "route": "/api/projects/f4087ac0-6468-4b7f-83b4-a6551531024c/script-editing",
+      "method": "GET"
+    },
+    "scriptFirstVerified": true,
+    "lastState": {
+      "script": {
+        "text": "Se ve un cerebro sobre una bandeja.\n\nSe ve una máquina robótica de gran tamaño.",
+        "units": [
+          {
+            "id": "unit-1",
+            "text": "Se ve un cerebro sobre una bandeja.",
+            "visualQuery": "un cerebro sobre una bandeja",
+            "speaker": "max"
+          },
+          {
+            "id": "unit-2",
+            "text": "Se ve una máquina robótica de gran tamaño.",
+            "visualQuery": "una máquina robótica de gran tamaño",
+            "speaker": "rex"
+          }
+        ],
+        "revision": "931206f3-c5fc-4df6-8450-e96abb434686",
+        "createdAt": "2026-11-30T23:25:14.127Z"
+      },
+      "result": null,
+      "narration": null,
+      "combined": null,
+      "stale": false,
+      "job": {
+        "status": "failed",
+        "progress": 50,
+        "message": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"shotId\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"shotId\\\"\"\n  }\n]",
+        "startedAt": "2026-11-30T23:25:15.789Z",
+        "operationStartedAt": "2026-11-30T23:25:24.808Z",
+        "current": {
+          "unit": 1,
+          "units": 2,
+          "query": "un cerebro sobre una bandeja",
+          "candidate": 1,
+          "candidates": 2
+        }
+      }
+    },
+    "analysis": {
+      "shots": [
+        {
+          "id": "shot-1",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "id": "shot-2",
+          "start": 4,
+          "end": 8
+        },
+        {
+          "id": "shot-3",
+          "start": 8,
+          "end": 11.966667
+        }
+      ],
+      "signals": {
+        "version": 1,
+        "method": "ffmpeg-filters",
+        "black": [
+          {
+            "start": 0,
+            "end": 4
+          }
+        ],
+        "silence": [],
+        "audioAvailable": true,
+        "blackPixelThreshold": 0.1,
+        "silenceDb": -35
+      }
+    },
+    "error": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"shotId\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"shotId\\\"\"\n  }\n]"
+  },
+  "failedStep": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
+  "error": "The installed script-first flow failed; its actual model diagnostics are retained.",
   "installerState": {
     "status": "success",
     "percent": "100",
@@ -91,28 +270,28 @@
     "detail": ""
   },
   "engineError": "",
-  "finishedAt": "2026-11-30T22:30:38.6560800Z",
-  "elapsedMs": 13613,
-  "sourceCommit": "3d3d5a888a086273311cd9fa35474820fb3ad881",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46526914973",
+  "finishedAt": "2026-11-30T23:25:36.9290829Z",
+  "elapsedMs": 547549,
+  "sourceCommit": "153954c24ae56aa4a7b6ddbd3fd80d9537654256",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46534132562",
   "workflowSteps": {
+    "dependencies": "success",
+    "payload": "success",
+    "installedSmoke": "failure",
+    "nsis": "success",
+    "catalog": "success",
+    "videoTools": "success",
     "installer": "success",
     "buildNode": "success",
     "tests": "success",
-    "videoTools": "success",
-    "payload": "success",
-    "dependencies": "success",
-    "catalog": "success",
-    "applicationBuild": "success",
-    "installedSmoke": "failure",
-    "nsis": "success"
+    "applicationBuild": "success"
   },
   "testResults": {
-    "total": 900,
-    "passed": 891,
+    "skipped": 9,
+    "total": 901,
     "failed": 0,
-    "failures": [],
-    "skipped": 9
+    "passed": 892,
+    "failures": []
   },
   "installerPublished": false
 }

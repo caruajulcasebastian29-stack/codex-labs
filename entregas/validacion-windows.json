@@ -1,0 +1,43 @@
+{
+  "workflowSteps": {
+    "videoTools": "success",
+    "installedSmoke": "skipped",
+    "tests": "failure",
+    "payload": "success",
+    "catalog": "success",
+    "applicationBuild": "success",
+    "dependencies": "success",
+    "installer": "success",
+    "nsis": "success",
+    "buildNode": "success"
+  },
+  "testResults": {
+    "failures": [
+      {
+        "name": "D:/a/codex-labs/codex-labs/Resumen-Labs/tests/model-evidence.test.ts",
+        "message": "Command failed: git -C D:\\a\\codex-labs\\codex-labs show 4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c:Resumen-Labs/server/src/ollama-http.ts\nfatal: path 'Resumen-Labs/server/src/ollama-http.ts' exists on disk, but not in '4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c'\n"
+      }
+    ],
+    "total": 890,
+    "failed": 0,
+    "skipped": 18,
+    "passed": 872
+  },
+  "kind": "windows-installer-build-report",
+  "freshWindowsPrerequisitesVerified": false,
+  "componentsPreparedVerified": false,
+  "narrativeQualityVerified": false,
+  "pythonPackagesVerified": false,
+  "desktopInteractionVerified": false,
+  "testOutputTail": "\n> resumen-labs@0.10.1 test\n> vitest run --maxWorkers=1 --reporter=json --outputFile=D:\\a\\codex-labs\\codex-labs/.resumen-ci/tests-46332614120-1.json\n\nfatal: path 'Resumen-Labs/server/src/ollama-http.ts' exists on disk, but not in '4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c'\nJSON report written to D:/a/codex-labs/codex-labs/.resumen-ci/tests-46332614120-1.json",
+  "realModelLoadingVerified": false,
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46332614120",
+  "sourceCommit": "04b62ebe0121ba1b770ad83b63721ad9a858cfa8",
+  "success": false,
+  "windowsExecutionVerified": false,
+  "installerPublished": false,
+  "realModelsVerified": false,
+  "schemaVersion": 1,
+  "finishedAt": "2026-11-30T01:09:58.5652050Z",
+  "error": "The workflow failed before it could test an installed application."
+}

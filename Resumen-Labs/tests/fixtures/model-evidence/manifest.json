@@ -1,0 +1,37 @@
+{
+  "baseline-ollama-http.ts.txt": {
+    "sourceCommit": "4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c",
+    "sourcePath": "Resumen-Labs/server/src/ollama-http.ts",
+    "sha256": "598830d431e32ec3e96895cb2d111fe9115faa8fc21b64744a26c4a73b1afce9"
+  },
+  "baseline-vision.ts.txt": {
+    "sourceCommit": "4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c",
+    "sourcePath": "Resumen-Labs/server/src/vision.ts",
+    "sha256": "ed03099976f4186c70ece7327e070dfd6b2b2dd27be47a59e514ec0c142a6ea5"
+  },
+  "baseline-story.ts.txt": {
+    "sourceCommit": "4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c",
+    "sourcePath": "Resumen-Labs/server/src/story.ts",
+    "sha256": "2678ee6485468053f6e6a3e139d056713ed0db66d5940c0257e9f1e197b1ea9e"
+  },
+  "extended-ollama-http.ts.txt": {
+    "sourceCommit": "184e29ef098213bb3fdadef3d89cae8820623515",
+    "sourcePath": "Resumen-Labs/server/src/ollama-http.ts",
+    "sha256": "65be10c4ca4d8adf5f32846afbf49460431f5aa1b7fe1280e81939a0e5a9195e"
+  },
+  "extended-vision.ts.txt": {
+    "sourceCommit": "184e29ef098213bb3fdadef3d89cae8820623515",
+    "sourcePath": "Resumen-Labs/server/src/vision.ts",
+    "sha256": "92aee7e16f04709a8b97b5842f4138a734fb31e4f35380305fc289c6407dce6c"
+  },
+  "extended-story.ts.txt": {
+    "sourceCommit": "184e29ef098213bb3fdadef3d89cae8820623515",
+    "sourcePath": "Resumen-Labs/server/src/story.ts",
+    "sha256": "2678ee6485468053f6e6a3e139d056713ed0db66d5940c0257e9f1e197b1ea9e"
+  },
+  "report.json": {
+    "sourceCommit": "54a7da96199310256a54d860e200d60b0cb7da35",
+    "sourcePath": "entregas/validacion-windows.json",
+    "sha256": "a31c58c2dcfb5fe1691807e0c1a020b7bb8cd5f12968a61ed7e60e8dd3eb9237"
+  }
+}

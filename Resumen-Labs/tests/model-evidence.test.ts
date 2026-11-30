@@ -1,5 +1,7 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -12,24 +14,29 @@ type Verifier={
 };
 const repo=path.resolve('..'),extended='184e29ef098213bb3fdadef3d89cae8820623515';
 let verifier:Verifier,baseline:Map<string,Entry>,current:Map<string,Entry>,originalReport:Record<string,any>;
-function source(commit:string,name:string){return execFileSync('git',['-C',repo,'show',commit+':'+name]);}
+const fixture=path.resolve('tests/fixtures/model-evidence');
+function source(label:string,name:string){return readFileSync(path.join(fixture,label+'-'+path.basename(name)+'.txt'));}
 function altered(entries:Map<string,Entry>,name:string,change:(text:string)=>string){const copy=new Map(entries),entry=copy.get(name)!;copy.set(name,{...entry,bytes:Buffer.from(change(entry.bytes.toString('utf8')))});return copy;}
 beforeAll(async()=>{
  verifier=await import(pathToFileURL(path.resolve('scripts/model-evidence.mjs')).href) as Verifier;
  const paths=['Resumen-Labs/server/src/ollama-http.ts','Resumen-Labs/server/src/vision.ts','Resumen-Labs/server/src/story.ts'];
- baseline=new Map(paths.map(name=>[name,{mode:'100644',bytes:source(verifier.BASELINE_SOURCE_COMMIT,name)}]));
- current=new Map(paths.map(name=>[name,{mode:'100644',bytes:source(extended,name)}]));
- originalReport=JSON.parse(source(verifier.MODEL_REPORT_COMMIT,'entregas/validacion-windows.json').toString('utf8'));
+ baseline=new Map(paths.map(name=>[name,{mode:'100644',bytes:source('baseline',name)}]));
+ current=new Map(paths.map(name=>[name,{mode:'100644',bytes:source('extended',name)}]));
+ const bytes=readFileSync(path.join(fixture,'report.json'));expect(createHash('sha256').update(bytes).digest('hex')).toBe(verifier.MODEL_REPORT_SHA256);originalReport=JSON.parse(bytes.toString('utf8'));const manifest=JSON.parse(readFileSync(path.join(fixture,'manifest.json'),'utf8'));for(const [file,entry] of Object.entries(manifest) as [string,{sha256:string}][])expect(createHash('sha256').update(readFileSync(path.join(fixture,file))).digest('hex')).toBe(entry.sha256);
 });
 
 describe('strict provenance for reused real model evidence',()=>{
- it.each(['baseline','extended'])('accepts the pinned %s production revision without claiming a new model run',revision=>{
-  const commit=revision==='baseline'?verifier.BASELINE_SOURCE_COMMIT:extended;
-  const proof=verifier.verifyReusedModelEvidence(commit,{repo});
-  expect(proof.sourceCommit).toBe(commit);expect(proof.performedThisRun).toBe(false);
-  expect(proof.mode).toBe('reused-prior-real-model-inference');expect(proof.reportSha256).toBe(verifier.MODEL_REPORT_SHA256);
-  expect(proof.originalOverallSuccess).toBe(false);expect(proof.modelEvidence.success).toBe(false);
-  expect(proof.approvedChanges).toHaveLength(revision==='baseline'?0:2);expect(proof.productionFileCount).toBeGreaterThan(30);
+ it('accepts the pinned historical report only within its original failed-run scope',()=>{
+  expect(()=>verifier.assertModelReport(originalReport)).not.toThrow();expect(originalReport.success).toBe(false);expect(originalReport.installerPublished).toBe(false);
+ });
+ it('refuses to reuse historical inference when its exact Git objects are absent',()=>{
+  // The public repository intentionally has a fresh history. Fixtures are only
+  // unit-test inputs; they must never substitute for real provenance in CLI.
+  const commit=execFileSync('git',['-C',repo,'rev-parse','HEAD']).toString().trim();
+  expect(()=>verifier.verifyReusedModelEvidence(commit,{repo})).toThrow();
+ });
+ it('accepts only the two exact approved timeout transformations in fixtures',()=>{
+  expect(verifier.assertRuntimeEquivalent(baseline,current).approvedChanges).toHaveLength(2);expect(verifier.assertRuntimeEquivalent(baseline,baseline).approvedChanges).toHaveLength(0);
  });
  it('gives exactly the same runtime fingerprint for the two approved timeout changes',()=>{
   expect(verifier.assertRuntimeEquivalent(baseline,current).runtimeFingerprint).toBe(verifier.assertRuntimeEquivalent(baseline,baseline).runtimeFingerprint);

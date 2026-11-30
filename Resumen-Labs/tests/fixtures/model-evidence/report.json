@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-installer-automated-smoke-test",
+  "startedAt": "2026-11-07T08:41:27.6786477Z",
+  "success": false,
+  "windowsExecutionVerified": false,
+  "freshWindowsPrerequisitesVerified": false,
+  "pythonPackagesVerified": true,
+  "componentsPreparedVerified": true,
+  "realModelLoadingVerified": true,
+  "realDialogueCitationsVerified": true,
+  "voiceSynthesisVerified": true,
+  "referenceStagesVerified": true,
+  "realWebUpdateVerified": true,
+  "updateRollbackVerified": true,
+  "webProtocolRegistrationVerified": true,
+  "customPowerShellModulePathVerified": false,
+  "desktopInteractionVerified": false,
+  "realModelsVerified": false,
+  "narrativeQualityVerified": false,
+  "scope": "Real Windows worker: silent installation, isolated launch, local HTTP requests, FFmpeg export, single instance and uninstall. Optional switches verify native AI packages, prepare/load real main models and check actual model citations on synthetic dialogue. The worker may have Microsoft runtime prerequisites. No clean-PC, interactive desktop, movie-quality or SmartScreen evaluation.",
+  "checks": [
+    {
+      "name": "Windows x64 prerequisite",
+      "status": "passed",
+      "elapsedMs": 224
+    },
+    {
+      "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
+      "status": "passed",
+      "elapsedMs": 11738
+    },
+    {
+      "name": "Installed payload and private video runtimes",
+      "status": "passed",
+      "elapsedMs": 73
+    },
+    {
+      "name": "Web launch protocol is registered to a fixed local command",
+      "status": "passed",
+      "elapsedMs": 16
+    },
+    {
+      "name": "Desktop and Start Menu shortcuts",
+      "status": "passed",
+      "elapsedMs": 82
+    },
+    {
+      "name": "Launch without an external Node installation or terminal commands",
+      "status": "passed",
+      "elapsedMs": 4553
+    },
+    {
+      "name": "Compiled page, JavaScript asset and actual engine health",
+      "status": "passed",
+      "elapsedMs": 117
+    },
+    {
+      "name": "Shutdown rejects requests without the private launcher authorization",
+      "status": "passed",
+      "elapsedMs": 171
+    },
+    {
+      "name": "Preparation API distinguishes missing models from prepared components",
+      "status": "passed",
+      "elapsedMs": 53
+    },
+    {
+      "name": "Real one-second FFmpeg video-and-audio export diagnostic",
+      "status": "passed",
+      "elapsedMs": 243
+    },
+    {
+      "name": "Application-only update and failed-start rollback on real Windows",
+      "status": "passed",
+      "elapsedMs": 24167
+    },
+    {
+      "name": "Prepare private Python through the actual application API",
+      "status": "passed",
+      "elapsedMs": 12488
+    },
+    {
+      "name": "Pinned Windows AI packages load their actual native libraries without models",
+      "status": "passed",
+      "elapsedMs": 20053
+    },
+    {
+      "name": "Prepare and load the actual main local models through the application API",
+      "status": "passed",
+      "elapsedMs": 109809
+    },
+    {
+      "name": "Real Spanish Piper synthesis produces a measurable WAV",
+      "status": "passed",
+      "elapsedMs": 5382
+    },
+    {
+      "name": "Real local story model cites only the current dialogue across windows and blocks",
+      "status": "passed",
+      "elapsedMs": 411123
+    },
+    {
+      "name": "Real text and selected visual models retain references across map script and highlights",
+      "status": "passed",
+      "elapsedMs": 893579
+    },
+    {
+      "name": "Second start reuses the existing application instance",
+      "status": "passed",
+      "elapsedMs": 1794
+    },
+    {
+      "name": "Launcher stops its owned engine through private authorization",
+      "status": "failed",
+      "elapsedMs": 1286
+    }
+  ],
+  "installerBytes": 747193,
+  "installerSha256": "ca06a727e682a3c57c057e5be6f1d684de1f7442907c0d3c1015b6725218a5c1",
+  "authenticodeStatus": "NotSigned",
+  "os": "Microsoft Windows NT 10.0.26100.0",
+  "visualCppPrerequisite": {
+    "installedThisRun": false,
+    "minimumVersion": "14.44.35211.0",
+    "detectedVersion": "14.51.36247.0"
+  },
+  "videoToolVersions": {
+    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers"
+  },
+  "preparationComponents": [
+    {
+      "ready": false,
+      "id": "python"
+    },
+    {
+      "ready": false,
+      "id": "whisper"
+    },
+    {
+      "ready": false,
+      "id": "voice"
+    },
+    {
+      "ready": false,
+      "id": "ollama"
+    },
+    {
+      "ready": false,
+      "id": "story-model"
+    },
+    {
+      "ready": false,
+      "id": "vision-model"
+    }
+  ],
+  "diagnostics": [
+    {
+      "status": "verified",
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
+      "id": "video"
+    },
+    {
+      "status": "missing",
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
+      "id": "transcription"
+    },
+    {
+      "status": "missing",
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
+      "id": "story"
+    },
+    {
+      "status": "missing",
+      "detail": "No se detectó un modelo visual local compatible.",
+      "id": "vision"
+    },
+    {
+      "status": "missing",
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
+      "id": "voices"
+    },
+    {
+      "status": "detected",
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
+      "id": "captions"
+    }
+  ],
+  "applicationUpdate": {
+    "success": true,
+    "realWebUpdateVerified": true,
+    "updateRollbackVerified": true,
+    "scope": "Actual installed Windows worker using locally supplied, production-key-signed packages. Verifies application swap, owned-process restart, version, file publication, preservation and failed-start rollback. Network transport, public website availability and browser permission interaction are separate checks.",
+    "checks": [
+      {
+        "status": "passed",
+        "name": "Updater-controlled startup errors exit without a modal dialog in tray mode"
+      },
+      {
+        "status": "passed",
+        "name": "Signed application-only update replaces app and restarts only its owned engine"
+      },
+      {
+        "status": "passed",
+        "name": "A signed but broken application restores the previous version and restarts it"
+      },
+      {
+        "status": "passed",
+        "name": "Application updates and rollback preserve projects, checkpoints, models and tools"
+      }
+    ],
+    "updatedVersion": "0.8.1",
+    "rollbackVersion": "0.8.1",
+    "finishedAt": "2026-11-07T08:42:09.1955322Z",
+    "elapsedMs": 24110
+  },
+  "pythonPackagesScope": "The application prepared Python; its pinned wheels were installed with pip SHA256 checks and imported. No speech, voice, visual or narrative model was downloaded or evaluated.",
+  "freeDiskGBBeforeModels": 30.2,
+  "mainComponents": [
+    {
+      "ready": true,
+      "id": "python"
+    },
+    {
+      "ready": true,
+      "id": "whisper"
+    },
+    {
+      "ready": true,
+      "id": "voice"
+    },
+    {
+      "ready": true,
+      "id": "ollama"
+    },
+    {
+      "ready": true,
+      "id": "story-model"
+    },
+    {
+      "ready": false,
+      "id": "vision-model"
+    }
+  ],
+  "mainComponentsScope": "The production preparation API downloaded the main local components, loaded Whisper and Piper and received a one-token local story-model response. This does not evaluate speech recognition, narration naturalness, movie comprehension or narrative quality. The visual model remains optional.",
+  "voiceSynthesis": {
+    "scope": "Actual Spanish text phonemization and audio synthesis, verified with private FFprobe. No listening, pronunciation or naturalness assessment.",
+    "voice": "es_ES-davefx-medium",
+    "sampleRate": 22050,
+    "durationSeconds": 4.829751
+  },
+  "dialogueCitations": {
+    "schemaVersion": 1,
+    "kind": "real-local-story-citation-technical-check",
+    "startedAt": "2026-11-07T08:44:37.867Z",
+    "success": true,
+    "model": "qwen2.5:3b",
+    "realDialogueCitationsVerified": true,
+    "globalReferenceCheckVerified": true,
+    "syntheticInput": true,
+    "narrativeQualityVerified": false,
+    "scope": "Real Ollama inference through production Continuity using synthetic Spanish dialogue. Checks allowed evidence IDs and original timestamps across narrative windows and processing blocks, then global audit/integration references and revelation order. Does not evaluate ASR, a movie, semantic faithfulness or narrative quality.",
+    "modelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "globalReferenceCheck": {
+      "sourceHash": "b1ef7e08f090a7034b133a8446751f191782d9610dc7e8011236332c35d6061a",
+      "eventCount": 6,
+      "selectedEventIds": [
+        "narrative-5000-90000-1ce7df93c4:event-1",
+        "narrative-95000-180000-a3acf4b348:event-1",
+        "narrative-95000-180000-a3acf4b348:event-2",
+        "narrative-605000-690000-a70e504321:event-1",
+        "narrative-605000-690000-a70e504321:event-2"
+      ],
+      "assessmentCount": 6,
+      "omissionsCount": 5,
+      "uncertainEventCount": 0
+    },
+    "results": [
+      {
+        "processingStart": 0,
+        "analyzedWindows": 2,
+        "events": [
+          {
+            "description": "Ana menciona que el puente está cerrado y sugiere una alternativa de ruta.",
+            "evidence": [
+              "work-1-line-101"
+            ],
+            "start": 5,
+            "end": 8
+          },
+          {
+            "description": "Luis sugiere revisar el mapa antes de salir.",
+            "evidence": [
+              "work-1-line-102"
+            ],
+            "start": 12,
+            "end": 15
+          },
+          {
+            "description": "Ana menciona un camino junto al río.",
+            "evidence": [
+              "work-1-line-201"
+            ],
+            "start": 95,
+            "end": 98
+          },
+          {
+            "description": "Luis sugiere llevar una linterna para cruzar el camino.",
+            "evidence": [
+              "work-1-line-202"
+            ],
+            "start": 102,
+            "end": 105
+          }
+        ]
+      },
+      {
+        "processingStart": 600,
+        "analyzedWindows": 1,
+        "events": [
+          {
+            "description": "Luis menciona que la linterna se quedó sin batería.",
+            "evidence": [
+              "work-2-line-301"
+            ],
+            "start": 605,
+            "end": 608
+          },
+          {
+            "description": "Ana responde que esperarán hasta que amanezca.",
+            "evidence": [
+              "work-2-line-302"
+            ],
+            "start": 612,
+            "end": 615
+          }
+        ]
+      }
+    ],
+    "finishedAt": "2026-11-07T08:51:27.928Z",
+    "elapsedMs": 410054
+  },
+  "modelStages": [
+    {
+      "success": true,
+      "status": "completed",
+      "phase": "final-model-identity",
+      "model": "qwen2.5:3b",
+      "syntheticInput": true,
+      "narrativeQualityVerified": false,
+      "scope": "Real local inference on short synthetic dialogue for map, script and highlights; optional three distinct generated-pattern frames for vision. Validates references, order and response structure, not film comprehension, clip quality or voice naturalness.",
+      "phases": [
+        {
+          "name": "model-identity",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:51:28.934Z",
+          "elapsedMs": 39
+        },
+        {
+          "name": "map",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:51:29.012Z",
+          "elapsedMs": 38419
+        },
+        {
+          "name": "script",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:52:07.44Z",
+          "elapsedMs": 26604
+        },
+        {
+          "name": "highlights",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:52:34.053Z",
+          "elapsedMs": 37689
+        },
+        {
+          "name": "final-model-identity",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:53:11.753Z",
+          "elapsedMs": 17
+        }
+      ],
+      "elapsedMs": 102853,
+      "updatedAt": "2026-11-07T08:53:11.777Z",
+      "deadlineMs": 900000,
+      "modelDigest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mapEvents": [
+        {
+          "description": "Ana dice: la puerta está cerrada y necesitamos una llave.",
+          "characters": [
+            "Ana"
+          ],
+          "evidence": [
+            "work-3-line-401"
+          ],
+          "uncertain": false,
+          "start": 1205,
+          "end": 1209
+        },
+        {
+          "description": "Luis responde: buscaré la llave en la recepción.",
+          "characters": [
+            "Luis"
+          ],
+          "evidence": [
+            "work-3-line-402"
+          ],
+          "uncertain": false,
+          "start": 1210,
+          "end": 1216
+        }
+      ],
+      "scriptSegments": [
+        {
+          "id": "current-script-event-1",
+          "eventId": "current-script-event-1",
+          "text": "Ana dice: la puerta está cerrada y necesitamos una llave.",
+          "start": 1205,
+          "end": 1209,
+          "evidence": [
+            "work-3-line-401"
+          ],
+          "edited": false
+        },
+        {
+          "id": "current-script-event-2",
+          "eventId": "current-script-event-2",
+          "text": "Luis responde: buscaré la llave en la recepción.",
+          "start": 1210,
+          "end": 1216,
+          "evidence": [
+            "work-3-line-402"
+          ],
+          "edited": false
+        }
+      ],
+      "highlightCandidates": [
+        {
+          "start": 1204.6,
+          "end": 1216.5,
+          "evidence": {
+            "first": "d:work-3-line-401",
+            "last": "d:work-3-line-402",
+            "hook": "d:work-3-line-401",
+            "payoff": "d:work-3-line-402"
+          }
+        }
+      ],
+      "referenceStagesVerified": true
+    },
+    {
+      "success": true,
+      "status": "completed",
+      "phase": "final-model-identity",
+      "model": "qwen2.5vl:3b",
+      "syntheticInput": true,
+      "narrativeQualityVerified": false,
+      "scope": "Real local inference on short synthetic dialogue for map, script and highlights; optional three distinct generated-pattern frames for vision. Validates references, order and response structure, not film comprehension, clip quality or voice naturalness.",
+      "phases": [
+        {
+          "name": "model-identity",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:54:24.127Z",
+          "elapsedMs": 36
+        },
+        {
+          "name": "map",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:54:24.171Z",
+          "elapsedMs": 56737
+        },
+        {
+          "name": "script",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:55:20.916Z",
+          "elapsedMs": 24851
+        },
+        {
+          "name": "highlights",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:55:45.775Z",
+          "elapsedMs": 68707
+        },
+        {
+          "name": "visual-samples",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:56:54.494Z",
+          "elapsedMs": 320
+        },
+        {
+          "name": "visual-inference",
+          "status": "passed",
+          "startedAt": "2026-11-07T08:56:54.828Z",
+          "elapsedMs": 565911
+        },
+        {
+          "name": "uniform-sample-guard",
+          "status": "passed",
+          "startedAt": "2026-11-07T09:06:20.763Z",
+          "elapsedMs": 442
+        },
+        {
+          "name": "final-model-identity",
+          "status": "passed",
+          "startedAt": "2026-11-07T09:06:21.214Z",
+          "elapsedMs": 60
+        }
+      ],
+      "elapsedMs": 717208,
+      "updatedAt": "2026-11-07T09:06:21.303Z",
+      "deadlineMs": 900000,
+      "modelDigest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+      "mapEvents": [
+        {
+          "description": "Ana dice que la puerta está cerrada y necesitan una llave.",
+          "characters": [
+            "Ana"
+          ],
+          "evidence": [
+            "work-3-line-401"
+          ],
+          "uncertain": false,
+          "start": 1205,
+          "end": 1209
+        },
+        {
+          "description": "Luis responde que buscará la llave en la recepción.",
+          "characters": [
+            "Luis"
+          ],
+          "evidence": [
+            "work-3-line-402"
+          ],
+          "uncertain": false,
+          "start": 1210,
+          "end": 1216
+        }
+      ],
+      "scriptSegments": [
+        {
+          "id": "current-script-event-1",
+          "eventId": "current-script-event-1",
+          "text": "Ana dice que la puerta está cerrada y necesitan una llave.",
+          "start": 1205,
+          "end": 1209,
+          "evidence": [
+            "work-3-line-401"
+          ],
+          "edited": false
+        },
+        {
+          "id": "current-script-event-2",
+          "eventId": "current-script-event-2",
+          "text": "Luis responde que buscará la llave en la recepción.",
+          "start": 1210,
+          "end": 1216,
+          "evidence": [
+            "work-3-line-402"
+          ],
+          "edited": false
+        }
+      ],
+      "highlightCandidates": [
+        {
+          "start": 1204.6,
+          "end": 1216.5,
+          "evidence": {
+            "first": "d:work-3-line-401",
+            "last": "d:work-3-line-402",
+            "hook": "d:work-3-line-401",
+            "payoff": "d:work-3-line-402"
+          }
+        },
+        {
+          "start": 1204.6,
+          "end": 1216.5,
+          "evidence": {
+            "first": "d:work-3-line-401",
+            "last": "d:work-3-line-402",
+            "hook": "d:work-3-line-401",
+            "payoff": "d:work-3-line-402"
+          }
+        },
+        {
+          "start": 1204.6,
+          "end": 1216.5,
+          "evidence": {
+            "first": "d:work-3-line-401",
+            "last": "d:work-3-line-402",
+            "hook": "d:work-3-line-401",
+            "payoff": "d:work-3-line-402"
+          }
+        }
+      ],
+      "visualSamples": {
+        "kind": "generated-test-pattern",
+        "count": 3,
+        "distinctFrames": true,
+        "timesSeconds": [
+          0,
+          0.4,
+          0.8
+        ],
+        "sha256": [
+          "ead5a1c1d82eb57e6717e7b0b21451f91e64d1c032ad97f328e33ddb7a0cc811",
+          "09afa1185b0d06cfb617b7c04d106a6cafeafb6fd3e7a0374ac3da43a030feea",
+          "28c67ffa3dc79b04d9c4caa6cb1161cff3ff12052fedc1750f0eb8efb5f246e0"
+        ]
+      },
+      "visualDescription": {
+        "description": "Una serie de cuadrados de colores en diferentes tonos de verde, amarillo, azul y rojo, con un patrón de barras verticales que cambian de color en cada cuadrado. Los cuadrados están separados por líneas negras. En la parte superior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia de números y letras que cambian en cada cuadrado. En la parte inferior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia de números y letras que cambia en cada cuadrado. En la parte superior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia de números y letras que cambia en cada cuadrado. En la parte superior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia de números y letras que cambia en cada cuadrado. En la parte superior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia de números y letras que cambia en cada cuadrado. En la parte superior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia de números y letras que cambia en cada cuadrado. En la parte superior de la imagen, hay un texto en letras grandes que cambia de color de rojo a verde, amarillo, azul y rojo, y luego de nuevo a rojo. El texto parece ser una secuencia",
+        "uncertainties": [
+          "No se puede determinar si las imágenes son parte de una escena o si están vacías."
+        ],
+        "evidenceQuality": "usable_samples",
+        "modelInvoked": true
+      },
+      "visualInferenceVerified": true,
+      "blankSampleGuardVerified": true,
+      "referenceStagesVerified": true
+    }
+  ],
+  "failedStep": "Launcher stops its owned engine through private authorization",
+  "error": "The owned engine did not close cleanly through its launcher.",
+  "installerState": {
+    "status": "success",
+    "percent": "100",
+    "message": "Instalación completada. Abre Resumen Labs para preparar los modelos locales desde sus botones.",
+    "detail": ""
+  },
+  "engineError": "",
+  "finishedAt": "2026-11-07T09:06:35.2132296Z",
+  "elapsedMs": 1497219,
+  "sourceCommit": "4b3ecf4624c949d9b79ece529d7b17b9de7a2f7c",
+  "workflowUrl": "https://github.com/Jhonneyri/proyecto-codex/actions/runs/42356409465",
+  "workflowSteps": {
+    "tests": "success",
+    "nsis": "success",
+    "applicationBuild": "success",
+    "videoTools": "success",
+    "payload": "success",
+    "installer": "success",
+    "buildNode": "success",
+    "installedSmoke": "failure",
+    "dependencies": "success",
+    "catalog": "success"
+  },
+  "testResults": {
+    "skipped": 3,
+    "failures": [],
+    "total": 294,
+    "failed": 0,
+    "passed": 291
+  },
+  "installerPublished": false
+}

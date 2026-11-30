@@ -1,0 +1,17 @@
+{
+  "version": "0.10.1",
+  "change": "Self-contained regression inputs for historical model-evidence verifier after public snapshot migration. No app or installer gates changed.",
+  "fixture_report_sha256": "a31c58c2dcfb5fe1691807e0c1a020b7bb8cd5f12968a61ed7e60e8dd3eb9237",
+  "preserved_checks": [
+    "Exact approved runtime transformations",
+    "Production edits/additions/removals/mode changes rejected",
+    "Wrong model digest, missing flags, extra failed checks and repeated visual samples rejected",
+    "Actual CLI rejects absent historical Git provenance; fixtures cannot authorize reuse"
+  ],
+  "tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "build": "passed",
+  "windows": "pending"
+}

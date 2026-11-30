@@ -167,7 +167,7 @@ jobs:
         env:
           RESUMEN_CI_PROGRESS: '1'
         run: |
-          ./desktop/test-windows.ps1 -Installer ./desktop/dist/ResumenLabs-Instalar.exe -ReportPath $env:RESUMEN_WINDOWS_REPORT -CutsOnly
+          ./desktop/test-windows.ps1 -Installer ./desktop/dist/ResumenLabs-Instalar.exe -ReportPath $env:RESUMEN_WINDOWS_REPORT -ScriptDriven
           if ($LASTEXITCODE -ne 0) { throw 'The installed Windows application did not pass validation.' }
 
       - name: Publish the report and only a successfully tested installer
@@ -238,10 +238,11 @@ jobs:
               }
             }
           }
-          # Product 0.10: structural cuts, original audio, separate narration.
-          # Semantic/voice/avatar flags remain false; never certify those retired flows.
-          $cutsPassed = $report.cutsInstalledApp.editingSignalsVerified -eq $true -and $report.cutsInstalledApp.sourcePixelsVerified -eq $true -and $report.cutsInstalledApp.sourceAudioToneVerified -eq $true -and $report.cutsInstalledApp.realShotDetectionVerified -eq $true -and $report.cutsInstalledApp.srtImportVerified -eq $true -and $report.cutsInstalledApp.success -eq $true -and $report.cutsInstalledApp.originalAudioVerified -eq $true -and $report.cutsInstalledApp.dialogueTimingVerified -eq $true -and $report.cutsInstalledApp.separateNarrationVerified -eq $true
-          $passed = $report.success -eq $true -and $cutsPassed -and $report.realWebUpdateVerified -eq $true -and $report.updateRollbackVerified -eq $true -and @($report.workflowSteps.Values | Where-Object { $_ -ne 'success' }).Count -eq 0
+          # Script-driven product: require actual neural retrieval, independent
+          # visual checking, silent cuts and real narration, never a heuristic fallback.
+          $proof=$report.scriptDrivenInstalledApp
+          $scriptPassed=$proof.success -eq $true -and $proof.scriptFirstVerified -eq $true -and $proof.realRetrievalVerified -eq $true -and $proof.realVisualVerificationVerified -eq $true -and $proof.silentCutsVerified -eq $true -and $proof.scriptOrderVerified -eq $true -and $proof.narrationVerified -eq $true -and $proof.combinedVerified -eq $true -and $proof.staleScriptRejected -eq $true
+          $passed = $report.success -eq $true -and $scriptPassed -and $report.realWebUpdateVerified -eq $true -and $report.updateRollbackVerified -eq $true -and @($report.workflowSteps.Values | Where-Object { $_ -ne 'success' }).Count -eq 0
           $report.success = $passed
           $report.installerPublished = $passed
           $report.finishedAt = [DateTime]::UtcNow.ToString('o')

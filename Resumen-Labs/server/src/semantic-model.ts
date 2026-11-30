@@ -32,6 +32,7 @@ export type SceneVerification={matches:boolean;kind:SceneDescription['kind'];rea
 export type SceneReadAttempt=(attempt:number,total:number,frame?:{number:number;total:number})=>Promise<void>;
 export interface SemanticModel {
  models():Promise<string[]>;
+ identity?(model:string,signal:AbortSignal):Promise<string>;
  assertReady?(model:string,signal:AbortSignal):Promise<void>;
  releaseBatch?(model:string,signal:AbortSignal):Promise<void>;
  segment?(model:string,text:string,signal:AbortSignal):Promise<string[]>;
@@ -78,6 +79,7 @@ export class OllamaSemanticModel implements SemanticModel {
   return result;
  }
 
+ async identity(model:string,signal:AbortSignal){const tags=await this.request('tags',undefined,signal,10000);const row=tags.models?.find((r:any)=>r.name===model||r.model===model);if(typeof row?.digest!=='string'||!/^[a-f0-9]{64}$/.test(row.digest))throw Error('El motor no confirmó la identidad del modelo visual local.');return row.digest;}
  private async local(model:string,signal:AbortSignal){
   signal.throwIfAborted();const name=Name.parse(model);
   const message='Selecciona un modelo visual que se ejecute en este equipo.';

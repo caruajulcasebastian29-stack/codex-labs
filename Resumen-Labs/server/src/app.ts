@@ -1,3 +1,5 @@
+import {ScriptEditing} from './script-editing';
+import {EditingScriptInput,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
 import {Cuts,CutOptions,CutEdit,CutRevision} from './cuts';
 import {Synchronization} from './synchronization';
 import {SynchronizationOptions,SynchronizationRevision,SynchronizationChoice} from '../../shared/src/synchronization';
@@ -28,7 +30,7 @@ import {Scripts,ScriptOptions,ScriptEdit,ScriptReview} from './script';
 import {Voices,VoiceOptions,VoicePreviewOptions,command} from './voices';
 import {Montage,MontageOptions,MontageEdit,MontageRevision,MontageCaptions,MontageSplit} from './montage';
 import {DuoStage,DuoStageOptions} from './duo-stage';
-export function createApp(engine=new Engine(),options:{updates?:Updates;synchronizationModel?:SemanticModel}={}){
+export function createApp(engine=new Engine(),options:{updates?:Updates;synchronizationModel?:SemanticModel;editing?:{retrievalFactory?:()=>import('./script-retrieval').RetrievalModel;visual?:SemanticModel;voice?:import('./voices').VoiceProvider}}={}){
  const projects=new Projects(engine);
  const analysis=new Analysis(engine,projects);
  const story=new Story(projects,analysis);
@@ -40,6 +42,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  const duoStage=new DuoStage(engine,projects,voices,montage);
  const highlights=new Highlights(engine,projects,analysis);
  const cuts=new Cuts(engine,projects,analysis);
+ const editing=new ScriptEditing(engine,projects,analysis,cuts,options.editing?.retrievalFactory,options.editing?.visual,options.editing?.voice);
  const processing=new Processing(engine,projects,analysis);
  const components=new Components(engine);
  const updates=options.updates??new Updates(engine);
@@ -49,7 +52,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  let updatesStarting=false;
  let stageStarting=false;
  let mutationsInFlight=0;
- const app=express();app.locals.initializeRuntime=async()=>{await updates.initialize();await components.initializeRuntime();};app.locals.stopAnalysis=()=>{updates.shutdown();components.shutdown();processing.shutdown();analysis.shutdown();story.shutdown();scripts.shutdown();voices.shutdown();montage.shutdown();synchronization.shutdown();duoStage.shutdown();vision.shutdown();highlights.shutdown();cuts.shutdown();};app.disable('x-powered-by');app.use(localWebEmbedding);app.use(express.json({limit:'256kb'}));
+ const app=express();app.locals.initializeRuntime=async()=>{await updates.initialize();await components.initializeRuntime();};app.locals.stopAnalysis=()=>{updates.shutdown();components.shutdown();processing.shutdown();analysis.shutdown();story.shutdown();scripts.shutdown();voices.shutdown();montage.shutdown();synchronization.shutdown();duoStage.shutdown();vision.shutdown();highlights.shutdown();cuts.shutdown();editing.shutdown();};app.disable('x-powered-by');app.use(localWebEmbedding);app.use(express.json({limit:'2mb'}));
  app.use('/api',(req,res,next)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
   const origin=req.get('origin');const host=req.get('host');
@@ -62,12 +65,12 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  // original evidence is being assembled; ordinary reads and cancellation remain available.
  app.use('/api',async(req,res,next)=>{
   const mutation=!['GET','HEAD','OPTIONS'].includes(req.method);
-  const cancellation=/^\/projects\/[^/]+\/(?:cuts\/cancel|processing\/cancel|voice\/preview\/cancel|duo-stage\/cancel|synchronization\/cancel)$/.test(req.path)||req.path==='/components/cancel'||req.path==='/updates/cancel'||req.path==='/system/shutdown';
+  const cancellation=/^\/projects\/[^/]+\/(?:script-editing\/cancel|cuts\/cancel|processing\/cancel|voice\/preview\/cancel|duo-stage\/cancel|synchronization\/cancel)$/.test(req.path)||req.path==='/components/cancel'||req.path==='/updates/cancel'||req.path==='/system/shutdown';
   // A restarted engine can see "applying" until its worker's final write.
   // Read that result before rejecting a new task on the next poll interval.
   if(mutation&&!cancellation&&updates.isRunning())await updates.state();
-  if((cuts.isRunning()||synchronizationStarting||synchronization.isRunning()||processingStarting||processing.isRunning()||componentsStarting||components.isRunning()||updatesStarting||updates.isRunning()||stageStarting||duoStage.isRunning())&&mutation&&!cancellation){
-   res.status(409).json({error:cuts.isRunning()?'Se están exportando cortes. Espera o cancela la exportación.':synchronizationStarting||synchronization.isRunning()?'Se está estudiando una película y sus cortes. Espera o cancela la sincronización antes de modificar el proyecto.':updatesStarting||updates.isRunning()?'Se está preparando una actualización. Espera a que termine antes de iniciar otra tarea.':componentsStarting||components.isRunning()?'Se están preparando componentes. Espera o cancela esa preparación antes de iniciar otra tarea.':stageStarting||duoStage.isRunning()?'Se está exportando la escena del dúo. Espera o cancela esa exportación antes de cambiar el proyecto.':'Hay un procesamiento por bloques en curso. Cancélalo o espera a que termine antes de modificar el proyecto o iniciar otra tarea.'});return;
+  if((editing.isRunning()||cuts.isRunning()||synchronizationStarting||synchronization.isRunning()||processingStarting||processing.isRunning()||componentsStarting||components.isRunning()||updatesStarting||updates.isRunning()||stageStarting||duoStage.isRunning())&&mutation&&!cancellation){
+   res.status(409).json({error:editing.isRunning()?'Hay una búsqueda o narración del guion en curso. Espera o cancélala.':cuts.isRunning()?'Se están exportando cortes. Espera o cancela la exportación.':synchronizationStarting||synchronization.isRunning()?'Se está estudiando una película y sus cortes. Espera o cancela la sincronización antes de modificar el proyecto.':updatesStarting||updates.isRunning()?'Se está preparando una actualización. Espera a que termine antes de iniciar otra tarea.':componentsStarting||components.isRunning()?'Se están preparando componentes. Espera o cancela esa preparación antes de iniciar otra tarea.':stageStarting||duoStage.isRunning()?'Se está exportando la escena del dúo. Espera o cancela esa exportación antes de cambiar el proyecto.':'Hay un procesamiento por bloques en curso. Cancélalo o espera a que termine antes de modificar el proyecto o iniciar otra tarea.'});return;
   }
   if(mutation&&(/^\/projects\/[^/]+\/(?:processing|duo-stage|synchronization)$/.test(req.path)||['/components/prepare','/components/studio'].includes(req.path)||req.path==='/voices/prepare'||['/updates/check','/updates/prepare','/updates/apply','/updates/import'].includes(req.path))&&mutationsInFlight){
    res.status(409).json({error:'Espera a que termine la operación anterior antes de confirmar el procesamiento por bloques.'});return;
@@ -81,6 +84,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
   next();
  });
  const assertNoIndividualJobs=async()=>{
+  if(editing.isRunning())throw new ProjectError('Espera o cancela la tarea del guion.',409);
   if(cuts.isRunning())throw new ProjectError('Espera o cancela la exportación de cortes.',409);
   if(synchronization.isRunning())throw new ProjectError('Espera o cancela el estudio de sincronización en curso.',409);
   for(const p of (await projects.list()).projects){
@@ -235,8 +239,18 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.post('/api/projects/:id/montage/render',async(req,res,next)=>{try{const p=MontageRevision.safeParse(req.body);if(!p.success)throw new ProjectError('Versión inválida.');res.status(202).json(await montage.start(req.params.id,p.data.revision));}catch(e){next(e);}});
  app.post('/api/projects/:id/montage/cancel',async(req,res,next)=>{try{res.json(await montage.cancel(req.params.id));}catch(e){next(e);}});
  app.get('/api/projects/:id/montage/video/:runId',async(req,res,next)=>{try{res.sendFile(await montage.media(req.params.id,req.params.runId),e=>{if(e)next(e);});}catch(e){next(e);}});
+ app.get('/api/script-editing/capabilities',async(_req,res,next)=>{try{res.json(await editing.capabilities());}catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing',async(req,res,next)=>{try{res.json(await editing.state(req.params.id));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/script',async(req,res,next)=>{try{await assertNoIndividualJobs();res.json(await editing.save(req.params.id,EditingScriptInput.parse(req.body)));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/search',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.search(req.params.id,ScriptSearchInput.parse(req.body)));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/review',async(req,res,next)=>{try{res.json(await editing.review(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/voice',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.narrate(req.params.id,EditingVoiceInput.parse(req.body)));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/combine',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.combine(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/cancel',async(req,res,next)=>{try{res.json(await editing.cancel(req.params.id));}catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing/frame/:unit/:frame',async(req,res,next)=>{try{res.sendFile(await editing.frame(req.params.id,req.params.unit,Number(req.params.frame)),e=>{if(e)next(e);});}catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing/media/:kind',async(req,res,next)=>{try{if(!['voice','combined'].includes(req.params.kind))throw new ProjectError('Archivo no disponible.',404);res.sendFile(await editing.media(req.params.id,req.params.kind as 'voice'|'combined'),e=>{if(e)next(e);});}catch(e){next(e);}});
  app.get('/api/projects/:id/cuts',async(req,res,next)=>{try{res.json(await cuts.state(req.params.id));}catch(e){next(e);}});
- app.post('/api/projects/:id/cuts',async(req,res,next)=>{try{await assertNoIndividualJobs();res.json(await cuts.propose(req.params.id,CutOptions.parse(req.body)));}catch(e){next(e);}});
+ app.post('/api/projects/:id/cuts',async(req,res,next)=>{try{throw new ProjectError('La propuesta automática por duración fue retirada. Guarda primero el guion y usa su búsqueda de escenas.',410);}catch(e){next(e);}});
  app.patch('/api/projects/:id/cuts',async(req,res,next)=>{try{res.json(await cuts.edit(req.params.id,CutEdit.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/cuts/review',async(req,res,next)=>{try{res.json(await cuts.review(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});
  app.post('/api/projects/:id/cuts/render',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await cuts.render(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});

@@ -1,28 +1,28 @@
 # Codex Labs · Resumen Labs
 
-Aplicación local para preparar cortes de una película, conservar sus diálogos y exportar un montaje base con el guion narrado separado.
+Aplicación local para buscar escenas según un guion, revisar y exportar cortes sin audio original, generar la narración y preparar un montaje preliminar.
 
-## Recorrido
+## Recorrido de la versión 0.11.0
 
-1. Importar la película y reutilizar los diálogos existentes o importar SRT.
-2. Detectar cambios de plano, intervalos negros y silencios con FFmpeg, sin Ollama ni servicios de pago.
-3. Proponer cortes cronológicos; revisar límites, diálogos parciales y relevancia narrativa.
-4. Copiar los diálogos para escribir el guion con una IA externa y guardar la respuesta por separado.
-5. Exportar MP4 con audio original, TXT/SRT, guion y mapa de cortes JSON.
+1. Escribir el guion y una búsqueda visual breve por bloque, conservando toda la narración.
+2. Importar la película y detectar planos con FFmpeg. La transcripción es opcional.
+3. Preparar los modelos gratuitos locales. SigLIP2 crea un índice reutilizable y propone candidatas; Qwen-VL y el verificador textual independiente comprueban las imágenes antes de aceptarlas.
+4. Revisar los fotogramas y las escenas. Una frase sin coincidencia queda pendiente: no se rellena con un corte aleatorio.
+5. Exportar los cortes **sin audio original**, generar la narración con Piper y unir ambos. También se pueden descargar el guion, WAV y mapa de escenas por separado.
 
-La selección es estructural: no garantiza identificar los acontecimientos principales de la trama. El personaje, la nueva voz y el acabado pertenecen a una segunda aplicación futura.
+La unión es preliminar: conserva la duración de ambas pistas y puede mantener el último fotograma. La sincronización fina, el personaje y el acabado de la segunda aplicación no están incluidos.
 
 ## Instalación y validación
 
-El workflow `windows-installer.yml`, en `instalador-resumen-labs`, construye y prueba el instalador en Windows. Solo publica un instalador cuando pasan los controles. Antes de descargar, consulta `entregas/validacion-windows.json` y la versión/fuente publicadas. Los ejecutables históricos no se trasladaron a este repositorio.
+El workflow `windows-installer.yml`, en `instalador-resumen-labs`, prueba la aplicación instalada en Windows. Solo publica un instalador si pasan los controles. Consulta `entregas/validacion-windows.json`: una versión en desarrollo no sustituye una entrega validada.
 
 ## Desarrollo
 
-Requiere Node >=22.12, FFmpeg y FFprobe. En `Resumen-Labs`: `npm ci`, `npm run build`, `npm start`. Los subtítulos SRT evitan la descarga de modelos de transcripción. No se requieren modelos de comprensión visual.
+Requiere Node >=22.12, FFmpeg y FFprobe. En `Resumen-Labs`: `npm ci`, `npm run build`, `npm start`. Los modelos se descargan una vez desde «Preparar equipo». No se requiere una API de pago; los modelos locales consumen memoria y tiempo de procesamiento.
 
-- [Guía del estudio de cortes](Resumen-Labs/docs/ESTUDIO-DE-CORTES.md)
-- [Herramientas y límites](Resumen-Labs/docs/HERRAMIENTAS-GRATUITAS.md)
+- [Montaje por guion](Resumen-Labs/docs/MONTAJE-POR-GUION.md)
+- [Herramientas gratuitas](Resumen-Labs/docs/HERRAMIENTAS-GRATUITAS.md)
 
 ## Procedencia
 
-Copia de trabajo inicial basada en la fuente `e0688d8dd13112ef21c15bd9bb808b0eff940a25` de Resumen Labs. El repositorio anterior conserva su historial, entregas y respaldos; aquí se publica una nueva instantánea de código, sin su historial privado ni películas/proyectos de usuario.
+Instantánea inicial basada en `e0688d8dd13112ef21c15bd9bb808b0eff940a25` de Resumen Labs, sin historial privado ni películas/proyectos del usuario. El repositorio anterior conserva sus entregas e historial.

@@ -3,6 +3,7 @@ param(
     [string]$Installer = (Join-Path $PSScriptRoot 'dist\ResumenLabs-Instalar.exe'),
     [string]$ReportPath = (Join-Path $PSScriptRoot 'dist\validacion-windows.json'),
     [int]$Port = 3719,
+    [switch]$ScriptDriven,
     [switch]$CutsOnly,
     [switch]$PreparePythonPackages,
     [switch]$PrepareMainComponents,
@@ -360,6 +361,25 @@ try {
         $report.diagnostics = @($diagnostics.items | ForEach-Object { @{id = $_.id; status = $_.status; detail = $_.detail} })
     }
 
+    if ($ScriptDriven) {
+        $report.productMode='script-driven'
+        $report.scope += ' Script-first editing: real SigLIP retrieval and independent Qwen/NLI checks, silent movie cuts, real Piper narration and preliminary union. No full-film comprehension or fine synchronization claim.'
+        Invoke-Check 'Prepare local script retrieval, visual verification and Spanish voice' {
+            Invoke-RestMethod -Uri ($baseUrl+'/api/components/prepare') -Method Post -ContentType 'application/json' -Body '{"name":"script-matcher"}' -TimeoutSec 30|Out-Null
+            $prepared=Wait-ComponentJob 1800
+            if ($prepared.job.status -ne 'completed') { throw $prepared.job.message }
+            Invoke-RestMethod -Uri ($baseUrl+'/api/components/prepare') -Method Post -ContentType 'application/json' -Body '{"name":"voice"}' -TimeoutSec 30|Out-Null
+            $prepared=Wait-ComponentJob 1200
+            if ($prepared.job.status -ne 'completed') { throw $prepared.job.message }
+        }
+        Invoke-Check 'Installed script-first app verifies scene content, exports silent cuts and adds real narration' {
+            $sourceRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+            $resultPath=Join-Path $testRoot 'script-driven-app.json'
+            & node --import tsx (Join-Path $sourceRoot 'scripts/validate-script-editing-app.ts') --report $resultPath --base $baseUrl --data $dataDirectory --ffmpeg (Join-Path $installDirectory 'runtimes/ffmpeg/bin/ffmpeg.exe') --ffprobe (Join-Path $installDirectory 'runtimes/ffmpeg/bin/ffprobe.exe')
+            if (Test-Path -LiteralPath $resultPath) { $report.scriptDrivenInstalledApp=Get-Content -LiteralPath $resultPath -Raw|ConvertFrom-Json }
+            if ($LASTEXITCODE -ne 0 -or $report.scriptDrivenInstalledApp.success -ne $true) { throw 'The installed script-first flow failed; its actual model diagnostics are retained.' }
+        }
+    }
     if ($CutsOnly) {
         $report.productMode='cut-studio'
         $report.scope += ' Current product: structural cuts with original audio, SRT and separate narration. Generative understanding, synthetic voice and avatar flows are not certified in this mode.'

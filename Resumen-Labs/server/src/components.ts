@@ -1,3 +1,4 @@
+import {RETRIEVAL_ARTIFACTS} from './retrieval-artifacts';
 import {replaceFile} from './atomic-files';
 import {spawn,execFile,type ChildProcess} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
@@ -129,7 +130,7 @@ export class Components {
   process.env.PYTHONUTF8='1';process.env.PYTHONIOENCODING='utf-8';
   if(await this.exists(this.python())){process.env.PYTHON_PATH=this.python();process.env.PIPER_PYTHON_PATH=this.python();}
   if(await this.exists(this.syntaxPython()))process.env.RESUMEN_SYNTAX_PYTHON=this.syntaxPython();
-  process.env.RESUMEN_EVIDENCE_MODEL_DIR=this.model('semantic-evidence');
+  process.env.RESUMEN_EVIDENCE_MODEL_DIR=this.model('semantic-evidence');process.env.RESUMEN_RETRIEVAL_MODEL_DIR=this.model('script-retrieval');
   process.env.WHISPER_MODEL_DIR ||=this.model('small');process.env.PIPER_VOICES_DIR ||=this.model('voices');
   if(await this.exists(path.join(this.runtime('ollama'),'ollama.exe')))void this.serveOllama(new AbortController().signal).catch(()=>{});
  }
@@ -153,10 +154,11 @@ export class Components {
    const voice=voicePackages&&await this.exists(path.join(this.model('voices'),'es_ES-davefx-medium.onnx'))&&await this.exists(path.join(this.model('voices'),'es_ES-davefx-medium.onnx.json'));
    const make=(id:ComponentsState['items'][number]['id'],label:string,ready:boolean,message:string)=>({id,label,ready,message:ready?'Detectado localmente. Su precisión y calidad necesitan comprobarse con una película real.':message});
    items=[make('python','Motor de inteligencia artificial',python,'Necesita descargar un motor privado de la aplicación; no modifica el Python del sistema.'),make('whisper','Diálogos de la película',whisper,'Descarga el transcriptor y su modelo multilingüe. Puede ocupar varios cientos de MB.'),make('voice','Voz española de narración',voice,'Descarga Piper y una voz española. La naturalidad necesita escucharse.'),make('ollama','Motor de comprensión local',ollama,'Descarga e inicia Ollama en este equipo; puede ocupar varios GB.'),make('story-model','Modelo para comprender y escribir',!!catalog&&models.includes(catalog.models.story),'Descarga un modelo local de varios GB. No necesita una API de pago.'),make('writer-model','Redactor para Max y Rex · opcional',!!catalog&&writerRuntimeSupported(ollamaVersion)&&models.includes(catalog.models.writer),ollama&&!writerRuntimeSupported(ollamaVersion)?writerRuntimeMessage:'Descarga por separado un redactor local de varios GB. Es experimental: hay que revisar su fidelidad y su humor.'),make('vision-model','Sincronización de imágenes',!!catalog&&syntaxReady&&evidenceReady&&models.includes(catalog.models.vision),'Prepara el observador visual y el analizador local del guion. No identifica continuamente todos los personajes.')];
+   items.push(make('script-matcher','Buscar escenas para el guion',!!catalog&&syntaxReady&&evidenceReady&&models.includes(catalog.models.vision)&&(await Promise.all(RETRIEVAL_ARTIFACTS.map(a=>this.exists(path.join(this.model('script-retrieval'),a.filename))))).every(Boolean),'Prepara SigLIP 2 para buscar candidatas y Qwen-VL para comprobar sus imágenes.'));
    if(revision!==this.readinessRevision)return this.state();
    this.cached={at:Date.now(),items};
   }
-  if(['writer-model','vision-model'].includes(this.terminal.component??'')&&['failed','cancelled','interrupted'].includes(this.terminal.status))items=items.map(item=>item.id===this.terminal.component?{...item,ready:false,message:this.terminal.message}:item);
+  if(['writer-model','vision-model','script-matcher'].includes(this.terminal.component??'')&&['failed','cancelled','interrupted'].includes(this.terminal.status))items=items.map(item=>item.id===this.terminal.component?{...item,ready:false,message:this.terminal.message}:item);
   const studioReady=items.filter(item=>['python','whisper','voice'].includes(item.id)).every(item=>item.ready)&&supported&&await this.exists(path.join(this.model('voices'),'es_MX-claude-high.onnx'))&&await this.exists(path.join(this.model('voices'),'es_MX-claude-high.onnx.json'));
   const catalog=await this.catalog().catch(()=>null);
   if(revision!==this.readinessRevision)return this.state();
@@ -316,6 +318,7 @@ export class Components {
    if(name==='ollama')await this.ensureOllama(catalog,signal);
    if(name==='story-model'||name==='all')await this.pull(catalog.models.story,catalog,signal);
    if(name==='writer-model')await this.prepareWriter(catalog,signal);
+   if(name==='script-matcher'){await this.prepareSyntax(catalog,signal);await this.prepareEvidence(signal);for(const artifact of RETRIEVAL_ARTIFACTS){this.job({phase:'script-retrieval',message:'Descargando el índice visual SigLIP 2 con hash verificado…',progress:null});await downloadVerified(artifact.url,artifact.sha256,path.join(this.model('script-retrieval'),artifact.filename),signal,p=>this.job({bytes:p.bytes,totalBytes:p.totalBytes,progress:p.totalBytes?p.bytes/p.totalBytes*100:null}),this.request);}await this.pull(catalog.models.vision,catalog,signal);await this.initializeRuntime();}
    if(name==='vision-model'){await this.prepareSyntax(catalog,signal);await this.prepareEvidence(signal);await this.pull(catalog.models.vision,catalog,signal);}
    signal.throwIfAborted();this.terminal={...active.job,status:'completed',phase:'done',progress:100,message:name==='studio'?'Diálogos y dos voces preparados. Ya puedes continuar con tu película.':name==='all'?'Preparación principal terminada. El modelo visual es opcional y se prepara por separado. Comprueba el estudio y revisa una película real.':'Componente preparado. Su detección no certifica precisión ni calidad narrativa.'};
   }catch(e){this.terminal={...active.job,status:active.controller.signal.aborted?'cancelled':'failed',message:active.controller.signal.aborted?'Preparación cancelada. Se conservan los proyectos, componentes completos y descargas parciales para retomar.':(e as Error).message.slice(0,1500),progress:null};}

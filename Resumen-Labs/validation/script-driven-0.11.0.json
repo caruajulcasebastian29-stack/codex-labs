@@ -1,0 +1,129 @@
+{
+  "version": "0.11.0",
+  "nativeWindowsVerified": false,
+  "scope": "Script-first local editing; native release gates still pending. No user movie available.",
+  "suite": {
+    "passed": 881,
+    "skipped": 18,
+    "failed": 0,
+    "log": "script-editing-suite.log"
+  },
+  "browser": {
+    "desktop": true,
+    "mobile390": true,
+    "noOverflow": true,
+    "steps": [
+      "1Guion primero",
+      "2Preparar pel\u00edcula",
+      "3Buscar y revisar",
+      "4Voz y montaje"
+    ],
+    "oldHeuristicProposeAbsent": true
+  },
+  "realRetrieval": {
+    "method": "real SigLIP2 INT8 CPU",
+    "results": [
+      {
+        "query": "Un cerebro humano sobre una bandeja de metal.",
+        "expected": "brain",
+        "ranking": [
+          [
+            "brain",
+            0.13353220653309472
+          ],
+          [
+            "authors",
+            0.049178777631432025
+          ],
+          [
+            "street-machine",
+            0.04596566847772062
+          ],
+          [
+            "indoor-room",
+            0.03972111603154169
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "query": "Una m\u00e1quina rob\u00f3tica gigante en una calle.",
+        "expected": "street-machine",
+        "ranking": [
+          [
+            "brain",
+            0.08175946756519012
+          ],
+          [
+            "street-machine",
+            0.07756581202504481
+          ],
+          [
+            "indoor-room",
+            0.06933110671754465
+          ],
+          [
+            "authors",
+            0.03650909964385473
+          ]
+        ],
+        "passed": false
+      },
+      {
+        "query": "Los nombres de autores aparecen escritos en la pantalla.",
+        "expected": "authors",
+        "ranking": [
+          [
+            "authors",
+            0.10033380427720925
+          ],
+          [
+            "street-machine",
+            0.08464822506015368
+          ],
+          [
+            "brain",
+            0.07511588470528045
+          ],
+          [
+            "indoor-room",
+            0.06893587504967497
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "elapsedSeconds": 4.140776248998009,
+    "scope": "Retrieval shortlist only; not acceptance, exact actions, identities or full-film understanding."
+  },
+  "retrievalLimitation": "2 of 3 reference queries ranked correct image first; robot ranked second. 3 of 3 correct within top 2. Similarity is only candidate retrieval and never authorizes a cut. Original top-1 experiment assertion failed; no thresholds changed.",
+  "localApi": {
+    "success": true,
+    "pixelMse": [
+      0.42201967592592593,
+      0.4496527777777778
+    ],
+    "realRetrieval": true,
+    "visualVerifier": "controlled fixture, not Qwen",
+    "voice": "controlled tone, not Piper",
+    "silentCuts": true,
+    "combined": true
+  },
+  "productionVerification": "Independent blind Qwen description and existing strict NLI, human review, no random fallback; actual installed checks required before publication.",
+  "sources": {
+    "server/python/script_retrieval.py": "201f8eca485b7557d6c7a85fb76b0259a08aab5562184e4467e032c962b7e508",
+    "server/src/script-retrieval.ts": "e4a143f1fc0e375ba38327a6feaf91f238578bc2d678f863b5d6ce5da88c5f0e",
+    "server/src/script-editing.ts": "4a688e9a1c09abf3253049128f19be5534be83fcd28dbeef438f0c98c8598f48",
+    "server/src/cuts.ts": "f95f9952119c4d5885f0205d370841549d31e707e02733308d95fc8429089c27",
+    "scripts/validate-script-editing-app.ts": "8f4d749191dc4601b7b92a9c264354fe5e1b466a705f27a94ea816814bb220f4"
+  },
+  "additionalRegression": {
+    "passed": 7,
+    "failed": 0,
+    "scope": "Narration atomic publication, prior audio bytes preserved on failed new synthesis"
+  },
+  "payload": {
+    "version": "0.11.0",
+    "files": 24
+  }
+}

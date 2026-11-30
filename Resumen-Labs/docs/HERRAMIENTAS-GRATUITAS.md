@@ -2,6 +2,12 @@
 
 Se revisaron fuentes oficiales el 29 de noviembre de 2026 (America/Lima).
 
+## Montaje por guion (0.11.0)
+
+SigLIP2 INT8 crea el índice visual local. Qwen-VL comprueba las candidatas con imágenes originales y un verificador textual independiente mantiene los controles de evidencia. Piper genera la narración. Los modelos son gratuitos; se descargan una vez y consumen memoria y tiempo. No se integra una API de pago.
+
+Fuentes: https://huggingface.co/google/siglip2-base-patch16-224 y https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX . Los archivos y sus hashes se fijan en `server/src/retrieval-artifacts.ts`. SigLIP no decide por sí solo qué imagen es correcta.
+
 ## Integrado: FFmpeg
 
 - `select`/`scene`: cambios visuales de plano.
@@ -13,7 +19,7 @@ Documentación: https://ffmpeg.org/ffmpeg-filters.html
 
 Se mide en la misma pasada de preparación de planos; no se invoca un modelo generativo. Los análisis anteriores siguen funcionando, sin obligar a repetirlos. Para obtener estas mediciones en uno antiguo, actualiza sus planos/diálogos y revisa después la selección.
 
-La selección penaliza intervalos negros, silencios y límites que atraviesan una frase. No borra automáticamente escenas oscuras o silenciosas: pueden ser importantes. El silencio no identifica emociones ni distingue música de habla. La revisión del usuario sigue siendo necesaria.
+En la versión anterior, la selección estructural penalizaba intervalos negros, silencios y límites que atraviesan una frase. En 0.11.0 la selección parte del guion y requiere comprobación visual. No borra automáticamente escenas oscuras o silenciosas: pueden ser importantes. El silencio no identifica emociones ni distingue música de habla. La revisión del usuario sigue siendo necesaria.
 
 ## Evaluado, no instalado: PySceneDetect
 

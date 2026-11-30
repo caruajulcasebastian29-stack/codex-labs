@@ -1,7 +1,7 @@
 import {requestLocalJson,localErrorMessage,isLocalConnectionError,LOCAL_CONNECTION_HELP} from './local-connection';
 import {useEffect,useRef,useState} from 'react';
 import {Upload,Film,FolderOpen,LoaderCircle,AlertCircle} from 'lucide-react';
-import {CutsWorkspace as ProjectWorkflow} from './CutsWorkspace';
+import {ScriptEditingWorkspace as ProjectWorkflow} from './ScriptEditingWorkspace';
 import type {MediaProject} from '../../shared/src/types';
 const duration=(seconds:number)=>{const n=Math.round(seconds);return `${Math.floor(n/3600)?Math.floor(n/3600)+':':''}${String(Math.floor(n/60)%60).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;};
 const bytes=(n:number)=>n>=1024**3?`${(n/1024**3).toFixed(2)} GB`:`${(n/1024**2).toFixed(1)} MB`;

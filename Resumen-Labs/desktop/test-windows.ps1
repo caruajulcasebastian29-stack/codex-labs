@@ -319,8 +319,8 @@ try {
 
     Invoke-Check 'Preparation API distinguishes missing models from prepared components' {
         $components = Invoke-RestMethod -Uri ($baseUrl + '/api/components') -TimeoutSec 60
-        $expected = @('python', 'whisper', 'voice', 'ollama', 'story-model', 'writer-model', 'vision-model')
-        if (-not $components.supported -or $components.job.status -ne 'idle' -or @($components.items).Count -ne $expected.Count) { throw 'The installed application does not provide its Windows preparation interface.' }
+        $expected = @('python', 'whisper', 'voice', 'ollama', 'story-model', 'writer-model', 'vision-model', 'script-matcher')
+        if (-not $components.supported -or $components.job.status -ne 'idle' -or @($components.items).Count -ne $expected.Count) { throw ('The installed Windows preparation interface differs from its contract: supported={0}; job={1}; expected={2}; actual={3}.' -f $components.supported, $components.job.status, ($expected -join ','), (($components.items | ForEach-Object { $_.id }) -join ',')) }
         foreach ($id in $expected) {
             $component = @($components.items | Where-Object { $_.id -eq $id })
             if ($component.Count -ne 1 -or $component[0].ready -isnot [bool]) { throw 'The preparation interface is missing a component or its actual detection state.' }

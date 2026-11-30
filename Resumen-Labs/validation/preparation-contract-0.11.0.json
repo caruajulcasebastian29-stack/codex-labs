@@ -1,0 +1,13 @@
+{
+  "version": "0.11.0",
+  "previousRun": 46526914973,
+  "previousSource": "3d3d5a888a086273311cd9fa35474820fb3ad881",
+  "cause": "Native preparation assertion expected seven components although fresh Windows state includes script-matcher as eighth. Validation stopped before model preparation.",
+  "change": "Add required script-matcher to the exact native contract, retain readiness/uniqueness/count gates, include actual IDs in failure message. No production algorithm changes.",
+  "regression": {
+    "originalContractFailed": true,
+    "correctedRelatedTestsPassed": 30,
+    "typecheckPassed": true
+  },
+  "nativeNewRunVerified": false
+}

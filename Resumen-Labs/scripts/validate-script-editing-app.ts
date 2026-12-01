@@ -8,7 +8,26 @@ async function poll(route:string,seconds:number){const until=Date.now()+seconds*
 async function probe(file:string){return JSON.parse(await command(ffprobe,['-v','error','-show_streams','-show_format','-of','json',file],signal));}
 async function pixels(file:string,time:number){const r=await run(ffmpeg,['-v','error','-ss',String(time),'-i',file,'-frames:v','1','-vf','scale=64:36,format=rgb24','-threads:v','1','-f','rawvideo','pipe:1'],{encoding:'buffer',maxBuffer:1024*1024,timeout:30000,windowsHide:true});return r.stdout;}
 try{
- report.phase='create-reference';await save();const names=['authors','brain','street-machine'];const movie=path.join(folder,'source.mp4');const filters=names.map((_n,i)=>`[${i}:v]scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,trim=duration=4,setpts=PTS-STARTPTS[v${i}]`).join(';')+';[v0][v1][v2]concat=n=3:v=1:a=0[v]';await command(ffmpeg,['-v','error','-y',...names.flatMap(n=>['-loop','1','-t','4','-i',path.join(root,'validation','semantic-scenes',n+'-0.jpg')]),'-f','lavfi','-i','sine=frequency=900:duration=12','-filter_complex',filters,'-map','[v]','-map','3:a','-c:v','libx264','-preset','ultrafast','-threads','2','-c:a','aac','-shortest',movie],signal);
+ report.phase='create-reference';
+ const names=['authors','brain','street-machine'];
+ const directory=path.join(root,'validation','semantic-scenes');
+ const manifest=JSON.parse(await readFile(path.join(directory,'source.json'),'utf8')) as {
+  scenes:{id:string;frames:{path:string;sourceTime:number;sha256:string}[]}[];
+ };
+ // Use the center frames from the previous installed semantic validation.
+ const frames=await Promise.all(names.map(async name=>{
+  const filename=name+'-1.jpg';
+  const file=path.join(directory,filename);
+  const record=manifest.scenes.find(scene=>scene.id===name)?.frames.find(frame=>path.basename(frame.path)===filename);
+  const sha256=createHash('sha256').update(await readFile(file)).digest('hex');
+  if(!record||record.sha256!==sha256)throw Error('Reference frame provenance mismatch: '+filename);
+  return {file,filename,sourceTime:record.sourceTime,sha256};
+ }));
+ report.referenceFrames=frames.map(({filename,sourceTime,sha256})=>({filename,sourceTime,sha256}));
+ await save();
+ const movie=path.join(folder,'source.mp4');
+ const filters=frames.map((_frame,i)=>`[${i}:v]scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,trim=duration=4,setpts=PTS-STARTPTS[v${i}]`).join(';')+';[v0][v1][v2]concat=n=3:v=1:a=0[v]';
+ await command(ffmpeg,['-v','error','-y',...frames.flatMap(({file})=>['-loop','1','-t','4','-i',file]),'-f','lavfi','-i','sine=frequency=900:duration=12','-filter_complex',filters,'-map','[v]','-map','3:a','-c:v','libx264','-preset','ultrafast','-threads','2','-c:a','aac','-shortest',movie],signal);
  const bytes=await readFile(movie),uploaded=await fetch(base+'/api/projects/import',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-File-Name':'script-reference.mp4','X-File-Size':String(bytes.length)},body:bytes,signal});const p=await uploaded.json() as any;assert(uploaded.ok&&p.id,'The installed application did not import the reference.');const project='/api/projects/'+p.id,editing=project+'/script-editing';report.projectId=p.id;
  const units=[{id:'unit-1',text:'Se ve un cerebro sobre una bandeja.',visualQuery:'un cerebro sobre una bandeja',speaker:'max'},{id:'unit-2',text:'Se ve una máquina robótica de gran tamaño.',visualQuery:'una máquina robótica de gran tamaño',speaker:'rex'}];const script=(await api(editing+'/script',{text:units.map(u=>u.text).join('\n\n'),units})).script;assert(script?.units.length===2,'The script was not saved before selecting images.');report.scriptFirstVerified=true;
  report.phase='prepare-source-shots';await api(project+'/analysis',{dialogue:false,audioIndex:null,language:'es',threshold:.1});const a=await poll(project+'/analysis',120);report.analysis={shots:a.result?.shots,signals:a.result?.editingSignals};assert(a.result?.shots.length>=3,'The actual detector did not separate the reference images.');

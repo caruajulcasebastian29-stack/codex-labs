@@ -2,7 +2,7 @@
 
 Aplicación local para buscar escenas según un guion, revisar y exportar cortes sin audio original, generar la narración y preparar un montaje preliminar.
 
-## Recorrido de la versión 0.11.0
+## Recorrido de la versión 0.11.1
 
 1. Escribir el guion y una búsqueda visual breve por bloque, conservando toda la narración.
 2. Importar la película y detectar planos con FFmpeg. La transcripción es opcional.

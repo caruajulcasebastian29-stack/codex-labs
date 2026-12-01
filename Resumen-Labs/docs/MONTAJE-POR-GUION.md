@@ -1,11 +1,11 @@
-# Montaje por guion · 0.11.0
+# Montaje por guion · 0.11.1
 
-Escribe primero lo que contará la narración. Puedes utilizar MAX y REX, o BURRO y GATO como alias de los dos hablantes. Ejemplo de formato (adáptalo a hechos reales de tu película):
+Escribe primero lo que contará la narración. Un solo personaje narra todos los bloques. Ejemplo de formato (adáptalo a hechos reales de tu película):
 
 ```
-MAX: El piloto entra en la nave y revisa los controles antes del despegue.
+El piloto entra en la nave y revisa los controles antes del despegue.
 
-REX: Afuera, su familia observa cómo la nave abandona la plataforma.
+Afuera, su familia observa cómo la nave abandona la plataforma.
 ```
 
 «Organizar» conserva las frases completas. Cada bloque incluye una búsqueda visual editable, por ejemplo «Un piloto sentado ante los controles de una nave». Si una frase contiene demasiados hechos, escribe una búsqueda breve de la imagen principal sin borrar la narración. No describas objetos que no aparezcan en la película.
@@ -22,7 +22,7 @@ El índice y las comprobaciones completas se guardan. Al retomar se reutilizan. 
 
 Revisa las tres imágenes de cada coincidencia y, si el formato es reproducible en el navegador, su fragmento de película. Confirma las escenas y exporta el MP4 sin audio original. El orden sigue el guion, aunque no sea cronológico en la película.
 
-Elige las voces locales de los dos hablantes y genera la narración. Puedes descargar WAV, guion TXT y mapa JSON. «Unir» crea un montaje preliminar con una pista de narración: no conserva el sonido original ni promete sincronización fina. Si la voz dura más, se mantiene el último fotograma; si el video dura más, se completa la pista con silencio.
+Elige la voz local del personaje y genera la narración. Puedes descargar WAV, guion TXT y mapa JSON. «Unir» crea un montaje preliminar con una pista de narración: no conserva el sonido original ni promete sincronización fina. Si la voz dura más, se mantiene el último fotograma; si el video dura más, se completa la pista con silencio.
 
 Modificar el guion invalida los montajes anteriores para evitar descargar una combinación de revisiones distintas. Los archivos y proyectos anteriores se conservan.
 

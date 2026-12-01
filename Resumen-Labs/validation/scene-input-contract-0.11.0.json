@@ -1,0 +1,14 @@
+{
+  "version": "0.11.0",
+  "previousRun": 46534132562,
+  "previousSource": "153954c24ae56aa4a7b6ddbd3fd80d9537654256",
+  "cause": "Spreading an internal study window also sent shotId into the strict SceneSampleInputSchema. The first candidate failed before visual inference.",
+  "fix": "Project only id/start/end/sampleTimes/images into the verifier input; preserve strict schema and all existing visual/NLI checks. No data migration or cached observations invalidation.",
+  "regression": "Script editing fixture now applies the actual SceneSampleInputSchema at the verifier boundary. Focused test failed against original spread, before any candidate was recorded.",
+  "nativeWindowsNewVerified": false,
+  "relatedTests": {
+    "passed": 60,
+    "failed": 0
+  },
+  "buildPassed": true
+}

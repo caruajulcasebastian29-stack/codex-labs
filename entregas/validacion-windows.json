@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-12-01T05:04:09.1458493Z",
+  "startedAt": "2026-12-01T05:51:28.6186166Z",
   "success": false,
   "windowsExecutionVerified": false,
   "freshWindowsPrerequisitesVerified": false,
@@ -25,77 +25,77 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 156
+      "elapsedMs": 194
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 9177
+      "elapsedMs": 20721
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 61
+      "elapsedMs": 76
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 15
+      "elapsedMs": 23
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 59
+      "elapsedMs": 143
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 3847
+      "elapsedMs": 4008
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 87
+      "elapsedMs": 201
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 147
+      "elapsedMs": 191
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 33
+      "elapsedMs": 45
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 52912
+      "elapsedMs": 53806
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 125
+      "elapsedMs": 154
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 141409
+      "elapsedMs": 186975
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
       "status": "failed",
-      "elapsedMs": 178895
+      "elapsedMs": 211019
     }
   ],
-  "installerBytes": 3941714,
-  "installerSha256": "de0d1043ffec5912b69ba903de72514e701a0cda8f6548a488b4ba2b9471314a",
+  "installerBytes": 3941678,
+  "installerSha256": "9f556bfe95d5319fe0a003748a2bdf19df5cbf343031b2b62941aaeeadaba12d",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
     "minimumVersion": "14.44.35211.0",
-    "detectedVersion": "14.52.37029.0",
-    "installedThisRun": false
+    "installedThisRun": false,
+    "detectedVersion": "14.52.37029.0"
   },
   "installedApplicationVersion": "0.11.1",
   "videoToolVersions": {
@@ -104,72 +104,72 @@
   },
   "preparationComponents": [
     {
-      "ready": false,
-      "id": "python"
+      "id": "python",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "whisper"
+      "id": "whisper",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "voice"
+      "id": "voice",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "ollama"
+      "id": "ollama",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "story-model"
+      "id": "story-model",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "writer-model"
+      "id": "writer-model",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "vision-model"
+      "id": "vision-model",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "script-matcher"
+      "id": "script-matcher",
+      "ready": false
     }
   ],
   "launcherRecovery": {
-    "passedTests": 6,
+    "success": true,
     "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
-    "success": true
+    "passedTests": 6
   },
   "diagnostics": [
     {
-      "id": "video",
       "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
+      "id": "video",
       "status": "verified"
     },
     {
-      "id": "transcription",
       "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
+      "id": "transcription",
       "status": "missing"
     },
     {
-      "id": "story",
       "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
+      "id": "story",
       "status": "missing"
     },
     {
-      "id": "vision",
       "detail": "No se detectó un modelo visual local compatible.",
+      "id": "vision",
       "status": "missing"
     },
     {
-      "id": "voices",
       "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
+      "id": "voices",
       "status": "missing"
     },
     {
-      "id": "captions",
       "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
+      "id": "captions",
       "status": "detected"
     }
   ],
@@ -197,21 +197,21 @@
         "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
       }
     ],
-    "elapsedMs": 178475,
-    "projectId": "dbb08e0e-cb4f-4a0b-a245-e84455abc795",
+    "elapsedMs": 209967,
+    "projectId": "30344410-2731-4dc5-9b62-5aa05ad6bf74",
     "lastRequest": {
-      "route": "/api/projects/dbb08e0e-cb4f-4a0b-a245-e84455abc795/script-editing",
+      "route": "/api/projects/30344410-2731-4dc5-9b62-5aa05ad6bf74/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
     "lastState": {
       "script": {
-        "text": "Se ve un cerebro sobre una bandeja.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "Se ve un cerebro humano.\n\nSe ve una máquina robótica de gran tamaño.",
         "units": [
           {
             "id": "unit-1",
-            "text": "Se ve un cerebro sobre una bandeja.",
-            "visualQuery": "un cerebro sobre una bandeja"
+            "text": "Se ve un cerebro humano.",
+            "visualQuery": "un cerebro humano"
           },
           {
             "id": "unit-2",
@@ -219,13 +219,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "456b24ee-71e1-4524-bca7-6930f66217d5",
-        "createdAt": "2026-12-01T05:07:38.157Z"
+        "revision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
+        "createdAt": "2026-12-01T05:55:57.261Z"
       },
       "result": {
-        "revision": "51d8aba4-7c52-4214-bf79-21a348393c10",
-        "scriptRevision": "456b24ee-71e1-4524-bca7-6930f66217d5",
-        "source": "a92b0526410854c7ab868f1fa5c218e4c2d2146c058585847a84c9e1f23d5364",
+        "revision": "2ded2658-aad0-4a64-ba8d-875dd073d217",
+        "scriptRevision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
+        "source": "13cd80312bc79d3361a27233cb3f5142f99d376ffc74827392ff57355dfa83ca",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -251,20 +251,20 @@
           }
         ],
         "checked": {
-          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": [
+          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": [
             "shot-2:window-1",
             "shot-3:window-1"
           ]
         },
         "reviewed": false,
         "limits": {
-          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": 8,
+          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
         },
         "checks": [
           {
             "unitId": "unit-1",
-            "query": "un cerebro sobre una bandeja",
+            "query": "un cerebro humano",
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
@@ -275,24 +275,24 @@
               "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto en un recipiente de vidrio, conectado a un dispositivo que emite una luz roja. El cerebro parece estar en un estado de reposo, con las conexiones eléctricas y el dispositivo aparentemente inactivos. La escena sugiere una investigación científica o una experimentación en un laboratorio.",
               "evidence": {
                 "supported": false,
-                "tokens": 97,
-                "entailment": 0.09599020332098007,
-                "neutral": 0.017474183812737465,
-                "contradiction": 0.8865355849266052,
+                "tokens": 94,
+                "entailment": 0.0315534770488739,
+                "neutral": 0.004824942443519831,
+                "contradiction": 0.9636215567588806,
                 "context": {
-                  "entailment": 0.09599020332098007,
-                  "neutral": 0.017474183812737465,
-                  "contradiction": 0.8865355849266052
+                  "entailment": 0.0315534770488739,
+                  "neutral": 0.004824942443519831,
+                  "contradiction": 0.9636215567588806
                 },
                 "rawContext": {
-                  "entailment": 0.7912184000015259,
-                  "neutral": 0.0306304432451725,
-                  "contradiction": 0.1781512349843979
+                  "entailment": 0.9929636120796204,
+                  "neutral": 0.003964653704315424,
+                  "contradiction": 0.0030716864857822657
                 },
                 "raw": {
-                  "entailment": 0.7912184000015259,
-                  "neutral": 0.0306304432451725,
-                  "contradiction": 0.1781512349843979
+                  "entailment": 0.9929636120796204,
+                  "neutral": 0.003964653704315424,
+                  "contradiction": 0.0030716864857822657
                 },
                 "contradicted": true,
                 "relationConflict": false
@@ -301,7 +301,7 @@
           },
           {
             "unitId": "unit-1",
-            "query": "un cerebro sobre una bandeja",
+            "query": "un cerebro humano",
             "windowId": "shot-3:window-1",
             "start": 8,
             "end": 11.966667,
@@ -312,26 +312,26 @@
               "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura monumental con columnas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo.",
               "evidence": {
                 "supported": false,
-                "tokens": 138,
-                "entailment": 0.1259440779685974,
-                "neutral": 0.3679446280002594,
-                "contradiction": 0.5061113238334656,
+                "tokens": 135,
+                "entailment": 0.09578032791614532,
+                "neutral": 0.2887200713157654,
+                "contradiction": 0.6154995560646057,
                 "context": {
-                  "entailment": 0.1259440779685974,
-                  "neutral": 0.3679446280002594,
-                  "contradiction": 0.5061113238334656
+                  "entailment": 0.09578032791614532,
+                  "neutral": 0.2887200713157654,
+                  "contradiction": 0.6154995560646057
                 },
                 "rawContext": {
-                  "entailment": 0.06504354625940323,
-                  "neutral": 0.45941808819770813,
-                  "contradiction": 0.4755384027957916
+                  "entailment": 0.06286962330341339,
+                  "neutral": 0.48601797223091125,
+                  "contradiction": 0.45111241936683655
                 },
                 "raw": {
-                  "entailment": 0.06504354625940323,
-                  "neutral": 0.45941808819770813,
-                  "contradiction": 0.4755384027957916
+                  "entailment": 0.06286962330341339,
+                  "neutral": 0.48601797223091125,
+                  "contradiction": 0.45111241936683655
                 },
-                "contradicted": false,
+                "contradicted": true,
                 "relationConflict": false
               }
             }
@@ -384,8 +384,8 @@
         "status": "completed",
         "progress": 100,
         "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
-        "startedAt": "2026-12-01T05:07:39.777Z",
-        "operationStartedAt": "2026-12-01T05:10:35.108Z"
+        "startedAt": "2026-12-01T05:55:58.88Z",
+        "operationStartedAt": "2026-12-01T05:59:25.89Z"
       }
     },
     "analysis": {
@@ -423,12 +423,12 @@
     },
     "matchDiagnostics": {
       "script": {
-        "text": "Se ve un cerebro sobre una bandeja.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "Se ve un cerebro humano.\n\nSe ve una máquina robótica de gran tamaño.",
         "units": [
           {
             "id": "unit-1",
-            "text": "Se ve un cerebro sobre una bandeja.",
-            "visualQuery": "un cerebro sobre una bandeja"
+            "text": "Se ve un cerebro humano.",
+            "visualQuery": "un cerebro humano"
           },
           {
             "id": "unit-2",
@@ -436,13 +436,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "456b24ee-71e1-4524-bca7-6930f66217d5",
-        "createdAt": "2026-12-01T05:07:38.157Z"
+        "revision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
+        "createdAt": "2026-12-01T05:55:57.261Z"
       },
       "result": {
-        "revision": "51d8aba4-7c52-4214-bf79-21a348393c10",
-        "scriptRevision": "456b24ee-71e1-4524-bca7-6930f66217d5",
-        "source": "a92b0526410854c7ab868f1fa5c218e4c2d2146c058585847a84c9e1f23d5364",
+        "revision": "2ded2658-aad0-4a64-ba8d-875dd073d217",
+        "scriptRevision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
+        "source": "13cd80312bc79d3361a27233cb3f5142f99d376ffc74827392ff57355dfa83ca",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -468,20 +468,20 @@
           }
         ],
         "checked": {
-          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": [
+          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": [
             "shot-2:window-1",
             "shot-3:window-1"
           ]
         },
         "reviewed": false,
         "limits": {
-          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": 8,
+          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
         },
         "checks": [
           {
             "unitId": "unit-1",
-            "query": "un cerebro sobre una bandeja",
+            "query": "un cerebro humano",
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
@@ -492,24 +492,24 @@
               "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto en un recipiente de vidrio, conectado a un dispositivo que emite una luz roja. El cerebro parece estar en un estado de reposo, con las conexiones eléctricas y el dispositivo aparentemente inactivos. La escena sugiere una investigación científica o una experimentación en un laboratorio.",
               "evidence": {
                 "supported": false,
-                "tokens": 97,
-                "entailment": 0.09599020332098007,
-                "neutral": 0.017474183812737465,
-                "contradiction": 0.8865355849266052,
+                "tokens": 94,
+                "entailment": 0.0315534770488739,
+                "neutral": 0.004824942443519831,
+                "contradiction": 0.9636215567588806,
                 "context": {
-                  "entailment": 0.09599020332098007,
-                  "neutral": 0.017474183812737465,
-                  "contradiction": 0.8865355849266052
+                  "entailment": 0.0315534770488739,
+                  "neutral": 0.004824942443519831,
+                  "contradiction": 0.9636215567588806
                 },
                 "rawContext": {
-                  "entailment": 0.7912184000015259,
-                  "neutral": 0.0306304432451725,
-                  "contradiction": 0.1781512349843979
+                  "entailment": 0.9929636120796204,
+                  "neutral": 0.003964653704315424,
+                  "contradiction": 0.0030716864857822657
                 },
                 "raw": {
-                  "entailment": 0.7912184000015259,
-                  "neutral": 0.0306304432451725,
-                  "contradiction": 0.1781512349843979
+                  "entailment": 0.9929636120796204,
+                  "neutral": 0.003964653704315424,
+                  "contradiction": 0.0030716864857822657
                 },
                 "contradicted": true,
                 "relationConflict": false
@@ -518,7 +518,7 @@
           },
           {
             "unitId": "unit-1",
-            "query": "un cerebro sobre una bandeja",
+            "query": "un cerebro humano",
             "windowId": "shot-3:window-1",
             "start": 8,
             "end": 11.966667,
@@ -529,26 +529,26 @@
               "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura monumental con columnas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo.",
               "evidence": {
                 "supported": false,
-                "tokens": 138,
-                "entailment": 0.1259440779685974,
-                "neutral": 0.3679446280002594,
-                "contradiction": 0.5061113238334656,
+                "tokens": 135,
+                "entailment": 0.09578032791614532,
+                "neutral": 0.2887200713157654,
+                "contradiction": 0.6154995560646057,
                 "context": {
-                  "entailment": 0.1259440779685974,
-                  "neutral": 0.3679446280002594,
-                  "contradiction": 0.5061113238334656
+                  "entailment": 0.09578032791614532,
+                  "neutral": 0.2887200713157654,
+                  "contradiction": 0.6154995560646057
                 },
                 "rawContext": {
-                  "entailment": 0.06504354625940323,
-                  "neutral": 0.45941808819770813,
-                  "contradiction": 0.4755384027957916
+                  "entailment": 0.06286962330341339,
+                  "neutral": 0.48601797223091125,
+                  "contradiction": 0.45111241936683655
                 },
                 "raw": {
-                  "entailment": 0.06504354625940323,
-                  "neutral": 0.45941808819770813,
-                  "contradiction": 0.4755384027957916
+                  "entailment": 0.06286962330341339,
+                  "neutral": 0.48601797223091125,
+                  "contradiction": 0.45111241936683655
                 },
-                "contradicted": false,
+                "contradicted": true,
                 "relationConflict": false
               }
             }
@@ -601,8 +601,8 @@
         "status": "completed",
         "progress": 100,
         "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
-        "startedAt": "2026-12-01T05:07:39.777Z",
-        "operationStartedAt": "2026-12-01T05:10:35.108Z"
+        "startedAt": "2026-12-01T05:55:58.88Z",
+        "operationStartedAt": "2026-12-01T05:59:25.89Z"
       }
     },
     "error": "The script has pending or missing visual matches."
@@ -616,28 +616,28 @@
     "detail": ""
   },
   "engineError": "",
-  "finishedAt": "2026-12-01T05:10:41.8900425Z",
-  "elapsedMs": 387153,
-  "sourceCommit": "a46ccc202623d3407cfcd56959fef28c40ca5ba7",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46579644857",
+  "finishedAt": "2026-12-01T05:59:34.6079130Z",
+  "elapsedMs": 477863,
+  "sourceCommit": "e064e768e9e1957ad7f52d584255d9167d4caa54",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46585281517",
   "workflowSteps": {
-    "catalog": "success",
-    "applicationBuild": "success",
-    "installedSmoke": "failure",
-    "tests": "success",
-    "buildNode": "success",
-    "nsis": "success",
     "dependencies": "success",
-    "installer": "success",
+    "applicationBuild": "success",
+    "tests": "success",
     "payload": "success",
-    "videoTools": "success"
+    "installer": "success",
+    "buildNode": "success",
+    "catalog": "success",
+    "videoTools": "success",
+    "nsis": "success",
+    "installedSmoke": "failure"
   },
   "testResults": {
-    "total": 901,
-    "skipped": 9,
-    "passed": 892,
     "failures": [],
-    "failed": 0
+    "failed": 0,
+    "total": 901,
+    "passed": 892,
+    "skipped": 9
   },
   "installerPublished": false
 }

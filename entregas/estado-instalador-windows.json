@@ -1,6 +1,6 @@
 {
+  "status": "failed",
   "sourceCommit": "e064e768e9e1957ad7f52d584255d9167d4caa54",
-  "startedAt": "2026-12-01T05:45:36.6418810Z",
-  "status": "running",
+  "finishedAt": "2026-12-01T05:59:34.6079130Z",
   "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46585281517"
 }

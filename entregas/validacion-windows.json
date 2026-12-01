@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-11-30T23:16:19.0630421Z",
+  "startedAt": "2026-12-01T03:13:59.0915608Z",
   "success": false,
   "windowsExecutionVerified": false,
   "freshWindowsPrerequisitesVerified": false,
@@ -25,77 +25,77 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 182
+      "elapsedMs": 162
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 11248
+      "elapsedMs": 11315
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 72
+      "elapsedMs": 62
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 17
+      "elapsedMs": 15
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 65
+      "elapsedMs": 162
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 4120
+      "elapsedMs": 3901
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 105
+      "elapsedMs": 319
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 185
+      "elapsedMs": 254
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 39
+      "elapsedMs": 40
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 54113
+      "elapsedMs": 54147
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 148
+      "elapsedMs": 594
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 462713
+      "elapsedMs": 579939
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
       "status": "failed",
-      "elapsedMs": 14206
+      "elapsedMs": 175232
     }
   ],
-  "installerBytes": 3941664,
-  "installerSha256": "21d62dfa2e72588ff102d50b4cf2ef3907564a6ff6f9649dd9a18125e9d3a5a8",
+  "installerBytes": 3941948,
+  "installerSha256": "f6c66b9369d63ab156d47dbb43301d2020febd10fe683a05a48ff4738e96e0f1",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
+    "minimumVersion": "14.44.35211.0",
     "detectedVersion": "14.52.37029.0",
-    "installedThisRun": false,
-    "minimumVersion": "14.44.35211.0"
+    "installedThisRun": false
   },
   "installedApplicationVersion": "0.11.0",
   "videoToolVersions": {
@@ -104,73 +104,73 @@
   },
   "preparationComponents": [
     {
-      "id": "python",
-      "ready": false
+      "ready": false,
+      "id": "python"
     },
     {
-      "id": "whisper",
-      "ready": false
+      "ready": false,
+      "id": "whisper"
     },
     {
-      "id": "voice",
-      "ready": false
+      "ready": false,
+      "id": "voice"
     },
     {
-      "id": "ollama",
-      "ready": false
+      "ready": false,
+      "id": "ollama"
     },
     {
-      "id": "story-model",
-      "ready": false
+      "ready": false,
+      "id": "story-model"
     },
     {
-      "id": "writer-model",
-      "ready": false
+      "ready": false,
+      "id": "writer-model"
     },
     {
-      "id": "vision-model",
-      "ready": false
+      "ready": false,
+      "id": "vision-model"
     },
     {
-      "id": "script-matcher",
-      "ready": false
+      "ready": false,
+      "id": "script-matcher"
     }
   ],
   "launcherRecovery": {
-    "passedTests": 6,
+    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
     "success": true,
-    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed."
+    "passedTests": 6
   },
   "diagnostics": [
     {
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
       "id": "video",
-      "status": "verified"
+      "status": "verified",
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K."
     },
     {
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
       "id": "transcription",
-      "status": "missing"
+      "status": "missing",
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador."
     },
     {
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
       "id": "story",
-      "status": "missing"
+      "status": "missing",
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles."
     },
     {
-      "detail": "No se detectó un modelo visual local compatible.",
       "id": "vision",
-      "status": "missing"
+      "status": "missing",
+      "detail": "No se detectó un modelo visual local compatible."
     },
     {
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
       "id": "voices",
-      "status": "missing"
+      "status": "missing",
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente."
     },
     {
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
       "id": "captions",
-      "status": "detected"
+      "status": "detected",
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación."
     }
   ],
   "productMode": "script-driven",
@@ -180,10 +180,10 @@
     "syntheticInput": true,
     "scope": "Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech and preliminary union. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.",
     "phase": "search-script-images",
-    "elapsedMs": 13110,
-    "projectId": "f4087ac0-6468-4b7f-83b4-a6551531024c",
+    "elapsedMs": 173943,
+    "projectId": "8804b13e-bf16-4197-af6a-c0b3d15bc73e",
     "lastRequest": {
-      "route": "/api/projects/f4087ac0-6468-4b7f-83b4-a6551531024c/script-editing",
+      "route": "/api/projects/8804b13e-bf16-4197-af6a-c0b3d15bc73e/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
@@ -204,26 +204,206 @@
             "speaker": "rex"
           }
         ],
-        "revision": "931206f3-c5fc-4df6-8450-e96abb434686",
-        "createdAt": "2026-11-30T23:25:14.127Z"
+        "revision": "688d088c-50d9-4f2d-9e02-f03365e70a69",
+        "createdAt": "2026-12-01T03:24:52.11Z"
       },
-      "result": null,
+      "result": {
+        "revision": "4f607521-d40a-41b2-9fcd-d4db1db4289a",
+        "scriptRevision": "688d088c-50d9-4f2d-9e02-f03365e70a69",
+        "source": "48b6ada0dba98273728ef294f4dd59b7dd3ddb1a71efc664597dfd938fd4a844",
+        "model": "qwen2.5vl:3b",
+        "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
+        "policy": "raw-facts-topic-and-relation-witnesses",
+        "start": 4,
+        "end": 11.966667,
+        "matches": [],
+        "pending": [
+          {
+            "unitId": "unit-1",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un grupo de soldados en uniforme negro y cascos negros se mueve rápidamente en una plaza con columnas de piedra. El grupo parece estar en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. El grupo de soldados está en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "exhausted": true
+          },
+          {
+            "unitId": "unit-2",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una plataforma de exámenes, con una luz roja brillando alrededor de él. A su alrededor, hay una mesa con un libro abierto y un dispositivo de exploración. La luz roja y el dispositivo sugieren que se está realizando una investigación o una prueba científica. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "exhausted": true
+          }
+        ],
+        "checked": {
+          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": [
+            "shot-2:window-1",
+            "shot-3:window-1"
+          ],
+          "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": [
+            "shot-3:window-1",
+            "shot-2:window-1"
+          ]
+        },
+        "reviewed": false,
+        "limits": {
+          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": 8,
+          "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
+        },
+        "checks": [
+          {
+            "unitId": "unit-1",
+            "query": "un cerebro sobre una bandeja",
+            "windowId": "shot-2:window-1",
+            "start": 4,
+            "end": 8,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una plataforma de exámenes, con una luz roja brillando alrededor de él. A su alrededor, hay una mesa con un libro abierto y un dispositivo de exploración. La luz roja y el dispositivo sugieren que se está realizando una investigación o una prueba científica.",
+              "evidence": {
+                "supported": false,
+                "tokens": 96,
+                "entailment": 0.8170437812805176,
+                "neutral": 0.022499069571495056,
+                "contradiction": 0.16045716404914856,
+                "context": {
+                  "entailment": 0.8170437812805176,
+                  "neutral": 0.022499069571495056,
+                  "contradiction": 0.16045716404914856
+                },
+                "rawContext": {
+                  "entailment": 0.9829118251800537,
+                  "neutral": 0.006079684942960739,
+                  "contradiction": 0.01100850384682417
+                },
+                "raw": {
+                  "entailment": 0.9829118251800537,
+                  "neutral": 0.006079684942960739,
+                  "contradiction": 0.01100850384682417
+                },
+                "contradicted": true,
+                "relationConflict": false
+              }
+            }
+          },
+          {
+            "unitId": "unit-1",
+            "query": "un cerebro sobre una bandeja",
+            "windowId": "shot-3:window-1",
+            "start": 8,
+            "end": 11.966667,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un grupo de soldados en uniforme negro y cascos negros se mueve rápidamente en una plaza con columnas de piedra. El grupo parece estar en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. El grupo de soldados está en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico.",
+              "evidence": {
+                "supported": false,
+                "tokens": 176,
+                "entailment": 0.14480118453502655,
+                "neutral": 0.5289099216461182,
+                "contradiction": 0.3262889087200165,
+                "context": {
+                  "entailment": 0.14480118453502655,
+                  "neutral": 0.5289099216461182,
+                  "contradiction": 0.3262889087200165
+                },
+                "rawContext": {
+                  "entailment": 0.22802533209323883,
+                  "neutral": 0.4936399459838867,
+                  "contradiction": 0.27833467721939087
+                },
+                "raw": {
+                  "entailment": 0.22802533209323883,
+                  "neutral": 0.4936399459838867,
+                  "contradiction": 0.27833467721939087
+                },
+                "contradicted": false,
+                "relationConflict": false
+              }
+            }
+          },
+          {
+            "unitId": "unit-2",
+            "query": "una máquina robótica de gran tamaño",
+            "windowId": "shot-3:window-1",
+            "start": 8,
+            "end": 11.966667,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un grupo de soldados en uniforme negro y cascos negros se mueve rápidamente en una plaza con columnas de piedra. El grupo parece estar en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. El grupo de soldados está en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico.",
+              "evidence": {
+                "supported": false,
+                "tokens": 177,
+                "entailment": 0.049031902104616165,
+                "neutral": 0.8830001950263977,
+                "contradiction": 0.06796786189079285,
+                "context": {
+                  "entailment": 0.049031902104616165,
+                  "neutral": 0.8830001950263977,
+                  "contradiction": 0.06796786189079285
+                },
+                "rawContext": {
+                  "entailment": 0.05065038800239563,
+                  "neutral": 0.9217987060546875,
+                  "contradiction": 0.02755087800323963
+                },
+                "raw": {
+                  "entailment": 0.05065038800239563,
+                  "neutral": 0.9217987060546875,
+                  "contradiction": 0.02755087800323963
+                },
+                "contradicted": false,
+                "relationConflict": false
+              }
+            }
+          },
+          {
+            "unitId": "unit-2",
+            "query": "una máquina robótica de gran tamaño",
+            "windowId": "shot-2:window-1",
+            "start": 4,
+            "end": 8,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una plataforma de exámenes, con una luz roja brillando alrededor de él. A su alrededor, hay una mesa con un libro abierto y un dispositivo de exploración. La luz roja y el dispositivo sugieren que se está realizando una investigación o una prueba científica.",
+              "evidence": {
+                "supported": false,
+                "tokens": 97,
+                "entailment": 0.02728808857500553,
+                "neutral": 0.9226066470146179,
+                "contradiction": 0.05010533332824707,
+                "context": {
+                  "entailment": 0.02728808857500553,
+                  "neutral": 0.9226066470146179,
+                  "contradiction": 0.05010533332824707
+                },
+                "rawContext": {
+                  "entailment": 0.014207807369530201,
+                  "neutral": 0.9821818470954895,
+                  "contradiction": 0.003610312007367611
+                },
+                "raw": {
+                  "entailment": 0.014207807369530201,
+                  "neutral": 0.9821818470954895,
+                  "contradiction": 0.003610312007367611
+                },
+                "contradicted": false,
+                "relationConflict": false
+              }
+            }
+          }
+        ]
+      },
       "narration": null,
       "combined": null,
       "stale": false,
       "job": {
-        "status": "failed",
-        "progress": 50,
-        "message": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"shotId\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"shotId\\\"\"\n  }\n]",
-        "startedAt": "2026-11-30T23:25:15.789Z",
-        "operationStartedAt": "2026-11-30T23:25:24.808Z",
-        "current": {
-          "unit": 1,
-          "units": 2,
-          "query": "un cerebro sobre una bandeja",
-          "candidate": 1,
-          "candidates": 2
-        }
+        "status": "completed",
+        "progress": 100,
+        "message": "0 bloques con imagen verificada; 2 pendientes. No se rellenan con otras escenas.",
+        "startedAt": "2026-12-01T03:24:53.728Z",
+        "operationStartedAt": "2026-12-01T03:27:44.352Z"
       }
     },
     "analysis": {
@@ -259,7 +439,226 @@
         "silenceDb": -35
       }
     },
-    "error": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"shotId\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"shotId\\\"\"\n  }\n]"
+    "matchDiagnostics": {
+      "script": {
+        "text": "Se ve un cerebro sobre una bandeja.\n\nSe ve una máquina robótica de gran tamaño.",
+        "units": [
+          {
+            "id": "unit-1",
+            "text": "Se ve un cerebro sobre una bandeja.",
+            "visualQuery": "un cerebro sobre una bandeja",
+            "speaker": "max"
+          },
+          {
+            "id": "unit-2",
+            "text": "Se ve una máquina robótica de gran tamaño.",
+            "visualQuery": "una máquina robótica de gran tamaño",
+            "speaker": "rex"
+          }
+        ],
+        "revision": "688d088c-50d9-4f2d-9e02-f03365e70a69",
+        "createdAt": "2026-12-01T03:24:52.11Z"
+      },
+      "result": {
+        "revision": "4f607521-d40a-41b2-9fcd-d4db1db4289a",
+        "scriptRevision": "688d088c-50d9-4f2d-9e02-f03365e70a69",
+        "source": "48b6ada0dba98273728ef294f4dd59b7dd3ddb1a71efc664597dfd938fd4a844",
+        "model": "qwen2.5vl:3b",
+        "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
+        "policy": "raw-facts-topic-and-relation-witnesses",
+        "start": 4,
+        "end": 11.966667,
+        "matches": [],
+        "pending": [
+          {
+            "unitId": "unit-1",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un grupo de soldados en uniforme negro y cascos negros se mueve rápidamente en una plaza con columnas de piedra. El grupo parece estar en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. El grupo de soldados está en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "exhausted": true
+          },
+          {
+            "unitId": "unit-2",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una plataforma de exámenes, con una luz roja brillando alrededor de él. A su alrededor, hay una mesa con un libro abierto y un dispositivo de exploración. La luz roja y el dispositivo sugieren que se está realizando una investigación o una prueba científica. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "exhausted": true
+          }
+        ],
+        "checked": {
+          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": [
+            "shot-2:window-1",
+            "shot-3:window-1"
+          ],
+          "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": [
+            "shot-3:window-1",
+            "shot-2:window-1"
+          ]
+        },
+        "reviewed": false,
+        "limits": {
+          "dde86efe1253bd345d122f0b1861076e32504d7bb8f0bf84383e590f7d5790e3": 8,
+          "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
+        },
+        "checks": [
+          {
+            "unitId": "unit-1",
+            "query": "un cerebro sobre una bandeja",
+            "windowId": "shot-2:window-1",
+            "start": 4,
+            "end": 8,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una plataforma de exámenes, con una luz roja brillando alrededor de él. A su alrededor, hay una mesa con un libro abierto y un dispositivo de exploración. La luz roja y el dispositivo sugieren que se está realizando una investigación o una prueba científica.",
+              "evidence": {
+                "supported": false,
+                "tokens": 96,
+                "entailment": 0.8170437812805176,
+                "neutral": 0.022499069571495056,
+                "contradiction": 0.16045716404914856,
+                "context": {
+                  "entailment": 0.8170437812805176,
+                  "neutral": 0.022499069571495056,
+                  "contradiction": 0.16045716404914856
+                },
+                "rawContext": {
+                  "entailment": 0.9829118251800537,
+                  "neutral": 0.006079684942960739,
+                  "contradiction": 0.01100850384682417
+                },
+                "raw": {
+                  "entailment": 0.9829118251800537,
+                  "neutral": 0.006079684942960739,
+                  "contradiction": 0.01100850384682417
+                },
+                "contradicted": true,
+                "relationConflict": false
+              }
+            }
+          },
+          {
+            "unitId": "unit-1",
+            "query": "un cerebro sobre una bandeja",
+            "windowId": "shot-3:window-1",
+            "start": 8,
+            "end": 11.966667,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un grupo de soldados en uniforme negro y cascos negros se mueve rápidamente en una plaza con columnas de piedra. El grupo parece estar en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. El grupo de soldados está en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico.",
+              "evidence": {
+                "supported": false,
+                "tokens": 176,
+                "entailment": 0.14480118453502655,
+                "neutral": 0.5289099216461182,
+                "contradiction": 0.3262889087200165,
+                "context": {
+                  "entailment": 0.14480118453502655,
+                  "neutral": 0.5289099216461182,
+                  "contradiction": 0.3262889087200165
+                },
+                "rawContext": {
+                  "entailment": 0.22802533209323883,
+                  "neutral": 0.4936399459838867,
+                  "contradiction": 0.27833467721939087
+                },
+                "raw": {
+                  "entailment": 0.22802533209323883,
+                  "neutral": 0.4936399459838867,
+                  "contradiction": 0.27833467721939087
+                },
+                "contradicted": false,
+                "relationConflict": false
+              }
+            }
+          },
+          {
+            "unitId": "unit-2",
+            "query": "una máquina robótica de gran tamaño",
+            "windowId": "shot-3:window-1",
+            "start": 8,
+            "end": 11.966667,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un grupo de soldados en uniforme negro y cascos negros se mueve rápidamente en una plaza con columnas de piedra. El grupo parece estar en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico. El grupo de soldados está en movimiento, posiblemente en una acción militar o de combate. La escena sugiere un entorno histórico o militar, posiblemente en una ciudad antigua o en una plaza pública. La columna de piedra en el fondo sugiere un lugar de importancia o un monumento histórico.",
+              "evidence": {
+                "supported": false,
+                "tokens": 177,
+                "entailment": 0.049031902104616165,
+                "neutral": 0.8830001950263977,
+                "contradiction": 0.06796786189079285,
+                "context": {
+                  "entailment": 0.049031902104616165,
+                  "neutral": 0.8830001950263977,
+                  "contradiction": 0.06796786189079285
+                },
+                "rawContext": {
+                  "entailment": 0.05065038800239563,
+                  "neutral": 0.9217987060546875,
+                  "contradiction": 0.02755087800323963
+                },
+                "raw": {
+                  "entailment": 0.05065038800239563,
+                  "neutral": 0.9217987060546875,
+                  "contradiction": 0.02755087800323963
+                },
+                "contradicted": false,
+                "relationConflict": false
+              }
+            }
+          },
+          {
+            "unitId": "unit-2",
+            "query": "una máquina robótica de gran tamaño",
+            "windowId": "shot-2:window-1",
+            "start": 4,
+            "end": 8,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto sobre una plataforma de exámenes, con una luz roja brillando alrededor de él. A su alrededor, hay una mesa con un libro abierto y un dispositivo de exploración. La luz roja y el dispositivo sugieren que se está realizando una investigación o una prueba científica.",
+              "evidence": {
+                "supported": false,
+                "tokens": 97,
+                "entailment": 0.02728808857500553,
+                "neutral": 0.9226066470146179,
+                "contradiction": 0.05010533332824707,
+                "context": {
+                  "entailment": 0.02728808857500553,
+                  "neutral": 0.9226066470146179,
+                  "contradiction": 0.05010533332824707
+                },
+                "rawContext": {
+                  "entailment": 0.014207807369530201,
+                  "neutral": 0.9821818470954895,
+                  "contradiction": 0.003610312007367611
+                },
+                "raw": {
+                  "entailment": 0.014207807369530201,
+                  "neutral": 0.9821818470954895,
+                  "contradiction": 0.003610312007367611
+                },
+                "contradicted": false,
+                "relationConflict": false
+              }
+            }
+          }
+        ]
+      },
+      "narration": null,
+      "combined": null,
+      "stale": false,
+      "job": {
+        "status": "completed",
+        "progress": 100,
+        "message": "0 bloques con imagen verificada; 2 pendientes. No se rellenan con otras escenas.",
+        "startedAt": "2026-12-01T03:24:53.728Z",
+        "operationStartedAt": "2026-12-01T03:27:44.352Z"
+      }
+    },
+    "error": "The script has pending or missing visual matches."
   },
   "failedStep": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
   "error": "The installed script-first flow failed; its actual model diagnostics are retained.",
@@ -270,28 +669,28 @@
     "detail": ""
   },
   "engineError": "",
-  "finishedAt": "2026-11-30T23:25:36.9290829Z",
-  "elapsedMs": 547549,
-  "sourceCommit": "153954c24ae56aa4a7b6ddbd3fd80d9537654256",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46534132562",
+  "finishedAt": "2026-12-01T03:28:02.3799052Z",
+  "elapsedMs": 826472,
+  "sourceCommit": "42ed21986888e2bacb8f01b758855473cceb51ca",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46566333494",
   "workflowSteps": {
-    "dependencies": "success",
-    "payload": "success",
-    "installedSmoke": "failure",
-    "nsis": "success",
-    "catalog": "success",
-    "videoTools": "success",
-    "installer": "success",
     "buildNode": "success",
+    "installedSmoke": "failure",
+    "dependencies": "success",
+    "applicationBuild": "success",
+    "catalog": "success",
+    "nsis": "success",
+    "videoTools": "success",
+    "payload": "success",
     "tests": "success",
-    "applicationBuild": "success"
+    "installer": "success"
   },
   "testResults": {
-    "skipped": 9,
-    "total": 901,
-    "failed": 0,
     "passed": 892,
-    "failures": []
+    "failures": [],
+    "total": 901,
+    "skipped": 9,
+    "failed": 0
   },
   "installerPublished": false
 }

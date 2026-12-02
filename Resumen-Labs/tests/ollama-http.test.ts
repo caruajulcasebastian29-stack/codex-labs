@@ -70,6 +70,14 @@ describe('bounded native local Ollama transport',()=>{
   expect(error.message).not.toContain('secret');expect(error.cause.message).not.toContain('secret');
  });
 
+ it('recognizes the local repeat-limit HTTP 500 without treating other 500s as recoverable',async()=>{
+  const {client}=await fixture((_req,res)=>{
+   res.writeHead(500,{'Content-Type':'application/json'});
+   res.end(JSON.stringify({error:'prediction aborted, token repeat limit reached'}));
+  });
+  await expect(client('chat',{})).rejects.toMatchObject({code:'OLLAMA_TOKEN_REPEAT'});
+ });
+
  it('rejects redirects without contacting their destination',async()=>{
   let destinationHits=0;const destination=await fixture((_req,res)=>{destinationHits++;res.end('{}');});
   const target=(destination.server.address() as AddressInfo).port;

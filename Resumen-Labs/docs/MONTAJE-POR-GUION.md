@@ -1,4 +1,4 @@
-# Montaje por guion · 0.11.2
+# Montaje por guion · 0.11.3
 
 Escribe primero lo que contará la narración. Un solo personaje narra todos los bloques. Ejemplo de formato (adáptalo a hechos reales de tu película):
 

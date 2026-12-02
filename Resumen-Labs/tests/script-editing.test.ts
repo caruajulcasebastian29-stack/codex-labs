@@ -1,3 +1,4 @@
+import {InvalidModelAnswerError} from '../server/src/story';
 import {it,expect,afterEach,vi} from 'vitest';
 import {mkdtemp,mkdir,writeFile,readFile,rm,stat} from 'node:fs/promises';import path from 'node:path';import os from 'node:os';
 import {ScriptEditing} from '../server/src/script-editing';import {Cuts} from '../server/src/cuts';import {EditingScriptInput,parseEditingText} from '../shared/src/script-editing';
@@ -7,11 +8,11 @@ const vector=(i:number)=>Array.from({length:768},(_,n)=>Number(n===i));
 async function fixture(){const dir=await mkdtemp(path.join(os.tmpdir(),'script-editing-'));dirs.push(dir);await mkdir(path.join(dir,'p'));const media=path.join(dir,'movie.mp4');await command('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=c=red:s=160x90:r=30:d=4','-f','lavfi','-i','color=c=blue:s=160x90:r=30:d=4','-f','lavfi','-i','sine=frequency=900:duration=8','-filter_complex','[0:v][1:v]concat=n=2:v=1:a=0[v]','-map','[v]','-map','2:a','-c:v','libx264','-preset','ultrafast','-c:a','aac','-shortest',media],new AbortController().signal);
  const a={schemaVersion:1,projectId:'p',createdAt:'today',options:{dialogue:false,audioIndex:null,language:'es',threshold:.3},shots:[{id:'red',start:0,end:4},{id:'blue',start:4,end:8}],transcript:[],dialogueStatus:'skipped'};
  const engine={settings:async()=>({ffmpegPath:'ffmpeg',ffprobePath:'ffprobe'})} as any,projects={folder:()=>path.join(dir,'p'),media:async()=>media,get:async()=>({id:'p',duration:8,audioTracks:[{index:1}]})} as any,analysis={state:async()=>({job:{status:'completed'},result:a})} as any;
- let embeds=0,checks:number[]=[],closed=false,fail=false,rejectAll=false,signatures=0,syntheses=0,failVoice=false;const spoken:{voice:string;text:string}[]=[];let workerImage=0;
+ let embeds=0,checks:number[]=[],closed=false,fail=false,rejectAll=false,signatures=0,syntheses=0,failVoice=false;const spoken:{voice:string;text:string}[]=[];let workerImage=0,repeatFailure=false;
  const retrievalFactory=():RetrievalModel=>({start:async()=>{workerImage=0;closed=false;},images:async rgb=>{expect(rgb).toHaveLength(3);embeds++;return vector(Buffer.from(rgb[0],'base64')[2]>Buffer.from(rgb[0],'base64')[0]?1:0);},text:async()=>vector(0),close:()=>{closed=true;}});
- const visual:SemanticModel={models:async()=>['local'],assertReady:async()=>{expect(closed).toBe(true);},describe:async()=>{throw Error('No full-movie caption pass');},match:async()=>{throw Error('No textual selector');},verify:async(_m,_text,window)=>{SceneSampleInputSchema.parse(window);checks.push(window.start);if(fail&&window.start===4)throw Error('Interrupción real de prueba');return {matches:!rejectAll&&!_text.includes('imposible')&&(_text.includes('roja')?window.start<4:window.start>=4),kind:'story',reason:window.start>=4?'Se ve la escena azul.':'La escena roja no muestra la idea.'};}};
+ const visual:SemanticModel={models:async()=>['local'],assertReady:async()=>{expect(closed).toBe(true);},describe:async()=>{throw Error('No full-movie caption pass');},match:async()=>{throw Error('No textual selector');},verify:async(_m,_text,window)=>{SceneSampleInputSchema.parse(window);checks.push(window.start);if(repeatFailure&&_text.includes('repite'))throw new InvalidModelAnswerError('lectura incompleta');if(fail&&window.start===4)throw Error('Interrupción real de prueba');return {matches:!rejectAll&&!_text.includes('imposible')&&(_text.includes('roja')?window.start<4:window.start>=4),kind:'story',reason:window.start>=4?'Se ve la escena azul.':'La escena roja no muestra la idea.'};}};
  const voice:VoiceProvider={ready:async()=>true,list:async()=>[{id:'test~0',name:'Test',modelPath:'test',speaker:0,language:'es'}],signature:async()=>{signatures++;return 'voice-sha';},synthesize:async(_v,text,_speed,file,signal)=>{syntheses++;if(failVoice)throw Error('Voice failed before publication');spoken.push({voice:_v.id,text});await command('ffmpeg',['-v','error','-y','-f','lavfi','-i','sine=frequency=440:duration=2','-c:a','pcm_s16le',file],signal);}};
- const cuts=new Cuts(engine,projects,analysis),create=()=>new ScriptEditing(engine,projects,analysis,cuts,retrievalFactory,visual,voice);return {dir,editing:create(),create,cuts,a,counts:()=>({embeds,checks:[...checks],signatures,syntheses,spoken:[...spoken]}),fail:()=>{fail=true;},recover:()=>{fail=false;},reject:()=>{rejectAll=true;},breakVoice:()=>{failVoice=true;}};
+ const cuts=new Cuts(engine,projects,analysis),create=()=>new ScriptEditing(engine,projects,analysis,cuts,retrievalFactory,visual,voice);return {dir,editing:create(),create,cuts,a,counts:()=>({embeds,checks:[...checks],signatures,syntheses,spoken:[...spoken]}),fail:()=>{fail=true;},recover:()=>{fail=false;},reject:()=>{rejectAll=true;},breakVoice:()=>{failVoice=true;},setRepeatFailure:(value:boolean)=>{repeatFailure=value;}};
 }
 async function finish(editing:ScriptEditing){for(let i=0;i<800;i++){const s=await editing.state('p');if(s.job.status!=='running')return s;await new Promise(r=>setTimeout(r,20));}throw Error('Job timeout');}
 async function save(f:Awaited<ReturnType<typeof fixture>>){const units=parseEditingText('MAX: La escena azul aparece.');return (await f.editing.save('p',{text:units.map(u=>u.text).join('\n\n'),units})).script!;}
@@ -54,4 +55,25 @@ it('lets a verified chapter render and narrate while another block stays pending
  const changed=await f.editing.state('p');
  expect(changed.narration).toBeNull();
  expect(changed.combined).toBeNull();
+},30000);
+
+it('continues after unreadable candidates and tries only those candidates again on resume',async()=>{
+ const f=await fixture();
+ const units=parseEditingText('La descripción se repite.\n\nLa escena roja aparece.');
+ const {script}=await f.editing.save('p',{text:units.map(unit=>unit.text).join('\n\n'),units});
+ const input={revision:script!.revision,model:'local',extend:false,start:0,end:8};
+ f.setRepeatFailure(true);
+ await f.editing.search('p',input);
+ const first=await finish(f.editing);
+ expect(first.job.status).toBe('completed');
+ expect(first.result!.pending).toMatchObject([{unitId:'unit-1',exhausted:false}]);
+ expect(first.result!.matches.map(match=>match.unitId)).toEqual(['unit-2']);
+ const checked=f.counts().checks.length;
+ f.setRepeatFailure(false);
+ const reopened=f.create();
+ await reopened.search('p',input);
+ const resumed=await finish(reopened);
+ expect(resumed.result?.pending).toEqual([]);
+ expect(resumed.result?.matches.map(match=>match.unitId).sort()).toEqual(['unit-1','unit-2']);
+ expect(f.counts().checks.slice(checked)).toEqual([4]);
 },30000);

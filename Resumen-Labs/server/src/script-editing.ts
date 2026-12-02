@@ -6,7 +6,7 @@ import {EditingScriptInput,type EditingChapter,type EditingScript,type EditingUn
 import {replaceFile} from './atomic-files';
 import {ProjectError,type Projects} from './projects';
 import type {Engine} from './engine';import type {Analysis} from './analysis';
-import {hashRenderFile,sourceSignature} from './render-cache';import {fingerprint} from './story';
+import {hashRenderFile,sourceSignature} from './render-cache';import {fingerprint,InvalidModelAnswerError} from './story';
 import {studyWindows,frameTimes} from './scene-search';
 import {LocalScriptRetrieval,rankVisualVectors,InvalidRetrievalQueryError,type RetrievalModel} from './script-retrieval';
 import {RETRIEVAL_RECIPE,RETRIEVAL_ARTIFACTS} from './retrieval-artifacts';import {searchFrame} from './retrieval-frames';import {extractSceneFrame} from './frame-extraction';
@@ -49,11 +49,25 @@ export class ScriptEditing{
   const old=await this.read<SearchResult>(id,'editing-matches.json');const same=old&&old.start===input.start&&old.end===input.end&&old.source===source.key&&old.model===input.model&&old.modelIdentity===modelIdentity&&old.policy===EVIDENCE_POLICY;
   const result:SearchResult=same?{...old!,scriptRevision:script.revision,matches:old!.matches.filter(m=>script.units.some(u=>u.id===m.unitId&&u.visualQuery===m.query&&digest(u.text)===m.textHash)),revision:randomUUID(),reviewed:false,pending:[]}:{revision:randomUUID(),scriptRevision:script.revision,source:source.key,model:input.model,modelIdentity,policy:EVIDENCE_POLICY,start:input.start,end:input.end,matches:[],pending:[],checked:{},reviewed:false};
   for(const [i,unit] of script.units.entries()){signal.throwIfAborted();if(result.matches.some(m=>m.unitId===unit.id))continue;const query=queries.get(unit.id)!;if(!query.vector){result.pending.push({unitId:unit.id,reason:query.error??'Búsqueda no válida.',exhausted:true});await this.write(id,'editing-matches.json',result);continue;}const vector=query.vector;
-   const unitKey=digest({unit:unit.id,text:unit.text,query:unit.visualQuery});const previousLimit=result.limits?.[unitKey]??8;const limit=input.extend?Math.min(64,previousLimit+8):previousLimit;(result.limits??={})[unitKey]=limit;const ranked=rankVisualVectors(vector,rows).slice(0,limit),used=new Set(result.matches.filter(m=>m.unitId!==unit.id).map(m=>m.windowId)),unused=ranked.filter(c=>!used.has(c.id));const candidates=[...unused.slice(0,3),...ranked.filter(c=>used.has(c.id)),...unused.slice(3)];const checked=new Set(result.checked[unitKey]??[]);let found=false,last='Ninguna de las escenas candidatas confirmó esta idea visual. Revisa la búsqueda; no se añadió un corte de relleno.';
+   const unitKey=digest({unit:unit.id,text:unit.text,query:unit.visualQuery});const previousLimit=result.limits?.[unitKey]??8;const limit=input.extend?Math.min(64,previousLimit+8):previousLimit;(result.limits??={})[unitKey]=limit;const ranked=rankVisualVectors(vector,rows).slice(0,limit),used=new Set(result.matches.filter(m=>m.unitId!==unit.id).map(m=>m.windowId)),unused=ranked.filter(c=>!used.has(c.id));const candidates=[...unused.slice(0,3),...ranked.filter(c=>used.has(c.id)),...unused.slice(3)];const checked=new Set(result.checked[unitKey]??[]);let found=false,unread=0,last='Ninguna de las escenas candidatas confirmó esta idea visual. Revisa la búsqueda; no se añadió un corte de relleno.';
    for(const [n,candidate] of candidates.entries()){if(checked.has(candidate.id))continue;const window=windows.find(w=>w.id===candidate.id)!;await this.progress(active,50+Math.floor(i/script.units.length*48),`Guion ${i+1}/${script.units.length}: comprobando candidata ${n+1}/${candidates.length}.`,{unit:i+1,units:script.units.length,query:unit.visualQuery,candidate:n+1,candidates:candidates.length});const images=[];for(const [frame,time] of window.sampleTimes.entries()){const file=path.join(temp,'verify-'+frame+'.jpg');await extractSceneFrame(settings.ffmpegPath,media,window,time,file,signal);images.push((await readFile(file)).toString('base64'));}
-    const answer=await this.visual.verify(input.model,unit.visualQuery,{id:window.id,start:window.start,end:window.end,sampleTimes:window.sampleTimes,images},signal);signal.throwIfAborted();(result.checks??=[]).push({unitId:unit.id,query:unit.visualQuery,windowId:window.id,start:window.start,end:window.end,accepted:answer.matches&&answer.kind==='story',answer});if(result.checks.length>64)result.checks.shift();await this.current(id,script.revision,source.key);if(answer.matches&&answer.kind==='story'){result.matches.push({unitId:unit.id,textHash:digest(unit.text),query:unit.visualQuery,start:window.start,end:window.end,reason:answer.reason,windowId:window.id,verification:'model'});found=true;}else{checked.add(window.id);result.checked[unitKey]=[...checked];last=answer.reason;}await this.write(id,'editing-matches.json',result);if(found)break;
+    let answer:Awaited<ReturnType<SemanticModel['verify']>>;
+    try{answer=await this.visual.verify(input.model,unit.visualQuery,{id:window.id,start:window.start,end:window.end,sampleTimes:window.sampleTimes,images},signal);}
+    catch(error){
+     signal.throwIfAborted();
+     if(!(error instanceof InvalidModelAnswerError))throw error;
+     unread++;
+     continue;
+    }
+    signal.throwIfAborted();(result.checks??=[]).push({unitId:unit.id,query:unit.visualQuery,windowId:window.id,start:window.start,end:window.end,accepted:answer.matches&&answer.kind==='story',answer});if(result.checks.length>64)result.checks.shift();await this.current(id,script.revision,source.key);if(answer.matches&&answer.kind==='story'){result.matches.push({unitId:unit.id,textHash:digest(unit.text),query:unit.visualQuery,start:window.start,end:window.end,reason:answer.reason,windowId:window.id,verification:'model'});found=true;}else{checked.add(window.id);result.checked[unitKey]=[...checked];last=answer.reason;}await this.write(id,'editing-matches.json',result);if(found)break;
    }
-   if(!found)result.pending.push({unitId:unit.id,reason:last+(limit>=rows.length?' Ya se comprobaron todas las candidatas disponibles para esta indicación.':limit>=64?' Se alcanzó el límite de 64 candidatas; precisa la búsqueda.':''),exhausted:limit>=rows.length||limit>=64});await this.write(id,'editing-matches.json',result);
+   if(!found){
+    const exhausted=unread===0&&(limit>=rows.length||limit>=64);
+    const note=limit>=rows.length?' Ya se comprobaron todas las candidatas disponibles para esta indicación.':limit>=64?' Se alcanzó el límite de 64 candidatas; precisa la búsqueda.':'';
+    const reason=unread?`El modelo no pudo describir ${unread===1?'una escena candidata':unread+' escenas candidatas'}. Puedes retomar la búsqueda desde las comprobaciones guardadas.`:last+note;
+    result.pending.push({unitId:unit.id,reason,exhausted});
+   }
+   await this.write(id,'editing-matches.json',result);
   }
   await this.progress(active,100,result.pending.length?`${result.matches.length} bloques con imagen verificada; ${result.pending.length} pendientes. No se rellenan con otras escenas.`:'Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.');await this.terminal(active);
  }catch(e){await this.terminal(active,e);}finally{retriever.close();await rm(temp,{recursive:true,force:true,maxRetries:3,retryDelay:100}).catch(()=>{});}}

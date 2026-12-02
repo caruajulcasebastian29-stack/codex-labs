@@ -76,7 +76,15 @@ function createClient(port:number){
       // {"error":"..."}. Read at most 4 KiB for two seconds and keep only that
       // field; raw bodies (prompts or model output) never enter the message.
       const errorChunks:Buffer[]=[];let errorBytes=0;
-      const reportFailure=()=>{clearTimeout(bodyTimer);const detail=engineDiagnostic(Buffer.concat(errorChunks,errorBytes));fail(new OllamaHttpError(`El motor local no pudo responder (HTTP ${status}${detail?': '+detail:''}). Comprueba sus componentes y la memoria disponible.`,`OLLAMA_HTTP_${status}`));};
+      const reportFailure=()=>{
+       clearTimeout(bodyTimer);
+       const detail=engineDiagnostic(Buffer.concat(errorChunks,errorBytes));
+       if(status===500&&/prediction aborted, token repeat limit reached/i.test(detail)){
+        fail(new OllamaHttpError('El modelo local detuvo una respuesta que repetía texto.', 'OLLAMA_TOKEN_REPEAT'));
+        return;
+       }
+       fail(new OllamaHttpError(`El motor local no pudo responder (HTTP ${status}${detail?': '+detail:''}). Comprueba sus componentes y la memoria disponible.`,`OLLAMA_HTTP_${status}`));
+      };
       const bodyTimer=setTimeout(reportFailure,2000);bodyTimer.unref();
       response.on('data',(chunk:Buffer)=>{if(settled||errorBytes>=4096)return;const part=chunk.subarray(0,4096-errorBytes);errorChunks.push(part);errorBytes+=part.length;});
       response.once('end',reportFailure);

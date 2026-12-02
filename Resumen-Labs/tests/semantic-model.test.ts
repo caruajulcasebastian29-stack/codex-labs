@@ -1,6 +1,6 @@
 import {expect,it,vi} from 'vitest';
 import {OllamaSemanticModel,type SceneDescription,type SceneSampleInput} from '../server/src/semantic-model';
-import type {ollamaJson} from '../server/src/ollama-http';
+import {OllamaHttpError,type ollamaJson} from '../server/src/ollama-http';
 
 const signal=()=>new AbortController().signal;
 const windows=():SceneSampleInput[]=>[
@@ -233,6 +233,29 @@ it('recovers a rejected strip by observing every original frame independently, p
  expect(frames).toBe(3);expect(result[0]).toMatchObject({id:'door',kind:'story',visibleText:'SALIDA'});for(const text of ['0.50 s: Una puerta cerrada.','2.00 s: Una mano','3.50 s: La puerta abierta.'])expect(result[0].description).toContain(text);
  expect(result[0].uncertainties).toContain('No se identifica a la persona.');expect(result[0].uncertainties.some(u=>u.includes('requieren comprobación adicional'))).toBe(true);expect(progress.filter(p=>p.frame).map(p=>p.frame.number)).toEqual([1,2,3]);
 });
+it('tries individual frames after a repeat-limit error and retries the affected frame',async()=>{
+ const input=windows()[0],reads:string[]=[];
+ let frameRetry=false;
+ const request=vi.fn(async(endpoint,body)=>{
+  if(endpoint==='show')return {capabilities:['vision']};
+  const single=body.messages[1].content.includes('Describe SOLO');
+  if(!single){
+   reads.push('strip');
+   throw new OllamaHttpError('repeat limit','OLLAMA_TOKEN_REPEAT');
+  }
+  const image=body.messages[1].images[0];
+  reads.push(image);
+  if(image===input.images[1]&&!frameRetry){
+   frameRetry=true;
+   throw new OllamaHttpError('repeat limit','OLLAMA_TOKEN_REPEAT');
+  }
+  return {done:true,message:{content:JSON.stringify({windows:[{id:input.id,kind:'story',description:'Se ve una puerta.',visibleText:'',uncertainties:[]}]})}};
+ });
+ const [observation]=await new OllamaSemanticModel(request).describe('local',[input],signal());
+ expect(observation.kind).toBe('story');
+ expect(reads).toEqual(['strip',input.images[0],input.images[1],input.images[1],input.images[2]]);
+});
+
 it('keeps a mixed credits/story fallback unclear and never converts a transport failure into a caption',async()=>{
  const row=windows()[0];let i=0;const req=vi.fn(async(...args:any[])=>{
   if(args[0]==='show')return {capabilities:['vision']};if(!args[1].messages[1].content.includes('Describe SOLO'))return {done:false};

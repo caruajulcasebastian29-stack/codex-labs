@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {validateTrailerPhrases,type TrailerBeat} from './trailer';
 import {VisualEvidence} from './visual-evidence';
-import {ollamaJson} from './ollama-http';
+import {ollamaJson,OllamaHttpError} from './ollama-http';
 import {InvalidModelAnswerError} from './story';
 import {SpanishSyntax,type SyntaxParser} from './spanish-syntax';
 import {VisualEntailment,type EvidenceVerifier,type EvidenceScore} from './visual-entailment';
@@ -103,11 +103,18 @@ export class OllamaSemanticModel implements SemanticModel {
   for(const [index,budget] of budgets.entries()){
    signal.throwIfAborted();await onAttempt?.(index+1,budgets.length);signal.throwIfAborted();
    const retry=index?`\nCORRECCIÓN DE FORMATO: ${reason} ${images.length?'Vuelve a examinar la misma evidencia y devuelve un JSON completo. No repitas oraciones ni copies respuestas anteriores. Conserva los identificadores y todos los campos. Describe los hechos principales con oraciones completas, sin inventar ni omitir las incertidumbres.':'Vuelve a examinar los datos recibidos y devuelve exactamente el objeto JSON del esquema, sin campos adicionales ni identificadores nuevos.'} ${limits}`:'';
-   const result=await this.request('chat',{
+   let result;
+   try{result=await this.request('chat',{
    model:name,stream:false,keep_alive:'5m',format:z.toJSONSchema(schema),
    messages:[{role:'system',content:policy},{role:'user',content:content+retry,...(images.length?{images}:{})}],
    options:{temperature:0,num_ctx:mode==='frame'?4096:mode==='selector'?8192:index?(images.length?12288:16384):(images.length?4096:8192),num_predict:budget},
-  },signal,mode==='selector'?180000:900000);
+  },signal,mode==='selector'?180000:900000);}catch(error){
+    signal.throwIfAborted();
+    if(!(error instanceof OllamaHttpError)||error.code!=='OLLAMA_TOKEN_REPEAT')throw error;
+    reason='El modelo repitió texto. Describe solo los hechos visibles con frases breves y distintas.';
+    if(images.length&&mode==='default')throw new InvalidModelAnswerError(reason);
+    continue;
+   }
    signal.throwIfAborted();
    if(result.done!==true||result.done_reason==='length'||typeof result.message?.content!=='string'){reason='La respuesta anterior quedó incompleta o alcanzó su límite de salida.';continue;}
    let value:unknown;try{value=JSON.parse(result.message.content);}catch{reason='La respuesta anterior no devolvió un JSON completo.';continue;}

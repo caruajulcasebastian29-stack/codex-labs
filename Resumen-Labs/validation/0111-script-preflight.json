@@ -1,0 +1,35 @@
+{
+  "version": "0.11.1",
+  "failedWindowsRuns": [
+    46579644857,
+    46585281517,
+    46782975234
+  ],
+  "reproducedWindowsRun": 46782975234,
+  "visualEvidence": "Exact Qwen descriptions and all uncertainties replayed from the recorded Windows run, without new Qwen inference.",
+  "fixtureQuery": "personas en un ambiente interior",
+  "expectedSceneVerifiedByRealNli": true,
+  "unrelatedSceneVerifiedByRealNli": false,
+  "realComponents": [
+    "SigLIP",
+    "MiniLM",
+    "Piper",
+    "FFmpeg"
+  ],
+  "testsPassed": 66,
+  "flow": {
+    "scriptFirstVerified": true,
+    "silentCutsVerified": true,
+    "scriptOrderVerified": true,
+    "narrationVerified": true,
+    "combinedVerified": true,
+    "staleScriptRejected": true
+  },
+  "pixelMse": [
+    0.35257523148148145,
+    0.45298032407407407
+  ],
+  "voice": "es_ES-davefx-medium~0",
+  "narrationSeconds": 4.265104,
+  "windowsInstallerVerified": false
+}

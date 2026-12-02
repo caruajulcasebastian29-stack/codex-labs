@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-12-02T01:01:43.9958545Z",
-  "success": false,
-  "windowsExecutionVerified": false,
+  "startedAt": "2026-12-02T01:51:32.2042576Z",
+  "success": true,
+  "windowsExecutionVerified": true,
   "freshWindowsPrerequisitesVerified": false,
   "pythonPackagesVerified": false,
   "componentsPreparedVerified": false,
@@ -11,12 +11,12 @@
   "realDialogueCitationsVerified": false,
   "voiceSynthesisVerified": false,
   "referenceStagesVerified": false,
-  "realWebUpdateVerified": false,
-  "updateRollbackVerified": false,
+  "realWebUpdateVerified": true,
+  "updateRollbackVerified": true,
   "webProtocolRegistrationVerified": true,
-  "customPowerShellModulePathVerified": false,
-  "backgroundInstallerShutdownVerified": false,
-  "unrelatedProcessIsolationVerified": false,
+  "customPowerShellModulePathVerified": true,
+  "backgroundInstallerShutdownVerified": true,
+  "unrelatedProcessIsolationVerified": true,
   "desktopInteractionVerified": false,
   "realModelsVerified": false,
   "narrativeQualityVerified": false,
@@ -25,12 +25,12 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 183
+      "elapsedMs": 182
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 10943
+      "elapsedMs": 11542
     },
     {
       "name": "Installed payload and private video runtimes",
@@ -45,141 +45,171 @@
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 67
+      "elapsedMs": 142
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 4091
+      "elapsedMs": 4154
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 103
+      "elapsedMs": 105
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 203
+      "elapsedMs": 184
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 43
+      "elapsedMs": 41
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 53828
+      "elapsedMs": 54526
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 145
+      "elapsedMs": 203
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 197176
+      "elapsedMs": 476651
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
-      "status": "failed",
-      "elapsedMs": 216394
+      "status": "passed",
+      "elapsedMs": 224343
+    },
+    {
+      "name": "Application-only update and failed-start rollback on real Windows",
+      "status": "passed",
+      "elapsedMs": 30163
+    },
+    {
+      "name": "Second start reuses the existing application instance",
+      "status": "passed",
+      "elapsedMs": 581
+    },
+    {
+      "name": "Launcher stops its owned engine through private authorization",
+      "status": "passed",
+      "elapsedMs": 678
+    },
+    {
+      "name": "Installer closes its hidden launcher while preserving unrelated processes and project data",
+      "status": "passed",
+      "elapsedMs": 21654
+    },
+    {
+      "name": "Repeat installation keeps project material intact",
+      "status": "passed",
+      "elapsedMs": 6678
+    },
+    {
+      "name": "Uninstall removes application files and shortcuts while keeping projects",
+      "status": "passed",
+      "elapsedMs": 1337
     }
   ],
-  "installerBytes": 3941585,
-  "installerSha256": "fe68b283069ba873dbd3e20909dcf90968b8830ed87e8e3acf7cfb7ffa573b34",
+  "installerBytes": 3941525,
+  "installerSha256": "8a6b05c151922fd906304bf54a9110bd9768c66d372c38f211f435a36c0115b1",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
-    "installedThisRun": false,
+    "minimumVersion": "14.44.35211.0",
     "detectedVersion": "14.52.37029.0",
-    "minimumVersion": "14.44.35211.0"
+    "installedThisRun": false
   },
   "installedApplicationVersion": "0.11.1",
   "videoToolVersions": {
-    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
-    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers"
+    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers"
   },
   "preparationComponents": [
     {
-      "id": "python",
-      "ready": false
+      "ready": false,
+      "id": "python"
     },
     {
-      "id": "whisper",
-      "ready": false
+      "ready": false,
+      "id": "whisper"
     },
     {
-      "id": "voice",
-      "ready": false
+      "ready": false,
+      "id": "voice"
     },
     {
-      "id": "ollama",
-      "ready": false
+      "ready": false,
+      "id": "ollama"
     },
     {
-      "id": "story-model",
-      "ready": false
+      "ready": false,
+      "id": "story-model"
     },
     {
-      "id": "writer-model",
-      "ready": false
+      "ready": false,
+      "id": "writer-model"
     },
     {
-      "id": "vision-model",
-      "ready": false
+      "ready": false,
+      "id": "vision-model"
     },
     {
-      "id": "script-matcher",
-      "ready": false
+      "ready": false,
+      "id": "script-matcher"
     }
   ],
   "launcherRecovery": {
-    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
     "passedTests": 6,
-    "success": true
+    "success": true,
+    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed."
   },
   "diagnostics": [
     {
+      "status": "verified",
       "id": "video",
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
-      "status": "verified"
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K."
     },
     {
+      "status": "missing",
       "id": "transcription",
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
-      "status": "missing"
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador."
     },
     {
+      "status": "missing",
       "id": "story",
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
-      "status": "missing"
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles."
     },
     {
+      "status": "missing",
       "id": "vision",
-      "detail": "No se detectó un modelo visual local compatible.",
-      "status": "missing"
+      "detail": "No se detectó un modelo visual local compatible."
     },
     {
+      "status": "missing",
       "id": "voices",
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
-      "status": "missing"
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente."
     },
     {
+      "status": "detected",
       "id": "captions",
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
-      "status": "detected"
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación."
     }
   ],
   "productMode": "script-driven",
   "scriptDrivenInstalledApp": {
-    "success": false,
+    "success": true,
     "kind": "installed-script-driven-flow",
     "syntheticInput": true,
     "scope": "Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech and preliminary union. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.",
-    "phase": "search-script-images",
+    "phase": "completed",
     "referenceFrames": [
       {
         "filename": "authors-1.jpg",
@@ -197,21 +227,21 @@
         "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
       }
     ],
-    "elapsedMs": 215400,
-    "projectId": "309a404f-ae5b-4714-b6d5-96ead50b5daa",
+    "elapsedMs": 223211,
+    "projectId": "20374d44-2418-4c20-a44e-34da736624e6",
     "lastRequest": {
-      "route": "/api/projects/309a404f-ae5b-4714-b6d5-96ead50b5daa/script-editing",
+      "route": "/api/projects/20374d44-2418-4c20-a44e-34da736624e6/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
     "lastState": {
       "script": {
-        "text": "Varias personas están en una habitación.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "Hay personas en un ambiente interior.\n\nSe ve una máquina robótica de gran tamaño.",
         "units": [
           {
             "id": "unit-1",
-            "text": "Varias personas están en una habitación.",
-            "visualQuery": "personas en una habitación"
+            "text": "Hay personas en un ambiente interior.",
+            "visualQuery": "personas en un ambiente interior"
           },
           {
             "id": "unit-2",
@@ -219,19 +249,29 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
-        "createdAt": "2026-12-02T01:06:12.471Z"
+        "revision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "createdAt": "2026-12-02T02:00:42.224Z"
       },
       "result": {
-        "revision": "ca34dcc0-fa1e-49f0-9605-5a1026729e6a",
-        "scriptRevision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
-        "source": "bd05c0498ab0699f752534b4b58b2739f699621cf90ac4758b6430378b3f0378",
+        "revision": "aae2566b-5a74-447c-a9cd-003eafa321d9",
+        "scriptRevision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "source": "83943ae9bd753a92cfbe4c3383bcae3792606735c4e74322513c687fe79a578c",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
         "start": 4,
         "end": 11.966667,
         "matches": [
+          {
+            "unitId": "unit-1",
+            "textHash": "b7faa01fc69c721aa2a0d310437082f19e051b620b4d1604028fd6bf14e68d35",
+            "query": "personas en un ambiente interior",
+            "start": 4,
+            "end": 8,
+            "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+            "windowId": "shot-2:window-1",
+            "verification": "model"
+          },
           {
             "unitId": "unit-2",
             "textHash": "5f33d0322451d3ae251a0b9d849686375d1404a99858c5ed70313c6004c9a998",
@@ -243,107 +283,54 @@
             "verification": "model"
           }
         ],
-        "pending": [
-          {
-            "unitId": "unit-1",
-            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
-            "exhausted": true
-          }
-        ],
-        "checked": {
-          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": [
-            "shot-2:window-1",
-            "shot-3:window-1"
-          ]
-        },
-        "reviewed": false,
+        "pending": [],
+        "checked": {},
+        "reviewed": true,
         "limits": {
-          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": 8,
+          "c56c54ae54d9ad30d14b0ef73cc5e9772ef8491a5198df2a08e507af6dfc92ef": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
         },
         "checks": [
           {
             "unitId": "unit-1",
-            "query": "personas en una habitación",
+            "query": "personas en un ambiente interior",
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
-            "accepted": false,
+            "accepted": true,
             "answer": {
-              "matches": false,
+              "matches": true,
               "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+              "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
               "evidence": {
-                "supported": false,
-                "tokens": 133,
-                "entailment": 0.3635715842247009,
-                "neutral": 0.08217873424291611,
-                "contradiction": 0.5542497038841248,
+                "supported": true,
+                "tokens": 134,
+                "entailment": 0.7855389714241028,
+                "neutral": 0.1268160045146942,
+                "contradiction": 0.08764500916004181,
                 "context": {
-                  "entailment": 0.3635715842247009,
-                  "neutral": 0.08217873424291611,
-                  "contradiction": 0.5542497038841248
+                  "entailment": 0.7855389714241028,
+                  "neutral": 0.1268160045146942,
+                  "contradiction": 0.08764500916004181
                 },
                 "rawContext": {
-                  "entailment": 0.6910019516944885,
-                  "neutral": 0.02114104852080345,
-                  "contradiction": 0.2878569960594177
+                  "entailment": 0.9894315004348755,
+                  "neutral": 0.005285580176860094,
+                  "contradiction": 0.005282898899167776
                 },
                 "raw": {
-                  "entailment": 0.6910019516944885,
-                  "neutral": 0.02114104852080345,
-                  "contradiction": 0.2878569960594177
+                  "entailment": 0.9894315004348755,
+                  "neutral": 0.005285580176860094,
+                  "contradiction": 0.005282898899167776
                 },
                 "contradicted": false,
-                "relationConflict": false
+                "relationConflict": false,
+                "source": "full"
               },
               "observation": {
                 "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
                 "uncertainties": [
                   "No hay texto visible en el fotograma."
-                ]
-              }
-            }
-          },
-          {
-            "unitId": "unit-1",
-            "query": "personas en una habitación",
-            "windowId": "shot-3:window-1",
-            "start": 8,
-            "end": 11.966667,
-            "accepted": false,
-            "answer": {
-              "matches": false,
-              "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-              "evidence": {
-                "supported": false,
-                "tokens": 117,
-                "entailment": 0.16145586967468262,
-                "neutral": 0.17316074669361115,
-                "contradiction": 0.6653833985328674,
-                "context": {
-                  "entailment": 0.16145586967468262,
-                  "neutral": 0.17316074669361115,
-                  "contradiction": 0.6653833985328674
-                },
-                "rawContext": {
-                  "entailment": 0.4518507719039917,
-                  "neutral": 0.1184108778834343,
-                  "contradiction": 0.42973828315734863
-                },
-                "raw": {
-                  "entailment": 0.4518507719039917,
-                  "neutral": 0.1184108778834343,
-                  "contradiction": 0.42973828315734863
-                },
-                "contradicted": false,
-                "relationConflict": false
-              },
-              "observation": {
-                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-                "uncertainties": [
-                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
                 ]
               }
             }
@@ -394,15 +381,33 @@
           }
         ]
       },
-      "narration": null,
-      "combined": null,
+      "narration": {
+        "revision": "c84569f8-9bde-4334-b849-2bb4b9932cd5",
+        "scriptRevision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "seconds": 4.265104,
+        "options": {
+          "revision": "6adb42d2-a0be-434a-a625-05502d731682",
+          "voice": "es_ES-davefx-medium~0",
+          "speed": 1
+        },
+        "file": "editing-voice-cache\\narration-f98b4050-e1ed-4fdb-8f25-fa86b06e660d.wav",
+        "sha256": "26333039ecdb4a9dd823d4fd173207a6ab9e376f972b17ac3f160ad1429ea346"
+      },
+      "combined": {
+        "revision": "dcda3ed2-deaa-4f53-9941-6b7ab586404f",
+        "scriptRevision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "file": "editing-final-ee89e129-a16c-4ed4-be73-459519321178.mp4",
+        "cutRevision": "9635c851-0301-451a-97b6-0f796342ca75",
+        "voiceRevision": "c84569f8-9bde-4334-b849-2bb4b9932cd5",
+        "scope": "Unión preliminar sin sincronización fina. Se conserva todo el audio y todos los cortes; el tramo corto se rellena con silencio o último fotograma."
+      },
       "stale": false,
       "job": {
         "status": "completed",
         "progress": 100,
-        "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
-        "startedAt": "2026-12-02T01:06:14.102Z",
-        "operationStartedAt": "2026-12-02T01:09:46.285Z"
+        "message": "Montaje preliminar listo. La segunda app ajustará la sincronización fina.",
+        "startedAt": "2026-12-02T02:04:22.784Z",
+        "operationStartedAt": "2026-12-02T02:04:23.722Z"
       }
     },
     "analysis": {
@@ -440,12 +445,12 @@
     },
     "matchDiagnostics": {
       "script": {
-        "text": "Varias personas están en una habitación.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "Hay personas en un ambiente interior.\n\nSe ve una máquina robótica de gran tamaño.",
         "units": [
           {
             "id": "unit-1",
-            "text": "Varias personas están en una habitación.",
-            "visualQuery": "personas en una habitación"
+            "text": "Hay personas en un ambiente interior.",
+            "visualQuery": "personas en un ambiente interior"
           },
           {
             "id": "unit-2",
@@ -453,19 +458,29 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
-        "createdAt": "2026-12-02T01:06:12.471Z"
+        "revision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "createdAt": "2026-12-02T02:00:42.224Z"
       },
       "result": {
-        "revision": "ca34dcc0-fa1e-49f0-9605-5a1026729e6a",
-        "scriptRevision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
-        "source": "bd05c0498ab0699f752534b4b58b2739f699621cf90ac4758b6430378b3f0378",
+        "revision": "aae2566b-5a74-447c-a9cd-003eafa321d9",
+        "scriptRevision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "source": "83943ae9bd753a92cfbe4c3383bcae3792606735c4e74322513c687fe79a578c",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
         "start": 4,
         "end": 11.966667,
         "matches": [
+          {
+            "unitId": "unit-1",
+            "textHash": "b7faa01fc69c721aa2a0d310437082f19e051b620b4d1604028fd6bf14e68d35",
+            "query": "personas en un ambiente interior",
+            "start": 4,
+            "end": 8,
+            "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+            "windowId": "shot-2:window-1",
+            "verification": "model"
+          },
           {
             "unitId": "unit-2",
             "textHash": "5f33d0322451d3ae251a0b9d849686375d1404a99858c5ed70313c6004c9a998",
@@ -477,107 +492,54 @@
             "verification": "model"
           }
         ],
-        "pending": [
-          {
-            "unitId": "unit-1",
-            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
-            "exhausted": true
-          }
-        ],
-        "checked": {
-          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": [
-            "shot-2:window-1",
-            "shot-3:window-1"
-          ]
-        },
+        "pending": [],
+        "checked": {},
         "reviewed": false,
         "limits": {
-          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": 8,
+          "c56c54ae54d9ad30d14b0ef73cc5e9772ef8491a5198df2a08e507af6dfc92ef": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
         },
         "checks": [
           {
             "unitId": "unit-1",
-            "query": "personas en una habitación",
+            "query": "personas en un ambiente interior",
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
-            "accepted": false,
+            "accepted": true,
             "answer": {
-              "matches": false,
+              "matches": true,
               "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+              "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
               "evidence": {
-                "supported": false,
-                "tokens": 133,
-                "entailment": 0.3635715842247009,
-                "neutral": 0.08217873424291611,
-                "contradiction": 0.5542497038841248,
+                "supported": true,
+                "tokens": 134,
+                "entailment": 0.7855389714241028,
+                "neutral": 0.1268160045146942,
+                "contradiction": 0.08764500916004181,
                 "context": {
-                  "entailment": 0.3635715842247009,
-                  "neutral": 0.08217873424291611,
-                  "contradiction": 0.5542497038841248
+                  "entailment": 0.7855389714241028,
+                  "neutral": 0.1268160045146942,
+                  "contradiction": 0.08764500916004181
                 },
                 "rawContext": {
-                  "entailment": 0.6910019516944885,
-                  "neutral": 0.02114104852080345,
-                  "contradiction": 0.2878569960594177
+                  "entailment": 0.9894315004348755,
+                  "neutral": 0.005285580176860094,
+                  "contradiction": 0.005282898899167776
                 },
                 "raw": {
-                  "entailment": 0.6910019516944885,
-                  "neutral": 0.02114104852080345,
-                  "contradiction": 0.2878569960594177
+                  "entailment": 0.9894315004348755,
+                  "neutral": 0.005285580176860094,
+                  "contradiction": 0.005282898899167776
                 },
                 "contradicted": false,
-                "relationConflict": false
+                "relationConflict": false,
+                "source": "full"
               },
               "observation": {
                 "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
                 "uncertainties": [
                   "No hay texto visible en el fotograma."
-                ]
-              }
-            }
-          },
-          {
-            "unitId": "unit-1",
-            "query": "personas en una habitación",
-            "windowId": "shot-3:window-1",
-            "start": 8,
-            "end": 11.966667,
-            "accepted": false,
-            "answer": {
-              "matches": false,
-              "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-              "evidence": {
-                "supported": false,
-                "tokens": 117,
-                "entailment": 0.16145586967468262,
-                "neutral": 0.17316074669361115,
-                "contradiction": 0.6653833985328674,
-                "context": {
-                  "entailment": 0.16145586967468262,
-                  "neutral": 0.17316074669361115,
-                  "contradiction": 0.6653833985328674
-                },
-                "rawContext": {
-                  "entailment": 0.4518507719039917,
-                  "neutral": 0.1184108778834343,
-                  "contradiction": 0.42973828315734863
-                },
-                "raw": {
-                  "entailment": 0.4518507719039917,
-                  "neutral": 0.1184108778834343,
-                  "contradiction": 0.42973828315734863
-                },
-                "contradicted": false,
-                "relationConflict": false
-              },
-              "observation": {
-                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-                "uncertainties": [
-                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
                 ]
               }
             }
@@ -634,44 +596,122 @@
       "job": {
         "status": "completed",
         "progress": 100,
-        "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
-        "startedAt": "2026-12-02T01:06:14.102Z",
-        "operationStartedAt": "2026-12-02T01:09:46.285Z"
+        "message": "Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.",
+        "startedAt": "2026-12-02T02:00:43.874Z",
+        "operationStartedAt": "2026-12-02T02:04:12.715Z"
       }
     },
-    "error": "The script has pending or missing visual matches."
+    "realRetrievalVerified": true,
+    "realVisualVerificationVerified": true,
+    "pixelMse": [
+      0.35257523148148145,
+      0.45298032407407407
+    ],
+    "silentCutsVerified": true,
+    "scriptOrderVerified": true,
+    "narration": {
+      "revision": "c84569f8-9bde-4334-b849-2bb4b9932cd5",
+      "scriptRevision": "6adb42d2-a0be-434a-a625-05502d731682",
+      "seconds": 4.265104,
+      "options": {
+        "revision": "6adb42d2-a0be-434a-a625-05502d731682",
+        "voice": "es_ES-davefx-medium~0",
+        "speed": 1
+      },
+      "file": "editing-voice-cache\\narration-f98b4050-e1ed-4fdb-8f25-fa86b06e660d.wav",
+      "sha256": "26333039ecdb4a9dd823d4fd173207a6ab9e376f972b17ac3f160ad1429ea346"
+    },
+    "narrationVerified": true,
+    "combinedVerified": true,
+    "combinedSha256": "30fa1faefbeab247b13bd0faa273b4c3b8eeedb7adb225a735cadfb613e20e0c",
+    "staleScriptRejected": true
   },
-  "failedStep": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
-  "error": "The installed script-first flow failed; its actual model diagnostics are retained.",
-  "installerState": {
-    "status": "success",
-    "percent": "100",
-    "message": "Instalación completada. Abre Resumen Labs para preparar los modelos locales desde sus botones.",
-    "detail": ""
+  "applicationUpdate": {
+    "success": true,
+    "realWebUpdateVerified": true,
+    "updateRollbackVerified": true,
+    "checks": [
+      {
+        "status": "passed",
+        "name": "Current application rejects the signed historical candidate without stopping its engine"
+      },
+      {
+        "status": "passed",
+        "name": "Updater-controlled startup errors exit without a modal dialog in tray mode"
+      },
+      {
+        "status": "passed",
+        "name": "Signed application-only update replaces app and restarts only its owned engine"
+      },
+      {
+        "status": "passed",
+        "name": "A signed but broken application restores the previous version and restarts it"
+      },
+      {
+        "status": "passed",
+        "name": "Application updates and rollback preserve projects, checkpoints, models and tools"
+      },
+      {
+        "status": "passed",
+        "name": "Current application remains unchanged after isolated update and rollback"
+      }
+    ],
+    "scope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
+    "currentVersionUpgradeVerified": false,
+    "currentApplicationPreserved": true,
+    "downgradeRejectedVerified": true,
+    "installedVersion": "0.11.1",
+    "baselineVersion": "0.8.0",
+    "isolatedHistoricalBaseline": true,
+    "updatedVersion": "0.8.1",
+    "rollbackVersion": "0.8.1",
+    "finishedAt": "2026-12-02T02:04:54.6448387Z",
+    "elapsedMs": 30010
   },
-  "engineError": "",
-  "finishedAt": "2026-12-02T01:09:55.3689830Z",
-  "elapsedMs": 483546,
-  "sourceCommit": "83757a1914074044fd3d7d9f37253a4109b0d4c7",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46782975234",
+  "updateValidationScope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
+  "currentVersionUpgradeVerified": false,
+  "backgroundInstallerShutdown": {
+    "customPort": true,
+    "customDataDirectory": true,
+    "unrelatedProcessesPreserved": 2,
+    "scope": "Actual silent installer closes an existing headless launcher and engine without a manual Stop request. A PowerShell command containing the launcher path and an unrelated Node process both remain alive. This does not certify interactive tray behaviour.",
+    "hiddenLauncher": true,
+    "projectAndModelFilesPreserved": 3
+  },
+  "finishedAt": "2026-12-02T02:05:39.4151389Z",
+  "elapsedMs": 833399,
+  "sourceCommit": "00b7116ecd44f0092b2d3d4cc534e74e77ffce3f",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46789727737",
   "workflowSteps": {
-    "installer": "success",
-    "installedSmoke": "failure",
-    "payload": "success",
-    "catalog": "success",
-    "videoTools": "success",
-    "tests": "success",
+    "dependencies": "success",
     "buildNode": "success",
+    "catalog": "success",
+    "installer": "success",
+    "videoTools": "success",
     "nsis": "success",
+    "tests": "success",
+    "installedSmoke": "success",
     "applicationBuild": "success",
-    "dependencies": "success"
+    "payload": "success"
   },
   "testResults": {
+    "failed": 0,
+    "skipped": 9,
     "passed": 892,
     "total": 901,
-    "failures": [],
-    "failed": 0,
-    "skipped": 9
+    "failures": []
   },
-  "installerPublished": false
+  "installerPublished": true,
+  "publishedInstaller": {
+    "sha256": "8a6b05c151922fd906304bf54a9110bd9768c66d372c38f211f435a36c0115b1",
+    "filename": "ResumenLabs-Instalar.exe",
+    "sourceCommit": "00b7116ecd44f0092b2d3d4cc534e74e77ffce3f"
+  },
+  "publishedPayload": {
+    "bytes": 3714152,
+    "sourceCommit": "00b7116ecd44f0092b2d3d4cc534e74e77ffce3f",
+    "sha256": "83209e2af8a2fbbab5fd23363fe4aa47a873c69473acae872eaa523f6cd9f0ef",
+    "filename": "ResumenLabs-payload.zip",
+    "version": "0.11.1"
+  }
 }

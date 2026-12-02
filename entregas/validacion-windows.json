@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-12-02T05:06:18.1173215Z",
-  "success": true,
-  "windowsExecutionVerified": true,
+  "startedAt": "2026-12-02T20:17:02.7746437Z",
+  "success": false,
+  "windowsExecutionVerified": false,
   "freshWindowsPrerequisitesVerified": false,
   "pythonPackagesVerified": false,
   "componentsPreparedVerified": false,
@@ -11,12 +11,12 @@
   "realDialogueCitationsVerified": false,
   "voiceSynthesisVerified": false,
   "referenceStagesVerified": false,
-  "realWebUpdateVerified": true,
-  "updateRollbackVerified": true,
+  "realWebUpdateVerified": false,
+  "updateRollbackVerified": false,
   "webProtocolRegistrationVerified": true,
-  "customPowerShellModulePathVerified": true,
-  "backgroundInstallerShutdownVerified": true,
-  "unrelatedProcessIsolationVerified": true,
+  "customPowerShellModulePathVerified": false,
+  "backgroundInstallerShutdownVerified": false,
+  "unrelatedProcessIsolationVerified": false,
   "desktopInteractionVerified": false,
   "realModelsVerified": false,
   "narrativeQualityVerified": false,
@@ -25,191 +25,161 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 196
+      "elapsedMs": 152
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 11970
+      "elapsedMs": 8170
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 80
+      "elapsedMs": 59
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 19
+      "elapsedMs": 15
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 71
+      "elapsedMs": 64
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 6653
+      "elapsedMs": 3742
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 764
+      "elapsedMs": 91
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 3414
+      "elapsedMs": 171
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 42
+      "elapsedMs": 35
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 56510
+      "elapsedMs": 52814
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 153
+      "elapsedMs": 112
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 669464
+      "elapsedMs": 122964
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
-      "status": "passed",
-      "elapsedMs": 230886
-    },
-    {
-      "name": "Application-only update and failed-start rollback on real Windows",
-      "status": "passed",
-      "elapsedMs": 29649
-    },
-    {
-      "name": "Second start reuses the existing application instance",
-      "status": "passed",
-      "elapsedMs": 602
-    },
-    {
-      "name": "Launcher stops its owned engine through private authorization",
-      "status": "passed",
-      "elapsedMs": 817
-    },
-    {
-      "name": "Installer closes its hidden launcher while preserving unrelated processes and project data",
-      "status": "passed",
-      "elapsedMs": 17540
-    },
-    {
-      "name": "Repeat installation keeps project material intact",
-      "status": "passed",
-      "elapsedMs": 6065
-    },
-    {
-      "name": "Uninstall removes application files and shortcuts while keeping projects",
-      "status": "passed",
-      "elapsedMs": 1329
+      "status": "failed",
+      "elapsedMs": 212004
     }
   ],
-  "installerBytes": 3942845,
-  "installerSha256": "86202cbca4037e8b17926a447e6016a385af77d90b518957a29bd8ba46c653c9",
+  "installerBytes": 3943744,
+  "installerSha256": "4bc1ccc28a241b04f2ec4e523121e60a04e0d5392f0f861814588608cb9c9b9c",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
+    "installedThisRun": false,
     "detectedVersion": "14.52.37029.0",
-    "minimumVersion": "14.44.35211.0",
-    "installedThisRun": false
+    "minimumVersion": "14.44.35211.0"
   },
-  "installedApplicationVersion": "0.11.2",
+  "installedApplicationVersion": "0.11.3",
   "videoToolVersions": {
     "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
     "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers"
   },
   "preparationComponents": [
     {
-      "ready": false,
-      "id": "python"
+      "id": "python",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "whisper"
+      "id": "whisper",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "voice"
+      "id": "voice",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "ollama"
+      "id": "ollama",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "story-model"
+      "id": "story-model",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "writer-model"
+      "id": "writer-model",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "vision-model"
+      "id": "vision-model",
+      "ready": false
     },
     {
-      "ready": false,
-      "id": "script-matcher"
+      "id": "script-matcher",
+      "ready": false
     }
   ],
   "launcherRecovery": {
-    "success": true,
     "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
+    "success": true,
     "passedTests": 6
   },
   "diagnostics": [
     {
       "status": "verified",
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
-      "id": "video"
+      "id": "video",
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K."
     },
     {
       "status": "missing",
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
-      "id": "transcription"
+      "id": "transcription",
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador."
     },
     {
       "status": "missing",
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
-      "id": "story"
+      "id": "story",
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles."
     },
     {
       "status": "missing",
-      "detail": "No se detectó un modelo visual local compatible.",
-      "id": "vision"
+      "id": "vision",
+      "detail": "No se detectó un modelo visual local compatible."
     },
     {
       "status": "missing",
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
-      "id": "voices"
+      "id": "voices",
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente."
     },
     {
       "status": "detected",
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
-      "id": "captions"
+      "id": "captions",
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación."
     }
   ],
   "productMode": "script-driven",
   "scriptDrivenInstalledApp": {
-    "success": true,
+    "success": false,
     "kind": "installed-script-driven-flow",
     "syntheticInput": true,
     "scope": "Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech and preliminary union. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.",
-    "phase": "completed",
+    "phase": "search-script-images",
     "referenceFrames": [
       {
         "filename": "authors-1.jpg",
@@ -227,10 +197,10 @@
         "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
       }
     ],
-    "elapsedMs": 230007,
-    "projectId": "ca7aab06-7a58-4b90-8880-99d9f26c8f49",
+    "elapsedMs": 211678,
+    "projectId": "1909a114-3f61-47ab-8aaa-d4dc0ff2a5a6",
     "lastRequest": {
-      "route": "/api/projects/ca7aab06-7a58-4b90-8880-99d9f26c8f49/script-editing",
+      "route": "/api/projects/1909a114-3f61-47ab-8aaa-d4dc0ff2a5a6/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
@@ -249,13 +219,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "createdAt": "2026-12-02T05:18:49.268Z"
+        "revision": "358e30be-a20c-4c0c-b90a-0b82bff3f82b",
+        "createdAt": "2026-12-02T20:20:11.946Z"
       },
       "result": {
-        "revision": "e1fd480c-8c5d-4de2-8158-dc494f5a192a",
-        "scriptRevision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "source": "52a74f8faa06138316ae2353d4c9af0275f25df4a7e63deac7235e48e528dc88",
+        "revision": "0f2ec2e0-52ae-43e6-9263-46b1fccdedbb",
+        "scriptRevision": "358e30be-a20c-4c0c-b90a-0b82bff3f82b",
+        "source": "085bc6ce5bc0a77e7641ba76717dd24f2f6a2813e1d7dce904917f4b447c01e6",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -263,29 +233,30 @@
         "end": 11.966667,
         "matches": [
           {
-            "unitId": "unit-1",
-            "textHash": "b7faa01fc69c721aa2a0d310437082f19e051b620b4d1604028fd6bf14e68d35",
-            "query": "personas en un ambiente interior",
-            "start": 4,
-            "end": 8,
-            "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
-            "windowId": "shot-2:window-1",
-            "verification": "model"
-          },
-          {
             "unitId": "unit-2",
             "textHash": "5f33d0322451d3ae251a0b9d849686375d1404a99858c5ed70313c6004c9a998",
             "query": "una máquina robótica de gran tamaño",
             "start": 8,
             "end": 11.966667,
-            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una te",
             "windowId": "shot-3:window-1",
             "verification": "model"
           }
         ],
-        "pending": [],
-        "checked": {},
-        "reviewed": true,
+        "pending": [
+          {
+            "unitId": "unit-1",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia  Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "exhausted": true
+          }
+        ],
+        "checked": {
+          "c56c54ae54d9ad30d14b0ef73cc5e9772ef8491a5198df2a08e507af6dfc92ef": [
+            "shot-2:window-1",
+            "shot-3:window-1"
+          ]
+        },
+        "reviewed": false,
         "limits": {
           "c56c54ae54d9ad30d14b0ef73cc5e9772ef8491a5198df2a08e507af6dfc92ef": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
@@ -297,40 +268,83 @@
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
-            "accepted": true,
+            "accepted": false,
             "answer": {
-              "matches": true,
+              "matches": false,
               "kind": "story",
-              "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Una escena en un ambiente interior, con tres personajes: una persona en el centro, una persona a la izquierda y otra a la derecha. La persona en el centro parece estar hablando o comunicándose con los otros dos. La persona a la izquierda está mirando hacia la derecha, mientras que la persona a la derecha está mirando hacia la izquierda. La escena parece ser una conversación o una interacción entre los tres personajes.",
               "evidence": {
-                "supported": true,
-                "tokens": 134,
-                "entailment": 0.7855389714241028,
-                "neutral": 0.1268160045146942,
-                "contradiction": 0.08764500916004181,
+                "supported": false,
+                "tokens": 138,
+                "entailment": 0.9742199778556824,
+                "neutral": 0.010841602459549904,
+                "contradiction": 0.0149382958188653,
                 "context": {
-                  "entailment": 0.7855389714241028,
-                  "neutral": 0.1268160045146942,
-                  "contradiction": 0.08764500916004181
+                  "entailment": 0.9742199778556824,
+                  "neutral": 0.010841602459549904,
+                  "contradiction": 0.0149382958188653
                 },
                 "rawContext": {
-                  "entailment": 0.9894315004348755,
-                  "neutral": 0.005285580176860094,
-                  "contradiction": 0.005282898899167776
+                  "entailment": 0.9863145351409912,
+                  "neutral": 0.005458750296384096,
+                  "contradiction": 0.008226635865867138
                 },
                 "raw": {
-                  "entailment": 0.9894315004348755,
-                  "neutral": 0.005285580176860094,
-                  "contradiction": 0.005282898899167776
+                  "entailment": 0.9863145351409912,
+                  "neutral": 0.005458750296384096,
+                  "contradiction": 0.008226635865867138
                 },
-                "contradicted": false,
-                "relationConflict": false,
-                "source": "full"
+                "contradicted": true,
+                "relationConflict": false
               },
               "observation": {
-                "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+                "description": "Una escena en un ambiente interior, con tres personajes: una persona en el centro, una persona a la izquierda y otra a la derecha. La persona en el centro parece estar hablando o comunicándose con los otros dos. La persona a la izquierda está mirando hacia la derecha, mientras que la persona a la derecha está mirando hacia la izquierda. La escena parece ser una conversación o una interacción entre los tres personajes.",
                 "uncertainties": [
-                  "No hay texto visible en el fotograma."
+                  "No se puede determinar con certeza quién es quién o qué están discutiendo.",
+                  "No se puede determinar con certeza cuándo es la escena o dónde está el ambiente interior."
+                ]
+              }
+            }
+          },
+          {
+            "unitId": "unit-1",
+            "query": "personas en un ambiente interior",
+            "windowId": "shot-3:window-1",
+            "start": 8,
+            "end": 11.966667,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia ",
+              "evidence": {
+                "supported": false,
+                "tokens": 232,
+                "entailment": 0.7373496294021606,
+                "neutral": 0.10738669335842133,
+                "contradiction": 0.15526367723941803,
+                "context": {
+                  "entailment": 0.7373496294021606,
+                  "neutral": 0.10738669335842133,
+                  "contradiction": 0.15526367723941803
+                },
+                "rawContext": {
+                  "entailment": 0.8058537840843201,
+                  "neutral": 0.07928122580051422,
+                  "contradiction": 0.11486503481864929
+                },
+                "raw": {
+                  "entailment": 0.8058537840843201,
+                  "neutral": 0.07928122580051422,
+                  "contradiction": 0.11486503481864929
+                },
+                "contradicted": true,
+                "relationConflict": false
+              },
+              "observation": {
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico.",
+                "uncertainties": [
+                  "no"
                 ]
               }
             }
@@ -345,70 +359,51 @@
             "answer": {
               "matches": true,
               "kind": "story",
-              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una te",
               "evidence": {
                 "supported": true,
-                "tokens": 120,
-                "entailment": 0.889167308807373,
-                "neutral": 0.07875756174325943,
-                "contradiction": 0.032075103372335434,
+                "tokens": 234,
+                "entailment": 0.9380808472633362,
+                "neutral": 0.0411471389234066,
+                "contradiction": 0.020772024989128113,
                 "context": {
-                  "entailment": 0.889167308807373,
-                  "neutral": 0.07875756174325943,
-                  "contradiction": 0.032075103372335434
+                  "entailment": 0.9380808472633362,
+                  "neutral": 0.0411471389234066,
+                  "contradiction": 0.020772024989128113
                 },
                 "rawContext": {
-                  "entailment": 0.9159502983093262,
-                  "neutral": 0.07493481040000916,
-                  "contradiction": 0.009114895015954971
+                  "entailment": 0.9561094641685486,
+                  "neutral": 0.03204641491174698,
+                  "contradiction": 0.011844132095575333
                 },
                 "raw": {
-                  "entailment": 0.9159502983093262,
-                  "neutral": 0.07493481040000916,
-                  "contradiction": 0.009114895015954971
+                  "entailment": 0.9561094641685486,
+                  "neutral": 0.03204641491174698,
+                  "contradiction": 0.011844132095575333
                 },
                 "contradicted": false,
                 "relationConflict": false,
                 "source": "full"
               },
               "observation": {
-                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico.",
                 "uncertainties": [
-                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
+                  "no"
                 ]
               }
             }
           }
-        ],
-        "reviewedCutRevision": "bec69ad5-f838-409c-a84d-ae06c38bd29a"
+        ]
       },
-      "narration": {
-        "revision": "5479dd51-8fab-41af-8c42-2d896a7b4bff",
-        "scriptRevision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "seconds": 4.179875,
-        "options": {
-          "revision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-          "voice": "es_ES-davefx-medium~0",
-          "speed": 1
-        },
-        "file": "editing-voice-cache\\narration-c2058953-c840-40e5-83c9-a1155cbeb971.wav",
-        "sha256": "4f024f7d3ac27c46c01f143c3418528987ae18bdd66ab373f56104783f667e0f"
-      },
-      "combined": {
-        "revision": "f35784ee-6817-4029-843b-06ccb17db2a4",
-        "scriptRevision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "file": "editing-final-3db0a2bd-fbb3-4a65-a205-b80d7fc21ea9.mp4",
-        "cutRevision": "bec69ad5-f838-409c-a84d-ae06c38bd29a",
-        "voiceRevision": "5479dd51-8fab-41af-8c42-2d896a7b4bff",
-        "scope": "Unión preliminar sin sincronización fina. Se conserva todo el audio y todos los cortes; el tramo corto se rellena con silencio o último fotograma."
-      },
+      "narration": null,
+      "combined": null,
       "stale": false,
       "job": {
         "status": "completed",
         "progress": 100,
-        "message": "Montaje preliminar listo. La segunda app ajustará la sincronización fina.",
-        "startedAt": "2026-12-02T05:22:36.784Z",
-        "operationStartedAt": "2026-12-02T05:22:37.067Z"
+        "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
+        "startedAt": "2026-12-02T20:20:13.536Z",
+        "operationStartedAt": "2026-12-02T20:23:41.741Z"
       }
     },
     "analysis": {
@@ -459,13 +454,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "createdAt": "2026-12-02T05:18:49.268Z"
+        "revision": "358e30be-a20c-4c0c-b90a-0b82bff3f82b",
+        "createdAt": "2026-12-02T20:20:11.946Z"
       },
       "result": {
-        "revision": "e1fd480c-8c5d-4de2-8158-dc494f5a192a",
-        "scriptRevision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "source": "52a74f8faa06138316ae2353d4c9af0275f25df4a7e63deac7235e48e528dc88",
+        "revision": "0f2ec2e0-52ae-43e6-9263-46b1fccdedbb",
+        "scriptRevision": "358e30be-a20c-4c0c-b90a-0b82bff3f82b",
+        "source": "085bc6ce5bc0a77e7641ba76717dd24f2f6a2813e1d7dce904917f4b447c01e6",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -473,28 +468,29 @@
         "end": 11.966667,
         "matches": [
           {
-            "unitId": "unit-1",
-            "textHash": "b7faa01fc69c721aa2a0d310437082f19e051b620b4d1604028fd6bf14e68d35",
-            "query": "personas en un ambiente interior",
-            "start": 4,
-            "end": 8,
-            "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
-            "windowId": "shot-2:window-1",
-            "verification": "model"
-          },
-          {
             "unitId": "unit-2",
             "textHash": "5f33d0322451d3ae251a0b9d849686375d1404a99858c5ed70313c6004c9a998",
             "query": "una máquina robótica de gran tamaño",
             "start": 8,
             "end": 11.966667,
-            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una te",
             "windowId": "shot-3:window-1",
             "verification": "model"
           }
         ],
-        "pending": [],
-        "checked": {},
+        "pending": [
+          {
+            "unitId": "unit-1",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia  Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "exhausted": true
+          }
+        ],
+        "checked": {
+          "c56c54ae54d9ad30d14b0ef73cc5e9772ef8491a5198df2a08e507af6dfc92ef": [
+            "shot-2:window-1",
+            "shot-3:window-1"
+          ]
+        },
         "reviewed": false,
         "limits": {
           "c56c54ae54d9ad30d14b0ef73cc5e9772ef8491a5198df2a08e507af6dfc92ef": 8,
@@ -507,40 +503,83 @@
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
-            "accepted": true,
+            "accepted": false,
             "answer": {
-              "matches": true,
+              "matches": false,
               "kind": "story",
-              "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Una escena en un ambiente interior, con tres personajes: una persona en el centro, una persona a la izquierda y otra a la derecha. La persona en el centro parece estar hablando o comunicándose con los otros dos. La persona a la izquierda está mirando hacia la derecha, mientras que la persona a la derecha está mirando hacia la izquierda. La escena parece ser una conversación o una interacción entre los tres personajes.",
               "evidence": {
-                "supported": true,
-                "tokens": 134,
-                "entailment": 0.7855389714241028,
-                "neutral": 0.1268160045146942,
-                "contradiction": 0.08764500916004181,
+                "supported": false,
+                "tokens": 138,
+                "entailment": 0.9742199778556824,
+                "neutral": 0.010841602459549904,
+                "contradiction": 0.0149382958188653,
                 "context": {
-                  "entailment": 0.7855389714241028,
-                  "neutral": 0.1268160045146942,
-                  "contradiction": 0.08764500916004181
+                  "entailment": 0.9742199778556824,
+                  "neutral": 0.010841602459549904,
+                  "contradiction": 0.0149382958188653
                 },
                 "rawContext": {
-                  "entailment": 0.9894315004348755,
-                  "neutral": 0.005285580176860094,
-                  "contradiction": 0.005282898899167776
+                  "entailment": 0.9863145351409912,
+                  "neutral": 0.005458750296384096,
+                  "contradiction": 0.008226635865867138
                 },
                 "raw": {
-                  "entailment": 0.9894315004348755,
-                  "neutral": 0.005285580176860094,
-                  "contradiction": 0.005282898899167776
+                  "entailment": 0.9863145351409912,
+                  "neutral": 0.005458750296384096,
+                  "contradiction": 0.008226635865867138
                 },
-                "contradicted": false,
-                "relationConflict": false,
-                "source": "full"
+                "contradicted": true,
+                "relationConflict": false
               },
               "observation": {
-                "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+                "description": "Una escena en un ambiente interior, con tres personajes: una persona en el centro, una persona a la izquierda y otra a la derecha. La persona en el centro parece estar hablando o comunicándose con los otros dos. La persona a la izquierda está mirando hacia la derecha, mientras que la persona a la derecha está mirando hacia la izquierda. La escena parece ser una conversación o una interacción entre los tres personajes.",
                 "uncertainties": [
-                  "No hay texto visible en el fotograma."
+                  "No se puede determinar con certeza quién es quién o qué están discutiendo.",
+                  "No se puede determinar con certeza cuándo es la escena o dónde está el ambiente interior."
+                ]
+              }
+            }
+          },
+          {
+            "unitId": "unit-1",
+            "query": "personas en un ambiente interior",
+            "windowId": "shot-3:window-1",
+            "start": 8,
+            "end": 11.966667,
+            "accepted": false,
+            "answer": {
+              "matches": false,
+              "kind": "story",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia ",
+              "evidence": {
+                "supported": false,
+                "tokens": 232,
+                "entailment": 0.7373496294021606,
+                "neutral": 0.10738669335842133,
+                "contradiction": 0.15526367723941803,
+                "context": {
+                  "entailment": 0.7373496294021606,
+                  "neutral": 0.10738669335842133,
+                  "contradiction": 0.15526367723941803
+                },
+                "rawContext": {
+                  "entailment": 0.8058537840843201,
+                  "neutral": 0.07928122580051422,
+                  "contradiction": 0.11486503481864929
+                },
+                "raw": {
+                  "entailment": 0.8058537840843201,
+                  "neutral": 0.07928122580051422,
+                  "contradiction": 0.11486503481864929
+                },
+                "contradicted": true,
+                "relationConflict": false
+              },
+              "observation": {
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico.",
+                "uncertainties": [
+                  "no"
                 ]
               }
             }
@@ -555,36 +594,36 @@
             "answer": {
               "matches": true,
               "kind": "story",
-              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una te",
               "evidence": {
                 "supported": true,
-                "tokens": 120,
-                "entailment": 0.889167308807373,
-                "neutral": 0.07875756174325943,
-                "contradiction": 0.032075103372335434,
+                "tokens": 234,
+                "entailment": 0.9380808472633362,
+                "neutral": 0.0411471389234066,
+                "contradiction": 0.020772024989128113,
                 "context": {
-                  "entailment": 0.889167308807373,
-                  "neutral": 0.07875756174325943,
-                  "contradiction": 0.032075103372335434
+                  "entailment": 0.9380808472633362,
+                  "neutral": 0.0411471389234066,
+                  "contradiction": 0.020772024989128113
                 },
                 "rawContext": {
-                  "entailment": 0.9159502983093262,
-                  "neutral": 0.07493481040000916,
-                  "contradiction": 0.009114895015954971
+                  "entailment": 0.9561094641685486,
+                  "neutral": 0.03204641491174698,
+                  "contradiction": 0.011844132095575333
                 },
                 "raw": {
-                  "entailment": 0.9159502983093262,
-                  "neutral": 0.07493481040000916,
-                  "contradiction": 0.009114895015954971
+                  "entailment": 0.9561094641685486,
+                  "neutral": 0.03204641491174698,
+                  "contradiction": 0.011844132095575333
                 },
                 "contradicted": false,
                 "relationConflict": false,
                 "source": "full"
               },
               "observation": {
-                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o un templo, con columnas y decoraciones clásicas. Su movimiento es fluido, sugiriendo una ceremonia o una ceremonia ceremonial. La atmósfera es solemne, con el robot como el centro de atención. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico. La escena sugiere un momento de respeto o reverencia, posiblemente en honor a un evento histórico o una celebración. La estructura histórica proporciona un contexto histórico, indicando que el evento ocurre en un lugar significativo en la historia. La presencia del robot sugiere una tecnología avanzada, posiblemente futurista, que contrasta con el estilo arquitectónico clásico.",
                 "uncertainties": [
-                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
+                  "no"
                 ]
               }
             }
@@ -597,123 +636,44 @@
       "job": {
         "status": "completed",
         "progress": 100,
-        "message": "Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.",
-        "startedAt": "2026-12-02T05:18:50.889Z",
-        "operationStartedAt": "2026-12-02T05:22:26.545Z"
+        "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
+        "startedAt": "2026-12-02T20:20:13.536Z",
+        "operationStartedAt": "2026-12-02T20:23:41.741Z"
       }
     },
-    "realRetrievalVerified": true,
-    "realVisualVerificationVerified": true,
-    "pixelMse": [
-      0.35257523148148145,
-      0.45298032407407407
-    ],
-    "silentCutsVerified": true,
-    "scriptOrderVerified": true,
-    "narration": {
-      "revision": "5479dd51-8fab-41af-8c42-2d896a7b4bff",
-      "scriptRevision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-      "seconds": 4.179875,
-      "options": {
-        "revision": "7d12b994-a3e8-4c3e-80e8-97c2ff9648d7",
-        "voice": "es_ES-davefx-medium~0",
-        "speed": 1
-      },
-      "file": "editing-voice-cache\\narration-c2058953-c840-40e5-83c9-a1155cbeb971.wav",
-      "sha256": "4f024f7d3ac27c46c01f143c3418528987ae18bdd66ab373f56104783f667e0f"
-    },
-    "narrationVerified": true,
-    "combinedVerified": true,
-    "combinedSha256": "03825218c22429634cc6e73ccc9544f1eda531282950639630e05e73087ba760",
-    "staleScriptRejected": true,
-    "missingRetrievalModelRejected": true
+    "error": "The script has pending or missing visual matches."
   },
-  "applicationUpdate": {
-    "success": true,
-    "realWebUpdateVerified": true,
-    "updateRollbackVerified": true,
-    "checks": [
-      {
-        "status": "passed",
-        "name": "Current application rejects the signed historical candidate without stopping its engine"
-      },
-      {
-        "status": "passed",
-        "name": "Updater-controlled startup errors exit without a modal dialog in tray mode"
-      },
-      {
-        "status": "passed",
-        "name": "Signed application-only update replaces app and restarts only its owned engine"
-      },
-      {
-        "status": "passed",
-        "name": "A signed but broken application restores the previous version and restarts it"
-      },
-      {
-        "status": "passed",
-        "name": "Application updates and rollback preserve projects, checkpoints, models and tools"
-      },
-      {
-        "status": "passed",
-        "name": "Current application remains unchanged after isolated update and rollback"
-      }
-    ],
-    "scope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
-    "currentVersionUpgradeVerified": false,
-    "currentApplicationPreserved": true,
-    "downgradeRejectedVerified": true,
-    "installedVersion": "0.11.2",
-    "baselineVersion": "0.8.0",
-    "isolatedHistoricalBaseline": true,
-    "updatedVersion": "0.8.1",
-    "rollbackVersion": "0.8.1",
-    "finishedAt": "2026-12-02T05:23:08.1011654Z",
-    "elapsedMs": 29504
+  "failedStep": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
+  "error": "The installed script-first flow failed; its actual model diagnostics are retained.",
+  "installerState": {
+    "status": "success",
+    "percent": "100",
+    "message": "Instalación completada. Abre Resumen Labs para preparar los modelos locales desde sus botones.",
+    "detail": ""
   },
-  "updateValidationScope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
-  "currentVersionUpgradeVerified": false,
-  "backgroundInstallerShutdown": {
-    "customDataDirectory": true,
-    "unrelatedProcessesPreserved": 2,
-    "scope": "Actual silent installer closes an existing headless launcher and engine without a manual Stop request. A PowerShell command containing the launcher path and an unrelated Node process both remain alive. This does not certify interactive tray behaviour.",
-    "projectAndModelFilesPreserved": 3,
-    "hiddenLauncher": true,
-    "customPort": true
-  },
-  "finishedAt": "2026-12-02T05:23:48.0840533Z",
-  "elapsedMs": 1036378,
-  "sourceCommit": "c94c200ebd8c49c2c04f605103cdad42dcee6901",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46813865282",
+  "engineError": "",
+  "finishedAt": "2026-12-02T20:23:48.3959227Z",
+  "elapsedMs": 400626,
+  "sourceCommit": "fc498efc2701940ceae36c9598c2b34ac5cd8660",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46960691431",
   "workflowSteps": {
-    "installer": "success",
-    "applicationBuild": "success",
-    "videoTools": "success",
-    "catalog": "success",
-    "installedSmoke": "success",
     "dependencies": "success",
-    "nsis": "success",
+    "buildNode": "success",
     "payload": "success",
-    "tests": "success",
-    "buildNode": "success"
+    "nsis": "success",
+    "installedSmoke": "failure",
+    "installer": "success",
+    "videoTools": "success",
+    "applicationBuild": "success",
+    "catalog": "success",
+    "tests": "success"
   },
   "testResults": {
-    "failed": 0,
     "failures": [],
-    "total": 905,
-    "skipped": 9,
-    "passed": 896
+    "total": 908,
+    "passed": 899,
+    "failed": 0,
+    "skipped": 9
   },
-  "installerPublished": true,
-  "publishedInstaller": {
-    "filename": "ResumenLabs-Instalar.exe",
-    "sourceCommit": "c94c200ebd8c49c2c04f605103cdad42dcee6901",
-    "sha256": "86202cbca4037e8b17926a447e6016a385af77d90b518957a29bd8ba46c653c9"
-  },
-  "publishedPayload": {
-    "filename": "ResumenLabs-payload.zip",
-    "sourceCommit": "c94c200ebd8c49c2c04f605103cdad42dcee6901",
-    "sha256": "3767778a35f601bc9edca4ccb6e7884c06d7be04fd44f9bd2e77c6f0e82fde61",
-    "bytes": 3716046,
-    "version": "0.11.2"
-  }
+  "installerPublished": false
 }

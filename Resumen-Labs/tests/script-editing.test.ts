@@ -10,7 +10,7 @@ async function fixture(){const dir=await mkdtemp(path.join(os.tmpdir(),'script-e
  const engine={settings:async()=>({ffmpegPath:'ffmpeg',ffprobePath:'ffprobe'})} as any,projects={folder:()=>path.join(dir,'p'),media:async()=>media,get:async()=>({id:'p',duration:8,audioTracks:[{index:1}]})} as any,analysis={state:async()=>({job:{status:'completed'},result:a})} as any;
  let embeds=0,checks:number[]=[],closed=false,fail=false,rejectAll=false,signatures=0,syntheses=0,failVoice=false;const spoken:{voice:string;text:string}[]=[];let workerImage=0,repeatFailure=false;
  const retrievalFactory=():RetrievalModel=>({start:async()=>{workerImage=0;closed=false;},images:async rgb=>{expect(rgb).toHaveLength(3);embeds++;return vector(Buffer.from(rgb[0],'base64')[2]>Buffer.from(rgb[0],'base64')[0]?1:0);},text:async()=>vector(0),close:()=>{closed=true;}});
- const visual:SemanticModel={models:async()=>['local'],assertReady:async()=>{expect(closed).toBe(true);},describe:async()=>{throw Error('No full-movie caption pass');},match:async()=>{throw Error('No textual selector');},verify:async(_m,_text,window)=>{SceneSampleInputSchema.parse(window);checks.push(window.start);if(repeatFailure&&_text.includes('repite'))throw new InvalidModelAnswerError('lectura incompleta');if(fail&&window.start===4)throw Error('Interrupción real de prueba');return {matches:!rejectAll&&!_text.includes('imposible')&&(_text.includes('roja')?window.start<4:window.start>=4),kind:'story',reason:window.start>=4?'Se ve la escena azul.':'La escena roja no muestra la idea.'};}};
+ const visual:SemanticModel={models:async()=>['local'],assertReady:async()=>{expect(closed).toBe(true);},describe:async()=>{throw Error('No full-movie caption pass');},match:async()=>{throw Error('No textual selector');},verify:async(_m,_text,window)=>{SceneSampleInputSchema.parse(window);checks.push(window.start);if(repeatFailure&&_text.includes('repite'))throw new InvalidModelAnswerError('lectura incompleta');if(fail&&window.start===4)throw Error('Interrupción real de prueba');return {matches:!rejectAll&&!_text.includes('imposible')&&(_text.includes('última')?window.start>=7.2:_text.includes('roja')?window.start<4:window.start>=4),kind:'story',reason:window.start>=4?'Se ve la escena azul.':'La escena roja no muestra la idea.'};}};
  const voice:VoiceProvider={ready:async()=>true,list:async()=>[{id:'test~0',name:'Test',modelPath:'test',speaker:0,language:'es'}],signature:async()=>{signatures++;return 'voice-sha';},synthesize:async(_v,text,_speed,file,signal)=>{syntheses++;if(failVoice)throw Error('Voice failed before publication');spoken.push({voice:_v.id,text});await command('ffmpeg',['-v','error','-y','-f','lavfi','-i','sine=frequency=440:duration=2','-c:a','pcm_s16le',file],signal);}};
  const cuts=new Cuts(engine,projects,analysis),create=()=>new ScriptEditing(engine,projects,analysis,cuts,retrievalFactory,visual,voice);return {dir,editing:create(),create,cuts,a,counts:()=>({embeds,checks:[...checks],signatures,syntheses,spoken:[...spoken]}),fail:()=>{fail=true;},recover:()=>{fail=false;},reject:()=>{rejectAll=true;},breakVoice:()=>{failVoice=true;},setRepeatFailure:(value:boolean)=>{repeatFailure=value;}};
 }
@@ -77,3 +77,18 @@ it('continues after unreadable candidates and tries only those candidates again 
  expect(resumed.result?.matches.map(match=>match.unitId).sort()).toEqual(['unit-1','unit-2']);
  expect(f.counts().checks.slice(checked)).toEqual([4]);
 },30000);
+
+it('expands the whole script search automatically when the first eight candidates are insufficient',async()=>{
+ const f=await fixture();
+ f.a.shots=Array.from({length:10},(_,index)=>({id:'shot-'+index,start:index*.8,end:(index+1)*.8}));
+ const units=parseEditingText('La última escena muestra la resolución.\n\nLa escena roja aparece.');
+ const {script}=await f.editing.save('p',{text:units.map(unit=>unit.text).join('\n\n'),units});
+ await f.editing.search('p',{revision:script!.revision,model:'local',extend:false,start:0,end:8});
+ const state=await finish(f.editing);
+ expect(state.job.status,state.job.message).toBe('completed');
+ expect(state.result?.pending).toEqual([]);
+ expect(state.result?.matches.map(match=>match.unitId)).toEqual(['unit-1','unit-2']);
+ expect(state.result?.matches[0].start).toBeCloseTo(7.2);
+ await f.editing.review('p',state.result!.revision);
+ expect((await f.cuts.state('p')).plan?.clips).toHaveLength(2);
+},45000);

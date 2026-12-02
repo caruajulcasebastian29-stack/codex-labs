@@ -1,4 +1,4 @@
-# Montaje por guion · 0.11.3
+# Montaje por guion · 0.11.4
 
 Escribe primero lo que contará la narración. Un solo personaje narra todos los bloques. Ejemplo de formato (adáptalo a hechos reales de tu película):
 
@@ -16,7 +16,7 @@ Importa la película, detecta sus planos y prepara el buscador local desde el bo
 
 SigLIP2 compara texto e imágenes para obtener candidatas. Su primer resultado puede equivocarse: no autoriza un corte. Qwen describe las imágenes y un verificador independiente comprueba la búsqueda. No se acepta una escena por semejanza numérica solamente.
 
-El índice y las comprobaciones completas se guardan. Al retomar se reutilizan. El progreso distingue indexación y búsqueda por bloque. Se puede ampliar la búsqueda de candidatas; si se agota, revisa la descripción visual. Para exportar el guion completo, resuelve todos los bloques pendientes. Si quieres avanzar con una parte, abre «Exportar solo un capítulo», indica un intervalo de bloques con escenas comprobadas y confirma la revisión. Los bloques fuera del intervalo quedan disponibles para continuar.
+El índice y las comprobaciones completas se guardan. Al retomar se reutilizan. El progreso distingue indexación y búsqueda por bloque. Una sola búsqueda analiza todo el guion y amplía automáticamente la comprobación hasta 64 escenas candidatas por bloque. Si una descripción queda sin coincidencia tras todas las comprobaciones, puedes precisarla y retomar desde los resultados guardados. Para exportar el guion completo, resuelve todos los bloques pendientes. Si quieres avanzar con una parte, abre «Exportar solo un capítulo», indica un intervalo de bloques con escenas comprobadas y confirma la revisión. Los bloques fuera del intervalo quedan disponibles para continuar.
 
 ## Revisar y exportar
 

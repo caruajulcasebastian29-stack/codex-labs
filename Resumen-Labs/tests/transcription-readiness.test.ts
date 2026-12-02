@@ -58,10 +58,10 @@ it('keeps the final JSON diagnostic from an actual failed child process without 
  const result=await analysis.capabilities();expect(result.ready).toBe(false);expect(result.message).toContain('1455');expect(result.message).toContain('without newline');obsolete(result.message);
 });
 
-async function imported(){
+async function imported(media=video){
  const value=instance(),app=express();
  app.post('/import',async(req,res)=>{res.status(201).json(await value.projects.import(req));});
- const response=await request(app).post('/import').set('Content-Type','application/octet-stream').set('X-File-Name','technical.mp4').set('X-File-Size',String(video.length)).send(video);
+ const response=await request(app).post('/import').set('Content-Type','application/octet-stream').set('X-File-Name','technical.mp4').set('X-File-Size',String(media.length)).send(media);
  expect(response.status).toBe(201);
  const model=path.join(directory,'models','small');await mkdir(model,{recursive:true});
  for(const name of ['model.bin','config.json','tokenizer.json'])await writeFile(path.join(model,name),name==='model.bin'?'Technical file fixture; no model is loaded.':'{}');
@@ -90,3 +90,42 @@ it('still rejects a real transcription-stage worker error and removes interval t
  await expect(analysis.analyzeRange(id,{dialogue:true,audioIndex:1,language:'es',threshold:.3},.2,1.2,new AbortController().signal)).rejects.toThrow('1455');
  expect((await analysis.state(id)).result).toBeNull();expect((await readdir(projects.folder(id))).some(name=>name.startsWith('.analysis-range-'))).toBe(false);
 });
+
+it('preserves the movie audio clock and reuses completed analysis on a second attempt',async()=>{
+ const file=path.join(directory,'delayed-track.mp4');
+ execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=blue:s=160x90:r=15:d=2',
+  '-itsoffset','0.7','-f','lavfi','-i','sine=frequency=880:duration=4',
+  '-map','0:v','-map','1:a','-c:v','libx264','-threads','1','-c:a','aac',file]);
+ const {analysis,internals,id}=await imported(await readFile(file)),original=internals.process.bind(analysis);
+ const checkpoints:string[]=[];
+ let shotScans=0;
+ vi.spyOn(internals,'process').mockImplementation(async(command,args,onLine,...rest)=>{
+  if(command!==python){
+   if(args.includes('-vf'))shotScans++;
+   return original(command,args,onLine,...rest);
+  }
+  if(args.includes('-c')){onLine('{}');return;}
+  expect(args).toContain('--checkpoint-dir');
+  checkpoints.push(args[args.indexOf('--checkpoint-dir')+1]);
+  const audio=args[args.indexOf('--audio')+1];
+  const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',audio],{encoding:'utf8'}));
+  expect(duration).toBeCloseTo(2,2);
+  const pcm=(time:string)=>execFileSync('ffmpeg',['-v','error','-ss',time,'-i',audio,'-t','0.08','-f','s16le','pipe:1']);
+  expect(pcm('0.3').every(value=>value===0)).toBe(true);
+  expect(pcm('0.9').some(value=>value!==0)).toBe(true);
+  onLine(JSON.stringify({segment:{start:.7,end:1.2,text:'Diálogo de prueba.',language:'es',words:[]}}));
+  onLine(JSON.stringify({done:true}));
+ });
+ const options={dialogue:true,audioIndex:1,language:'es',threshold:.3} as const;
+ for(const language of ['es','es','en'] as const){
+  await analysis.start(id,{...options,language});
+  await vi.waitFor(async()=>{
+   const state=await analysis.state(id);
+   expect(state.job.status,state.job.message).toBe('completed');
+  },{timeout:10000});
+ }
+ expect(shotScans).toBe(1);
+ expect(checkpoints).toHaveLength(3);
+ expect(checkpoints[0]).toBe(checkpoints[1]);
+ expect(checkpoints[2]).not.toBe(checkpoints[1]);
+},30000);

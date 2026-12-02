@@ -1,3 +1,4 @@
+import {sourceSignature} from './render-cache';
 import {EditingSignalReader,editingVideoFilter,editingAudioFilter} from './editing-signals';
 import {replaceFile} from './atomic-files';
 import {parseSrt} from './subtitle-import';
@@ -161,21 +162,52 @@ export class Analysis {
   try{
    const p=await this.projects.get(id),source=await this.projects.media(id),settings=await this.engine.settings();await mkdir(temp);
    if(job.cancelled)throw new Error('Cancelado');
-   update('shots',1,'Detectando planos, pantallas negras y silencios…');const audioIndex=options.audioIndex??p.audioTracks[0]?.index,signals=new EditingSignalReader(p.duration,audioIndex!==undefined);
-   // metadata is printed to stdout; neither network protocols nor playlist demuxers are accepted.
-   await this.process(settings.ffmpegPath,['-hide_banner','-loglevel','error','-nostdin','-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,webm,avi,mpegts,ogg,asf,mpeg','-i',source,'-map','0:V:0',...(audioIndex===undefined?['-an']:['-map',`0:${audioIndex}`,'-af',editingAudioFilter]),'-vf',editingVideoFilter(options.threshold),'-fps_mode','vfr','-progress','pipe:1','-f','null','-'],line=>{signals.line(line);if(line.startsWith('out_time_us='))update('shots',1+Number(line.slice(12))/1e6/p.duration*39,'Midiendo planos, negro y silencios…');},job);
-   const shots=makeShots(signals.cuts,p.duration);const transcript:TranscriptSegment[]=[];let dialogueStatus:AnalysisResult['dialogueStatus']=options.dialogue?(p.audioTracks.length?'done':'no_audio'):'skipped';
+   const audioIndex=options.audioIndex??p.audioTracks[0]?.index;
+   const sourceKey=await sourceSignature(source);
+   const ffmpeg=await this.engine.binary(settings.ffmpegPath);
+   const shotIdentity=createHash('sha256').update(JSON.stringify({
+    recipe:1,sourceKey,duration:p.duration,audioIndex,threshold:options.threshold,ffmpeg
+   })).digest('hex');
+   const shotFile='analysis-shots-'+shotIdentity+'.json';
+   let shotData:Pick<AnalysisResult,'shots'|'editingSignals'>|undefined;
+   try {
+    const data=JSON.parse(await readFile(path.join(this.projects.folder(id),shotFile),'utf8'));
+    if(Array.isArray(data?.shots)&&data.shots.length&&data.editingSignals?.version===1) {
+     shotData={shots:data.shots,editingSignals:data.editingSignals};
+    }
+   }catch(error){
+    if(!(error instanceof SyntaxError)&&(error as NodeJS.ErrnoException).code!=='ENOENT')throw error;
+   }
+   if(!shotData){
+    update('shots',1,'Detectando planos, pantallas negras y silencios…');
+    const signals=new EditingSignalReader(p.duration,audioIndex!==undefined);
+    // metadata is printed to stdout; neither network protocols nor playlist demuxers are accepted.
+    await this.process(settings.ffmpegPath,['-hide_banner','-loglevel','error','-nostdin','-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,webm,avi,mpegts,ogg,asf,mpeg','-i',source,'-map','0:V:0',...(audioIndex===undefined?['-an']:['-map',`0:${audioIndex}`,'-af',editingAudioFilter]),'-vf',editingVideoFilter(options.threshold),'-fps_mode','vfr','-progress','pipe:1','-f','null','-'],line=>{signals.line(line);if(line.startsWith('out_time_us='))update('shots',1+Number(line.slice(12))/1e6/p.duration*39,'Midiendo planos, negro y silencios…');},job);
+    if(job.cancelled)throw new Error('Cancelado');
+    if(await sourceSignature(source)!==sourceKey)throw new Error('La película cambió durante el análisis.');
+    shotData={shots:makeShots(signals.cuts,p.duration),editingSignals:signals.finish()};
+    await this.write(id,shotFile,shotData);
+   }else{
+    update('shots',39,'Usando los planos, pantallas negras y silencios ya medidos.');
+   }
+   const transcript:TranscriptSegment[]=[];
+   const dialogueStatus:AnalysisResult['dialogueStatus']=options.dialogue?(p.audioTracks.length?'done':'no_audio'):'skipped';
    if(options.dialogue&&p.audioTracks.length){
+    const identity=await this.cacheIdentity(options);
+    const checkpoint=path.join(this.projects.folder(id),'dialogue-checkpoints',
+     createHash('sha256').update(JSON.stringify({identity,sourceKey,audioIndex:options.audioIndex,audioRecipe:1})).digest('hex'));
+    if(job.cancelled)throw new Error('Cancelado');
     const disk=await statfs(temp);if(disk.bavail*disk.bsize<p.duration*32000+256*1024**2)throw new Error('No hay espacio suficiente para el audio temporal. Libera espacio y vuelve a intentar.');
     update('audio',40,'Preparando la pista de audio seleccionada…');const audio=path.join(temp,'audio.wav');
-    await this.process(settings.ffmpegPath,['-v','error','-nostdin','-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,webm,avi,mpegts,ogg,asf,mpeg','-i',source,'-map',`0:${options.audioIndex}`,'-vn','-ac','1','-ar','16000','-c:a','pcm_s16le','-progress','pipe:1',audio],line=>{if(line.startsWith('out_time_us='))update('audio',40+Number(line.slice(12))/1e6/p.duration*10,'Preparando la pista de audio seleccionada…');},job);
+    await this.process(settings.ffmpegPath,['-v','error','-nostdin','-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,webm,avi,mpegts,ogg,asf,mpeg','-i',source,'-map',`0:${options.audioIndex}`,'-vn','-t',String(p.duration),'-af','aresample=16000:async=1:first_pts=0','-ac','1','-ar','16000','-c:a','pcm_s16le','-progress','pipe:1',audio],line=>{if(line.startsWith('out_time_us='))update('audio',40+Number(line.slice(12))/1e6/p.duration*10,'Preparando la pista de audio seleccionada…');},job);
     update('dialogue',50,'Transcribiendo diálogos en este equipo…');let workerError='';let done=false;
-    await this.process(await this.python(),[worker,'--model-dir',this.model(),'--audio',audio,'--language',options.language],line=>{let event;try{event=JSON.parse(line);}catch{return;}if(event.error){workerError=transcriptionMessage(String(event.error));throw new Error(workerError);}if(event.done)done=true;if(event.progress!==undefined)update('dialogue',50+Number(event.progress)*49,'Transcribiendo diálogos en este equipo…');if(event.segment){const s=event.segment;if(Number.isFinite(s.start)&&Number.isFinite(s.end)&&s.end>s.start&&s.start<p.duration&&typeof s.text==='string')transcript.push({...s,id:`line-${transcript.length+1}`,start:Math.max(0,s.start),end:Math.min(p.duration,s.end)});}},job).catch(e=>{throw new Error(workerError||transcriptionFailure(e));});
+    await this.process(await this.python(),[worker,'--model-dir',this.model(),'--audio',audio,'--language',options.language,'--checkpoint-dir',checkpoint],line=>{let event;try{event=JSON.parse(line);}catch{return;}if(event.error){workerError=transcriptionMessage(String(event.error));throw new Error(workerError);}if(event.done)done=true;if(event.progress!==undefined)update('dialogue',50+Number(event.progress)*49,'Transcribiendo diálogos. Se reutilizan los minutos guardados.');if(event.segment){const s=event.segment;if(Number.isFinite(s.start)&&Number.isFinite(s.end)&&s.end>s.start&&s.start<p.duration&&typeof s.text==='string')transcript.push({...s,id:`line-${transcript.length+1}`,start:Math.max(0,s.start),end:Math.min(p.duration,s.end)});}},job).catch(e=>{throw new Error(workerError||transcriptionFailure(e));});
     if(!done)throw new Error('La transcripción terminó sin confirmar sus resultados.');
    }
    if(job.cancelled)throw new Error('Cancelado');
-   const result:AnalysisResult={schemaVersion:1,projectId:id,createdAt:timestamp(),options,shots,transcript,dialogueStatus,editingSignals:signals.finish()};
-   await this.write(id,'analysis.json',result);terminal={status:'completed',phase:'done',progress:100,message:`Análisis guardado: ${shots.length} ${shots.length===1?'plano':'planos'} y ${transcript.length} fragmentos de diálogo.`,updatedAt:timestamp()};
+   if(await sourceSignature(source)!==sourceKey)throw new Error('La película cambió durante el análisis.');
+   const result:AnalysisResult={schemaVersion:1,projectId:id,createdAt:timestamp(),options,...shotData,transcript,dialogueStatus};
+   await this.write(id,'analysis.json',result);terminal={status:'completed',phase:'done',progress:100,message:`Análisis guardado: ${shotData.shots.length} ${shotData.shots.length===1?'plano':'planos'} y ${transcript.length} fragmentos de diálogo.`,updatedAt:timestamp()};
   }catch(e){terminal={...job.job,status:job.cancelled?'cancelled':'failed',message:job.cancelled?'Análisis cancelado. Se conservan los resultados anteriores.':(e as Error).message.slice(0,500),updatedAt:timestamp()};}
   finally{try{await rm(temp,{recursive:true,force:true});await this.write(id,'analysis-job.json',terminal??job.job);}finally{this.active=null;}}
  }

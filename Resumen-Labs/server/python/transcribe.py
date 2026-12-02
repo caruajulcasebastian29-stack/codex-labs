@@ -11,6 +11,7 @@ def main():
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--download', choices=['small', 'tiny'])
     parser.add_argument('--audio')
+    parser.add_argument('--checkpoint-dir', type=Path)
     parser.add_argument('--language', default='auto')
     args = parser.parse_args()
     try:
@@ -30,28 +31,61 @@ def main():
         return 0
     if not ready:
         raise RuntimeError('Falta el modelo local. Ejecuta npm run setup:ai.')
-    model = WhisperModel(args.model_dir, device='cpu', compute_type='int8', cpu_threads=max(1, min(4, os.cpu_count() or 1)), local_files_only=True)
+    model = None
+    if args.checkpoint_dir:
+        args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     with wave.open(args.audio, 'rb') as audio:
         if audio.getframerate() != 16000 or audio.getnchannels() != 1 or audio.getsampwidth() != 2:
             raise RuntimeError('El audio de trabajo no tiene el formato esperado.')
         total = audio.getnframes() / 16000
-        offset = 0.0
+        offset = 0
         while offset < total:
-            # 60 seconds, with 1 second of preceding context at each boundary.
-            start = max(0, offset - 1)
-            audio.setpos(round(start * 16000))
-            samples = np.frombuffer(audio.readframes(61 * 16000 if offset else 60 * 16000), dtype=np.int16).astype(np.float32) / 32768.0
-            segments, info = model.transcribe(samples, language=None if args.language == 'auto' else args.language, beam_size=5, word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
-            for segment in segments:
-                # Keep words in the new interval to avoid repeating overlap text.
-                words = [{'start': round(w.start + start, 3), 'end': round(min(w.end + start, total), 3), 'text': w.word} for w in (segment.words or []) if w.end + start > offset and w.start + start < total]
-                if not words:
-                    continue
-                text = ''.join(w['text'] for w in words).strip()
-                if text:
-                    emit({'segment': {'start': max(offset, words[0]['start']), 'end': words[-1]['end'], 'text': text, 'words': words, 'language': info.language}})
-            offset = min(total, offset + 60)
-            emit({'progress': offset / total if total else 1})
+            checkpoint = args.checkpoint_dir / f'{offset}.json' if args.checkpoint_dir else None
+            saved = None
+            if checkpoint:
+                try:
+                    value = json.loads(checkpoint.read_text(encoding='utf-8'))
+                    rows = value['segments']
+                    if value['total'] == total and isinstance(rows, list) and all(
+                        isinstance(row, dict) and isinstance(row.get('start'), (int, float)) and
+                        isinstance(row.get('end'), (int, float)) and row.get('end') > row.get('start') and
+                        isinstance(row.get('text'), str) and isinstance(row.get('words'), list)
+                        for row in rows
+                    ):
+                        saved = rows
+                except (FileNotFoundError, ValueError, KeyError, TypeError):
+                    pass
+            if saved is None:
+                if model is None:
+                    model = WhisperModel(args.model_dir, device='cpu', compute_type='int8',
+                                         cpu_threads=max(1, min(4, os.cpu_count() or 1)),
+                                         local_files_only=True)
+                # Read 60 new seconds with one second of preceding context.
+                start = max(0, offset - 1)
+                audio.setpos(start * 16000)
+                samples = np.frombuffer(audio.readframes(61 * 16000 if offset else 60 * 16000),
+                                        dtype=np.int16).astype(np.float32) / 32768.0
+                segments, info = model.transcribe(samples, language=None if args.language == 'auto' else args.language,
+                                                  beam_size=5, word_timestamps=True, vad_filter=True,
+                                                  condition_on_previous_text=False)
+                saved = []
+                for segment in segments:
+                    words = [{'start': round(w.start + start, 3), 'end': round(min(w.end + start, total), 3),
+                              'text': w.word} for w in (segment.words or [])
+                             if w.end + start > offset and w.start + start < total]
+                    text = ''.join(w['text'] for w in words).strip()
+                    if text:
+                        saved.append({'start': max(offset, words[0]['start']), 'end': words[-1]['end'],
+                                      'text': text, 'words': words, 'language': info.language})
+                if checkpoint:
+                    temporary = checkpoint.with_suffix('.tmp')
+                    temporary.write_text(json.dumps({'total': total, 'segments': saved}, ensure_ascii=False),
+                                         encoding='utf-8')
+                    os.replace(temporary, checkpoint)
+            for segment in saved:
+                emit({'segment': segment})
+            offset += 60
+            emit({'progress': min(total, offset) / total})
     emit({'done': True})
     return 0
 

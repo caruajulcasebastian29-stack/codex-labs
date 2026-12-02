@@ -1,5 +1,5 @@
 import {randomUUID,createHash} from 'node:crypto';
-import {readFile,writeFile,mkdir,rm,stat,statfs} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {z} from 'zod';
 import {EditingScriptInput,type EditingChapter,type EditingScript,type EditingUnit,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
@@ -12,14 +12,17 @@ import {LocalScriptRetrieval,rankVisualVectors,InvalidRetrievalQueryError,type R
 import {RETRIEVAL_RECIPE,RETRIEVAL_ARTIFACTS} from './retrieval-artifacts';import {searchFrame} from './retrieval-frames';import {extractSceneFrame} from './frame-extraction';
 import {OllamaSemanticModel,type SemanticModel} from './semantic-model';
 import {PiperProvider,command,type VoiceProvider} from './voices';import {EVIDENCE_POLICY,EVIDENCE_ARTIFACTS} from './visual-entailment';
-import type {Cuts} from './cuts';
+import {frameCounts,type Cuts} from './cuts';
+import {automaticStoryRange} from './story-boundaries';
+import {assembleNarratedCuts, type BlockTiming, type MountedBlock, pcmSamples} from './script-mount';
 const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const Vector=z.array(z.number().finite()).length(768);
 const Indexed=z.object({key:z.string(),id:z.string(),vector:Vector}).strict();
 type Match={unitId:string;textHash:string;query:string;start:number;end:number;reason:string;windowId:string;verification:'model'};
 type SearchResult={revision:string;scriptRevision:string;source:string;model:string;modelIdentity:string;policy:string;start:number;end:number;matches:Match[];pending:{unitId:string;reason:string;exhausted?:boolean}[];checks?:{unitId:string;query:string;windowId:string;start:number;end:number;accepted:boolean;answer:Awaited<ReturnType<SemanticModel['verify']>>}[];checked:Record<string,string[]>;limits?:Record<string,number>;reviewed:boolean;reviewedCutRevision?:string;reviewedChapter?:EditingChapter};
 type Job={status:string;progress:number;message:string;startedAt?:string;operationStartedAt?:string;current?:{unit:number;units:number;query:string;candidate?:number;candidates?:number}};
-type Narration={revision:string;scriptRevision:string;seconds:number;file:string;sha256:string;chapter?:EditingChapter;options?:z.infer<typeof EditingVoiceInput>|{max:string;rex:string}};
+type Combined={revision:string;scriptRevision:string;file:string;cutRevision:string;voiceRevision:string;timeline?:MountedBlock[]};
+type Narration={timing?:BlockTiming[];revision:string;scriptRevision:string;seconds:number;file:string;sha256:string;chapter?:EditingChapter;options?:z.infer<typeof EditingVoiceInput>|{max:string;rex:string}};
 export class ScriptEditing{
  private active:{id:string;controller:AbortController;job:Job}|null=null;private locked=false;private terminalFallback=new Map<string,Job>();
  constructor(private engine:Engine,private projects:Projects,private analysis:Analysis,private cuts:Cuts,private retrievalFactory:()=>RetrievalModel=()=>new LocalScriptRetrieval(),private visual:SemanticModel=new OllamaSemanticModel(undefined,async()=>(await engine.settings()).ffmpegPath),private voice:VoiceProvider=new PiperProvider(engine)){}
@@ -28,7 +31,7 @@ export class ScriptEditing{
  private async read<T>(id:string,name:string):Promise<T|null>{try{return JSON.parse(await readFile(this.file(id,name),'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}}
  private async write(id:string,name:string,value:unknown){const file=this.file(id,name),temp=file+'.'+randomUUID()+'.tmp';try{await writeFile(temp,JSON.stringify(value));await replaceFile(temp,file);}finally{await rm(temp,{force:true});}}
  private async source(id:string){const p=await this.projects.get(id),a=await this.analysis.state(id);if(!a.result||a.job.status==='running')throw new ProjectError('Prepara los planos de la película. No es necesario transcribir para usar tu guion.',409);const shots=a.result.shots.filter(shot=>shot.start<p.duration).map(shot=>({...shot,end:Math.min(shot.end,p.duration)}));return {project:p,analysis:{...a.result,shots},key:digest({media:await sourceSignature(await this.projects.media(id)),shots,recipe:RETRIEVAL_RECIPE,models:RETRIEVAL_ARTIFACTS.map(a=>a.sha256)})};}
- async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:{revision:string;scriptRevision:string;file:string;cutRevision:string;voiceRevision:string}|null;stale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const [script,result,narration,combined,saved]=await Promise.all([this.read<EditingScript>(id,'editing-script.json'),this.read<SearchResult>(id,'editing-matches.json'),this.read<Narration>(id,'editing-narration.json'),this.read<{revision:string;scriptRevision:string;file:string;cutRevision:string;voiceRevision:string}>(id,'editing-combined.json'),this.read<Job>(id,'editing-job.json')]);let stale=false;if(result)try{stale=result.source!==(await this.source(id)).key||result.scriptRevision!==script?.revision||result.policy!==EVIDENCE_POLICY;}catch{stale=true;}const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?activeAtRead.job:this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;return {script,result,narration:currentNarration,combined:combinedReady?combined:null,stale,job};}
+ async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;stale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const [script,result,narration,combined,saved]=await Promise.all([this.read<EditingScript>(id,'editing-script.json'),this.read<SearchResult>(id,'editing-matches.json'),this.read<Narration>(id,'editing-narration.json'),this.read<Combined>(id,'editing-combined.json'),this.read<Job>(id,'editing-job.json')]);let stale=false;if(result)try{stale=result.source!==(await this.source(id)).key||result.scriptRevision!==script?.revision||result.policy!==EVIDENCE_POLICY;}catch{stale=true;}const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?activeAtRead.job:this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;return {script,result,narration:currentNarration,combined:combinedReady?combined:null,stale,job};}
  private async lock<T>(work:()=>Promise<T>){if(this.isRunning()||this.cuts.isRunning())throw new ProjectError('Espera o cancela la tarea en curso.',409);this.locked=true;try{return await work();}finally{this.locked=false;}}
  async save(id:string,input:z.infer<typeof EditingScriptInput>){return this.lock(async()=>{await this.projects.get(id);const old=await this.read<EditingScript>(id,'editing-script.json');if(old){await mkdir(this.file(id,'editing-script-history'),{recursive:true});await writeFile(this.file(id,'editing-script-history/'+old.revision+'.json'),JSON.stringify(old));}const script={...input,revision:randomUUID(),createdAt:new Date().toISOString()};await this.write(id,'editing-script.json',script);return this.state(id);});}
  async capabilities(){return {models:await this.visual.models(),voices:(await this.voice.list()).map(({modelPath,...voice})=>voice)};}
@@ -37,8 +40,20 @@ export class ScriptEditing{
  private async begin(id:string,message:string){const active={id,controller:new AbortController(),job:{status:'running',progress:0,message,startedAt:new Date().toISOString(),operationStartedAt:new Date().toISOString()} as Job};await this.write(id,'editing-job.json',active.job);this.active=active;this.terminalFallback.delete(id);return active;}
  private async progress(active:NonNullable<ScriptEditing['active']>,progress:number,message:string,current?:Job['current']){active.job={status:'running',progress,message,startedAt:active.job.startedAt,operationStartedAt:active.job.message===message?active.job.operationStartedAt:new Date().toISOString(),...(current?{current}:{})};await this.write(active.id,'editing-job.json',active.job);}
  private async terminal(active:NonNullable<ScriptEditing['active']>,error?:unknown){const terminal:Job={...active.job,status:error?active.controller.signal.aborted?'cancelled':'failed':'completed',message:error?active.controller.signal.aborted?'Tarea cancelada. Se conservan los resultados completos.':(error as Error).message:active.job.message};try{await this.write(active.id,'editing-job.json',terminal);}catch(e){this.terminalFallback.set(active.id,{...terminal,status:'failed',message:'No se pudo guardar el estado final. Los resultados completos se conservan. '+(e as Error).message});}finally{if(this.active===active)this.active=null;}}
- async search(id:string,input:z.infer<typeof ScriptSearchInput>){return this.lock(async()=>{const script=await this.current(id,input.revision),source=await this.source(id);if(input.end>source.project.duration||input.end<=input.start)throw new ProjectError('Revisa los límites de la historia.');const retriever=this.retrievalFactory();await retriever.assertPrepared?.();const active=await this.begin(id,'Iniciando índice visual local para el guion…');void this.match(active,script,source,input,retriever);return {job:active.job};});}
- private async match(active:NonNullable<ScriptEditing['active']>,script:EditingScript,source:Awaited<ReturnType<ScriptEditing['source']>>,input:z.infer<typeof ScriptSearchInput>,retriever:RetrievalModel){const {id,controller}=active,signal=controller.signal;const temp=this.file(id,'.editing-'+randomUUID());try{
+ async search(id:string,input:z.infer<typeof ScriptSearchInput>){
+  return this.lock(async()=>{
+   const script=await this.current(id,input.revision),source=await this.source(id);
+   const automatic=automaticStoryRange(source.analysis,source.project.duration);
+   const start=input.start??automatic.start,end=input.end??automatic.end;
+   if(end>source.project.duration||end<=start)throw new ProjectError('Revisa los límites de la historia.');
+   const retriever=this.retrievalFactory();
+   await retriever.assertPrepared?.();
+   const active=await this.begin(id,'Iniciando índice visual local para el guion…');
+   void this.match(active,script,source,{...input,start,end},retriever);
+   return {job:active.job};
+  });
+ }
+ private async match(active:NonNullable<ScriptEditing['active']>,script:EditingScript,source:Awaited<ReturnType<ScriptEditing['source']>>,input:z.infer<typeof ScriptSearchInput>&{start:number;end:number},retriever:RetrievalModel){const {id,controller}=active,signal=controller.signal;const temp=this.file(id,'.editing-'+randomUUID());try{
   await mkdir(temp);await retriever.start(signal);const settings=await this.engine.settings(),media=await this.projects.media(id);const windows=studyWindows(source.analysis.shots,source.project.duration).filter(w=>w.end>input.start&&w.start<input.end).map(w=>{const start=Math.max(input.start,w.start),end=Math.min(input.end,w.end);return {...w,start,end,sampleTimes:frameTimes(start,end)};}).filter(w=>w.end-w.start>=1/30);if(!windows.length)throw Error('Los límites no incluyen un plano completo. Amplía el intervalo de la historia.');
   const key=digest({source:source.key,start:input.start,end:input.end}),folder=this.file(id,'editing-index-'+key);await mkdir(folder,{recursive:true});const rows:{id:string;vector:number[]}[]=[];
   for(const [i,window] of windows.entries()){signal.throwIfAborted();await this.current(id,script.revision,source.key);await this.progress(active,Math.floor(i/windows.length*45),`Índice visual: ${i} de ${windows.length} fragmentos completos. Se guarda cada fragmento.`);const file=path.join(folder,digest(window)+'.json');let cached:z.infer<typeof Indexed>|null=null;try{const candidate=Indexed.safeParse(JSON.parse(await readFile(file,'utf8')));if(candidate.success&&candidate.data.key===key&&candidate.data.id===window.id)cached=candidate.data;}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT'&&!(e instanceof SyntaxError))throw e;}
@@ -168,37 +183,46 @@ export class ScriptEditing{
    return {job:active.job};
   });
  }
- private async speak(active:NonNullable<ScriptEditing['active']>,script:EditingScript,input:z.infer<typeof EditingVoiceInput>,voice:Awaited<ReturnType<VoiceProvider['list']>>[number],chapter?:EditingChapter){const {id,controller}=active,signal=controller.signal;const folder=this.file(id,'editing-voice-cache');let unpublished:string|undefined;try{await mkdir(folder,{recursive:true});const settings=await this.engine.settings(),files:string[]=[];const deliveryRecipe=createHash('sha256').update(await readFile(fileURLToPath(new URL('../python/synthesize_voice.py',import.meta.url)))).digest('hex');const signature=await this.voice.signature(voice);for(const [i,unit] of script.units.entries()){await this.current(id,script.revision);await this.progress(active,Math.floor(i/script.units.length*95),`Narrando bloque ${i+1} de ${script.units.length}.`);const key=digest({recipe:1,deliveryRecipe,text:unit.text,signature,speed:input.speed}),file=path.join(folder,key+'.wav');let valid=false;try{valid=(await readFile(file+'.sha256','utf8'))===createHash('sha256').update(await readFile(file)).digest('hex');}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
-   if(!valid){const tmp=path.join(folder,key+'.tmp.wav'),normalized=path.join(folder,key+'.ready.wav');try{await this.voice.synthesize(voice,unit.text,input.speed,tmp,signal,'storyteller');await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-i',tmp,'-ar','48000','-ac','1','-c:a','pcm_s16le',normalized],signal);await replaceFile(normalized,file);await writeFile(file+'.sha256',createHash('sha256').update(await readFile(file)).digest('hex'));}finally{await rm(tmp,{force:true});await rm(normalized,{force:true});}}files.push(key+'.wav');}
-   await writeFile(path.join(folder,'join.txt'),files.map(f=>`file '${f}'`).join('\n'));const out=path.join(folder,'narration-'+randomUUID()+'.wav');unpublished=out;await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-c:a','pcm_s16le',out],signal,'',folder);const seconds=await this.duration(out,signal);await this.current(id,script.revision);await this.write(id,'editing-narration.json',{revision:randomUUID(),scriptRevision:script.revision,seconds,chapter,options:input,file:path.relative(this.projects.folder(id),out),sha256:await hashRenderFile(out)} satisfies Narration);unpublished=undefined;await this.progress(active,100,'Narración completa. Puedes descargarla o unirla con los cortes sin audio original.');await this.terminal(active);
+ private async speak(active:NonNullable<ScriptEditing['active']>,script:EditingScript,input:z.infer<typeof EditingVoiceInput>,voice:Awaited<ReturnType<VoiceProvider['list']>>[number],chapter?:EditingChapter){const {id,controller}=active,signal=controller.signal;const folder=this.file(id,'editing-voice-cache');let unpublished:string|undefined;try{await mkdir(folder,{recursive:true});const settings=await this.engine.settings(),files:string[]=[],timing:BlockTiming[]=[];let samples=0;const deliveryRecipe=createHash('sha256').update(await readFile(fileURLToPath(new URL('../python/synthesize_voice.py',import.meta.url)))).digest('hex');const signature=await this.voice.signature(voice);for(const [i,unit] of script.units.entries()){await this.current(id,script.revision);await this.progress(active,Math.floor(i/script.units.length*95),`Narrando bloque ${i+1} de ${script.units.length}.`);const key=digest({recipe:1,deliveryRecipe,text:unit.text,signature,speed:input.speed}),file=path.join(folder,key+'.wav');let valid=false;try{valid=(await readFile(file+'.sha256','utf8'))===createHash('sha256').update(await readFile(file)).digest('hex');}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
+   if(!valid){const tmp=path.join(folder,key+'.tmp.wav'),normalized=path.join(folder,key+'.ready.wav');try{await this.voice.synthesize(voice,unit.text,input.speed,tmp,signal,'storyteller');await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-i',tmp,'-ar','48000','-ac','1','-c:a','pcm_s16le',normalized],signal);await replaceFile(normalized,file);await writeFile(file+'.sha256',createHash('sha256').update(await readFile(file)).digest('hex'));}finally{await rm(tmp,{force:true});await rm(normalized,{force:true});}}const start=samples;
+   samples+=pcmSamples(await readFile(file));
+   timing.push({unitId:unit.id,start:start/48000,end:samples/48000});
+   files.push(key+'.wav');
+  }
+   await writeFile(path.join(folder,'join.txt'),files.map(f=>`file '${f}'`).join('\n'));const out=path.join(folder,'narration-'+randomUUID()+'.wav');unpublished=out;await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-c:a','pcm_s16le',out],signal,'',folder);const seconds=await this.duration(out,signal);if(Math.abs(seconds-samples/48000)>.002)throw Error('La narración no conserva la duración de todos sus bloques.');await this.current(id,script.revision);await this.write(id,'editing-narration.json',{revision:randomUUID(),scriptRevision:script.revision,seconds,chapter,timing,options:input,file:path.relative(this.projects.folder(id),out),sha256:await hashRenderFile(out)} satisfies Narration);unpublished=undefined;await this.progress(active,100,'Narración completa. Puedes descargarla o unirla con los cortes sin audio original.');await this.terminal(active);
  }catch(e){await this.terminal(active,e);}finally{if(unpublished)await rm(unpublished,{force:true}).catch(()=>{});}}
  private async duration(file:string,signal:AbortSignal){const settings=await this.engine.settings(),probe=JSON.parse(await command(settings.ffprobePath,['-v','error','-show_entries','format=duration','-of','json',file],signal));const seconds=Number(probe.format.duration);if(!Number.isFinite(seconds)||seconds<=0)throw Error('Duración de archivo no válida.');return seconds;}
- async combine(id:string,revision:string){return this.lock(async()=>{const state=await this.state(id),cuts=await this.cuts.state(id);if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||!state.narration||!cuts.result||cuts.resultStale||cuts.plan?.scriptRevision!==state.script.revision||state.result.reviewedCutRevision&&state.result.reviewedCutRevision!==cuts.plan.revision)throw new ProjectError('Exporta los cortes revisados y genera la voz actual antes de unir.',409);const active=await this.begin(id,'Uniendo cortes silenciosos con la narración…');void this.join(active,state.script,state.narration,cuts.result.runId,state.result.source);return {job:active.job};});}
- private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string){
+ async combine(id:string,revision:string){
+  return this.lock(async()=>{
+   const state=await this.state(id),cuts=await this.cuts.state(id);
+   if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||!state.narration||!cuts.result||cuts.resultStale||cuts.plan?.scriptRevision!==state.script.revision||state.result.reviewedCutRevision&&state.result.reviewedCutRevision!==cuts.plan.revision)throw new ProjectError('Exporta los cortes revisados y genera la voz actual antes de unir.',409);
+   if(!state.narration.timing)throw new ProjectError('Genera de nuevo la narración para recuperar el tiempo de cada frase. Se reutiliza el audio compatible guardado.',409);
+   const chapter=cuts.plan.chapter;
+   const units=chapter?state.script.units.slice(chapter.from-1,chapter.to):state.script.units;
+   const active=await this.begin(id,'Preparando el montaje por bloques del guion…');
+   void this.join(active,state.script,state.narration,cuts.result.runId,state.result.source,units,cuts.plan.clips);
+   return {job:active.job};
+  });
+ }
+ private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:{id:string;start:number;end:number;reason:string}[]){
   const {id,controller}=active,signal=controller.signal;
   const file='editing-final-'+randomUUID()+'.mp4',out=this.file(id,file);
   try{
    const video=await this.cuts.media(id,run),audio=this.file(id,narration.file),settings=await this.engine.settings();
-   const videoSeconds=await this.duration(video,signal),total=Math.max(videoSeconds,narration.seconds);
+   const videoHash=await hashRenderFile(video);
    if(await hashRenderFile(audio)!==narration.sha256)throw Error('La narración guardada cambió.');
-   const needsHold=narration.seconds-videoSeconds>1/60;
-   const videoBytes=(await stat(video)).size;
-   const estimated=Math.ceil(videoBytes*(needsHold?total/videoSeconds*1.3:1)+total*32000+64*1024**2);
-   const disk=await statfs(this.projects.folder(id));
-   if(disk.bavail*disk.bsize<estimated)throw Error(`Libera ${Math.ceil(estimated/1024**2)} MB para montar el video. Los cortes y la narración se conservan.`);
-   const videoArgs=needsHold?['-vf',`tpad=stop_mode=clone:stop_duration=${total-videoSeconds}`,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-threads','2']:['-c:v','copy'];
-   const timeout=Math.min(6*60*60*1000,Math.max(30*60*1000,total*4000));
-   await command(settings.ffmpegPath,[
-    '-v','error','-nostdin','-y','-i',video,'-i',audio,'-map','0:v:0','-map','1:a:0',
-    ...videoArgs,'-af',`apad=pad_dur=${Math.max(0,total-narration.seconds)}`,'-t',String(total),
-    '-c:a','aac','-movflags','+faststart',out
-   ],signal,'',undefined,timeout);
-   if(Math.abs(await this.duration(out,signal)-total)>.25)throw Error('El montaje final perdió duración.');
+   const timeline=await assembleNarratedCuts({
+    settings,video,audio,out,units,clips,timing:narration.timing??[],expectedFrames:frameCounts(clips),
+    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,recipe:1})),signal,
+    onProgress:async(index,total)=>this.progress(active,Math.floor(index/total*95),`Ajustando imagen y narración: bloque ${index+1} de ${total}.`)
+   });
+   if(await hashRenderFile(video)!==videoHash||await hashRenderFile(audio)!==narration.sha256)throw Error('Los archivos del montaje cambiaron durante la exportación.');
    await this.current(id,script.revision,source);
    const currentCuts=await this.cuts.state(id),currentVoice=await this.read<Narration>(id,'editing-narration.json');
    if(currentCuts.stale||currentCuts.resultStale||currentCuts.result?.runId!==run||currentVoice?.revision!==narration.revision)throw Error('Los cortes o la voz cambiaron antes de terminar.');
-   await this.write(id,'editing-combined.json',{revision:randomUUID(),scriptRevision:script.revision,file,cutRevision:run,voiceRevision:narration.revision,scope:'Unión preliminar sin sincronización fina. Se conserva todo el audio y todos los cortes; el tramo corto se rellena con silencio o último fotograma.'});
-   await this.progress(active,100,'Montaje preliminar listo. La segunda app ajustará la sincronización fina.');
+   signal.throwIfAborted();
+   await this.write(id,'editing-combined.json',{revision:randomUUID(),scriptRevision:script.revision,file,cutRevision:run,voiceRevision:narration.revision,timeline} satisfies Combined);
+   await this.progress(active,100,'Montaje con la narración alineada por bloques listo para revisar.');
    await this.terminal(active);
   }catch(error){await rm(out,{force:true}).catch(()=>{});await this.terminal(active,error);}
  }

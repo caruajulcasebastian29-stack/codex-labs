@@ -18,7 +18,7 @@ type Plan={revision:string;source:string;clips:Cut[];narration:string;reviewed:b
 type Job={status:string;progress:number;message:string};
 type Result={revision:string;runId:string;duration:number};
 const fps=30;
-function frameCounts(clips:Cut[]){
+export function frameCounts(clips:Cut[]){
  let ideal=0,previous=0;
  return clips.map(clip=>{
   ideal+=(clip.end-clip.start)*fps;

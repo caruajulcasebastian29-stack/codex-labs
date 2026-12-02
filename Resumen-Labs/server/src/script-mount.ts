@@ -1,0 +1,127 @@
+import {mkdir,readFile,rm,stat,statfs,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {replaceFile} from './atomic-files';
+import {hashRenderFile} from './render-cache';
+import {command} from './voices';
+
+const fps = 30;
+export type BlockTiming = {unitId:string;start:number;end:number};
+export type MountedBlock = {
+ unitId:string;
+ text:string;
+ source:{start:number;end:number};
+ narration:{start:number;end:number};
+ output:{start:number;end:number};
+ speed:number;
+ holdSeconds:number;
+ transition:'cut'|null;
+};
+
+export function pcmSamples(wave: Buffer) {
+ const invalid = () => Error('El archivo de voz del bloque no contiene PCM mono de 48 kHz válido.');
+ if (wave.length < 44 || wave.toString('ascii',0,4) !== 'RIFF' || wave.toString('ascii',8,12) !== 'WAVE') throw invalid();
+ let pcm = false;
+ for (let offset=12; offset+8<=wave.length;) {
+  const id=wave.toString('ascii',offset,offset+4);
+  const size=wave.readUInt32LE(offset+4), start=offset+8;
+  if (start+size>wave.length) throw invalid();
+  if (id==='fmt ' && size>=16) {
+   pcm=wave.readUInt16LE(start)===1 && wave.readUInt16LE(start+2)===1 &&
+       wave.readUInt32LE(start+4)===48000 && wave.readUInt16LE(start+14)===16;
+  }
+  if (id==='data' && pcm && size>0 && size%2===0) return size/2;
+  offset=start+size+(size%2);
+ }
+ throw invalid();
+}
+
+export async function assembleNarratedCuts(input: {
+ settings:{ffmpegPath:string;ffprobePath:string};video:string;audio:string;out:string;folder:string;signal:AbortSignal;
+ units:{id:string;text:string}[];clips:{start:number;end:number}[];timing:BlockTiming[];expectedFrames:number[];
+ onProgress:(index:number,total:number)=>Promise<void>;
+}):Promise<MountedBlock[]> {
+ const {settings,video,audio,out,folder,signal,units,clips,timing,expectedFrames,onProgress}=input;
+ if (!units.length || units.length!==timing.length || clips.length!==units.length || expectedFrames.length!==units.length) {
+  throw Error('Los cortes y la narración no contienen los mismos bloques del guion.');
+ }
+ const silent=JSON.parse(await command(settings.ffprobePath,[
+  '-v','error','-show_entries','stream=codec_type,nb_frames','-of','json',video
+ ],signal));
+ if(silent.streams?.length!==1||silent.streams[0].codec_type!=='video'||
+    Number(silent.streams[0].nb_frames)!==expectedFrames.reduce((sum,frames)=>sum+frames,0)) {
+  throw Error('La exportación de cortes cambió. Vuelve a exportar los cortes sin audio antes de montar.');
+ }
+ const timeline:MountedBlock[]=[], files:string[]=[];
+ let sourceFrame=0, outputFrame=0, outputBytes=0, lastVoiceEnd=0;
+ await mkdir(folder,{recursive:true});
+ const disk=await statfs(folder);
+ const estimate=(await stat(video)).size + (await stat(audio)).size + 64*1024**2;
+ if (disk.bavail*disk.bsize<estimate) throw Error('Libera espacio para montar el video. Se conservan los cortes y la narración.');
+
+ for (const [index,unit] of units.entries()) {
+  signal.throwIfAborted();
+  const voice=timing[index],clip=clips[index],decodedFrames=expectedFrames[index];
+  if (voice.unitId!==unit.id || !Number.isFinite(voice.end) || voice.start!==lastVoiceEnd || voice.end<=voice.start ||
+      !Number.isInteger(decodedFrames) || decodedFrames<=0) throw Error('La posición de un bloque de voz no coincide con el guion revisado.');
+  lastVoiceEnd=voice.end;
+  // Round absolute endpoints. Rounding every duration would accumulate drift.
+  const final=index===units.length-1;
+  const targetEnd=Math.max(outputFrame+1,final?Math.ceil(voice.end*fps-1e-7):Math.round(voice.end*fps));
+  if (Math.abs(targetEnd/fps-voice.end)>=1/fps+1e-6) throw Error('Hay bloques de voz demasiado breves para mantener la sincronización.');
+  const frames=targetEnd-outputFrame;
+  // Keep the center of verified footage when shortening it. Slow a short
+  // shot by at most 20%, then hold its last verified frame for any remainder.
+  const usedFrames=Math.min(decodedFrames,frames);
+  const inset=Math.floor((decodedFrames-usedFrames)/2);
+  const stretch=Math.min(1.25,frames/usedFrames);
+  const holdSeconds=Math.max(0,(frames-usedFrames*stretch)/fps);
+  const name=`block-${index+1}.mp4`,part=path.join(folder,name),temporary=part+'.tmp.mp4';
+  await onProgress(index,units.length);
+  let reusable=false;
+  try{reusable=(await readFile(part+'.sha256','utf8'))===await hashRenderFile(part);}
+  catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
+  if (!reusable) {
+   try {
+    await command(settings.ffmpegPath,[
+     '-v','error','-nostdin','-y','-ss',String((sourceFrame+inset)/fps),'-t',String(usedFrames/fps),'-i',video,
+     '-map','0:v:0','-an','-vf',`trim=end_frame=${usedFrames},setpts=${stretch}*(PTS-STARTPTS),fps=${fps}:eof_action=pass,tpad=stop_mode=clone:stop_duration=${holdSeconds+0.1}`,
+     '-frames:v',String(frames),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p',
+     '-threads','2','-video_track_timescale','90000',temporary
+    ],signal);
+    const probe=JSON.parse(await command(settings.ffprobePath,['-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','json',temporary],signal));
+    if(Number(probe.streams?.[0]?.nb_frames)!==frames)throw Error(`El montaje perdió fotogramas en el bloque ${index+1}.`);
+    signal.throwIfAborted();
+    await replaceFile(temporary,part);
+    await writeFile(part+'.sha256',await hashRenderFile(part));
+   } finally {await rm(temporary,{force:true});}
+  }
+  files.push(name);
+  outputBytes+=(await stat(part)).size;
+  timeline.push({
+   unitId:unit.id,text:unit.text,
+   source:{start:Math.min(clip.end,clip.start+inset/fps),end:Math.min(clip.end,clip.start+(inset+usedFrames)/fps)},
+   narration:{start:voice.start,end:voice.end},output:{start:outputFrame/fps,end:targetEnd/fps},
+   speed:1/stretch,holdSeconds,transition:index?'cut':null
+  });
+  sourceFrame+=decodedFrames;
+  outputFrame=targetEnd;
+ }
+
+ const free=await statfs(folder);
+ if(free.bavail*free.bsize<outputBytes+(await stat(audio)).size+64*1024**2)throw Error('Libera espacio para unir el montaje. Los bloques ya terminados se conservan.');
+ await writeFile(path.join(folder,'join.txt'),files.map(name=>`file '${name}'`).join('\n'));
+ const timeout=Math.min(6*60*60*1000,Math.max(30*60*1000,lastVoiceEnd*4000));
+ await command(settings.ffmpegPath,[
+  '-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-i',audio,
+  '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-movflags','+faststart',out
+ ],signal,'',folder,timeout);
+ const result=JSON.parse(await command(settings.ffprobePath,[
+  '-v','error','-show_entries','stream=codec_type,duration,nb_frames','-of','json',out
+ ],signal));
+ const streams=result.streams??[];
+ if(streams.length!==2 || streams[0].codec_type!=='video' || Number(streams[0].nb_frames)!==outputFrame ||
+    streams[1].codec_type!=='audio' || !(Math.abs(Number(streams[1].duration)-lastVoiceEnd)<.05)) {
+  throw Error('El montaje final no conserva todas las imágenes y la narración.');
+ }
+ return timeline;
+}

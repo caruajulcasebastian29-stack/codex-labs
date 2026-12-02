@@ -48,28 +48,96 @@ export class ScriptEditing{
   await this.progress(active,50,'Comprobando el verificador visual local…');await this.visual.assertReady?.(input.model,signal);const modelIdentity=digest({visual:await this.visual.identity?.(input.model,signal)??input.model,evidence:EVIDENCE_ARTIFACTS.map(a=>a.sha256)});
   const old=await this.read<SearchResult>(id,'editing-matches.json');const same=old&&old.start===input.start&&old.end===input.end&&old.source===source.key&&old.model===input.model&&old.modelIdentity===modelIdentity&&old.policy===EVIDENCE_POLICY;
   const result:SearchResult=same?{...old!,scriptRevision:script.revision,matches:old!.matches.filter(m=>script.units.some(u=>u.id===m.unitId&&u.visualQuery===m.query&&digest(u.text)===m.textHash)),revision:randomUUID(),reviewed:false,pending:[]}:{revision:randomUUID(),scriptRevision:script.revision,source:source.key,model:input.model,modelIdentity,policy:EVIDENCE_POLICY,start:input.start,end:input.end,matches:[],pending:[],checked:{},reviewed:false};
-  for(const [i,unit] of script.units.entries()){signal.throwIfAborted();if(result.matches.some(m=>m.unitId===unit.id))continue;const query=queries.get(unit.id)!;if(!query.vector){result.pending.push({unitId:unit.id,reason:query.error??'Búsqueda no válida.',exhausted:true});await this.write(id,'editing-matches.json',result);continue;}const vector=query.vector;
-   const unitKey=digest({unit:unit.id,text:unit.text,query:unit.visualQuery});const previousLimit=result.limits?.[unitKey]??8;const limit=input.extend?Math.min(64,previousLimit+8):previousLimit;(result.limits??={})[unitKey]=limit;const ranked=rankVisualVectors(vector,rows).slice(0,limit),used=new Set(result.matches.filter(m=>m.unitId!==unit.id).map(m=>m.windowId)),unused=ranked.filter(c=>!used.has(c.id));const candidates=[...unused.slice(0,3),...ranked.filter(c=>used.has(c.id)),...unused.slice(3)];const checked=new Set(result.checked[unitKey]??[]);let found=false,unread=0,last='Ninguna de las escenas candidatas confirmó esta idea visual. Revisa la búsqueda; no se añadió un corte de relleno.';
-   for(const [n,candidate] of candidates.entries()){if(checked.has(candidate.id))continue;const window=windows.find(w=>w.id===candidate.id)!;await this.progress(active,50+Math.floor(i/script.units.length*48),`Guion ${i+1}/${script.units.length}: comprobando candidata ${n+1}/${candidates.length}.`,{unit:i+1,units:script.units.length,query:unit.visualQuery,candidate:n+1,candidates:candidates.length});const images=[];for(const [frame,time] of window.sampleTimes.entries()){const file=path.join(temp,'verify-'+frame+'.jpg');await extractSceneFrame(settings.ffmpegPath,media,window,time,file,signal);images.push((await readFile(file)).toString('base64'));}
-    let answer:Awaited<ReturnType<SemanticModel['verify']>>;
-    try{answer=await this.visual.verify(input.model,unit.visualQuery,{id:window.id,start:window.start,end:window.end,sampleTimes:window.sampleTimes,images},signal);}
-    catch(error){
-     signal.throwIfAborted();
-     if(!(error instanceof InvalidModelAnswerError))throw error;
-     unread++;
-     continue;
+  const tiers=[8,16,32,64].map(limit=>Math.min(limit,rows.length));
+  const distinctTiers=[...new Set(tiers)];
+  const completed=new Set(result.matches.map(match=>match.unitId));
+  const attempted=new Map<string,Set<string>>();
+  const rankings=new Map<string,ReturnType<typeof rankVisualVectors>>();
+  const unread=new Map<string,number>();
+  const reasons=new Map<string,string>();
+  const pending=new Map<string,SearchResult['pending'][number]>();
+  const windowById=new Map(windows.map(window=>[window.id,window]));
+  for(const [pass,limit] of distinctTiers.entries()){
+   for(const [i,unit] of script.units.entries()){
+    signal.throwIfAborted();
+    if(completed.has(unit.id)||pending.get(unit.id)?.exhausted)continue;
+    const query=queries.get(unit.id)!;
+    if(!query.vector){
+     pending.set(unit.id,{unitId:unit.id,reason:query.error??'Búsqueda no válida.',exhausted:true});
+    }else{
+     const unitKey=digest({unit:unit.id,text:unit.text,query:unit.visualQuery});
+     const checked=new Set(result.checked[unitKey]??[]);
+     const tried=attempted.get(unit.id)??new Set<string>();
+     attempted.set(unit.id,tried);
+     let ranking=rankings.get(unit.id);
+     if(!ranking){
+      ranking=rankVisualVectors(query.vector,rows).slice(0,64);
+      rankings.set(unit.id,ranking);
+     }
+     const ranked=ranking.slice(0,limit);
+     const used=new Set(result.matches.map(match=>match.windowId));
+     const unused=ranked.filter(candidate=>!used.has(candidate.id));
+     const candidates=[...unused.slice(0,3),...ranked.filter(candidate=>used.has(candidate.id)),...unused.slice(3)];
+     for(const [n,candidate] of candidates.entries()){
+      signal.throwIfAborted();
+      if(checked.has(candidate.id)||tried.has(candidate.id))continue;
+      tried.add(candidate.id);
+      const window=windowById.get(candidate.id)!;
+      const progress=50+Math.floor((pass*script.units.length+i)/(distinctTiers.length*script.units.length)*48);
+      await this.progress(active,progress,`Guion completo · revisión ${pass+1}/${distinctTiers.length} · bloque ${i+1}/${script.units.length}.`,{
+       unit:i+1,units:script.units.length,query:unit.visualQuery,candidate:n+1,candidates:candidates.length,
+      });
+      const images=[];
+      for(const [frame,time] of window.sampleTimes.entries()){
+       const file=path.join(temp,'verify-'+frame+'.jpg');
+       await extractSceneFrame(settings.ffmpegPath,media,window,time,file,signal);
+       images.push((await readFile(file)).toString('base64'));
+      }
+      let answer:Awaited<ReturnType<SemanticModel['verify']>>;
+      try{
+       answer=await this.visual.verify(input.model,unit.visualQuery,{id:window.id,start:window.start,end:window.end,sampleTimes:window.sampleTimes,images},signal);
+      }catch(error){
+       signal.throwIfAborted();
+       if(!(error instanceof InvalidModelAnswerError))throw error;
+       unread.set(unit.id,(unread.get(unit.id)??0)+1);
+       continue;
+      }
+      signal.throwIfAborted();
+      const accepted=answer.matches&&answer.kind==='story';
+      (result.checks??=[]).push({unitId:unit.id,query:unit.visualQuery,windowId:window.id,start:window.start,end:window.end,accepted,answer});
+      if(result.checks.length>64)result.checks.shift();
+      await this.current(id,script.revision,source.key);
+      if(accepted){
+       completed.add(unit.id);
+       pending.delete(unit.id);
+       result.matches.push({unitId:unit.id,textHash:digest(unit.text),query:unit.visualQuery,start:window.start,end:window.end,reason:answer.reason,windowId:window.id,verification:'model'});
+      }else{
+       checked.add(window.id);
+       result.checked[unitKey]=[...checked];
+       reasons.set(unit.id,answer.reason);
+      }
+      result.pending=[...pending.values()];
+      await this.write(id,'editing-matches.json',result);
+      if(accepted)break;
+     }
+     if(!completed.has(unit.id)){
+      const failed=unread.get(unit.id)??0;
+      const finalPass=pass===distinctTiers.length-1;
+      const reason=!finalPass?'Se ampliará automáticamente la búsqueda para este bloque.':failed
+       ?`El modelo no pudo describir ${failed===1?'una escena candidata':failed+' escenas candidatas'}. Puedes retomar desde las comprobaciones guardadas.`
+       :reasons.get(unit.id)??'Ninguna candidata confirmó esta idea visual. Revisa la descripción o el intervalo de la película.';
+      pending.set(unit.id,{unitId:unit.id,reason,exhausted:finalPass&&failed===0});
+     }
     }
-    signal.throwIfAborted();(result.checks??=[]).push({unitId:unit.id,query:unit.visualQuery,windowId:window.id,start:window.start,end:window.end,accepted:answer.matches&&answer.kind==='story',answer});if(result.checks.length>64)result.checks.shift();await this.current(id,script.revision,source.key);if(answer.matches&&answer.kind==='story'){result.matches.push({unitId:unit.id,textHash:digest(unit.text),query:unit.visualQuery,start:window.start,end:window.end,reason:answer.reason,windowId:window.id,verification:'model'});found=true;}else{checked.add(window.id);result.checked[unitKey]=[...checked];last=answer.reason;}await this.write(id,'editing-matches.json',result);if(found)break;
+    result.pending=[...pending.values()];
+    await this.write(id,'editing-matches.json',result);
    }
-   if(!found){
-    const exhausted=unread===0&&(limit>=rows.length||limit>=64);
-    const note=limit>=rows.length?' Ya se comprobaron todas las candidatas disponibles para esta indicación.':limit>=64?' Se alcanzó el límite de 64 candidatas; precisa la búsqueda.':'';
-    const reason=unread?`El modelo no pudo describir ${unread===1?'una escena candidata':unread+' escenas candidatas'}. Puedes retomar la búsqueda desde las comprobaciones guardadas.`:last+note;
-    result.pending.push({unitId:unit.id,reason,exhausted});
-   }
-   await this.write(id,'editing-matches.json',result);
+   if(completed.size===script.units.length)break;
   }
-  await this.progress(active,100,result.pending.length?`${result.matches.length} bloques con imagen verificada; ${result.pending.length} pendientes. No se rellenan con otras escenas.`:'Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.');await this.terminal(active);
+  const order=new Map(script.units.map((unit,index)=>[unit.id,index]));
+  result.matches.sort((first,second)=>order.get(first.unitId)!-order.get(second.unitId)!);
+  await this.write(id,'editing-matches.json',result);
+  await this.progress(active,100,result.pending.length?`${result.matches.length} bloques con imagen verificada; ${result.pending.length} sin coincidencia tras la búsqueda completa.`:'Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.');await this.terminal(active);
  }catch(e){await this.terminal(active,e);}finally{retriever.close();await rm(temp,{recursive:true,force:true,maxRetries:3,retryDelay:100}).catch(()=>{});}}
  async review(id:string,revision:string,chapter?:EditingChapter){
   return this.lock(async()=>{

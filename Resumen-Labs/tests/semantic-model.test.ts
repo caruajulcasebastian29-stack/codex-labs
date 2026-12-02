@@ -68,9 +68,9 @@ it('requires independent classifier approval rather than another generated accep
  const {adapter,request}=verificationFixture(false);expect((await adapter.verify('local','La persona entra.',windows()[0],signal())).matches).toBe(false);expect(request.mock.calls.filter(call=>call[0]==='chat')).toHaveLength(1);
 });
 it('observes actual selected image bytes without narration before comparing the independent facts to exact speech',async()=>{
- const observation:SceneDescription={id:'time-card',kind:'story',description:'Una cartela indica 40 YEARS LATER.',visibleText:'40 YEARS LATER',uncertainties:[]};
+ const observation:SceneDescription={id:'time-card',kind:'story',description:'Una cartela indica 40 YEARS LATER.',visibleText:'40 YEARS LATER',uncertainties:['No se ve el lugar de la escena siguiente.']};
  const {adapter,request,evidence}=verificationFixture(true,observation),window={id:'time-card',start:20,end:22,sampleTimes:[20.5],images:['time-card-image']};
- expect(await adapter.verify('local','Cuarenta años después.',window,signal())).toMatchObject({matches:true,kind:'story',evidence:{supported:true}});
+ expect(await adapter.verify('local','Cuarenta años después.',window,signal())).toMatchObject({matches:true,kind:'story',evidence:{supported:true},observation:{description:observation.description,uncertainties:observation.uncertainties}});
  const chats=request.mock.calls.filter(call=>call[0]==='chat');expect(chats).toHaveLength(1);expect(chats[0][1]).toMatchObject({messages:[{role:'system'},{role:'user',images:['time-card-image']}]});expect((chats[0][1] as any).messages[1].content).not.toContain('Cuarenta años después.');
  expect(evidence.assess).toHaveBeenCalledWith({description:observation.description,uncertainties:observation.uncertainties},'Cuarenta años después.',expect.any(AbortSignal));expect(JSON.stringify(evidence.assess.mock.calls[0][0])).not.toContain('time-card-image');
 });

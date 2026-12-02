@@ -28,7 +28,7 @@ export const SceneSampleInputSchema=z.object({
 export type SceneSampleInput=z.infer<typeof SceneSampleInputSchema>;
 export type SceneCandidate={id:string;description:string;dialogue:string};
 export type SceneMatch={id:string|null;reason:string};
-export type SceneVerification={matches:boolean;kind:SceneDescription['kind'];reason:string;evidence?:EvidenceScore};
+export type SceneVerification={matches:boolean;kind:SceneDescription['kind'];reason:string;evidence?:EvidenceScore;observation?:Pick<SceneDescription,'description'|'uncertainties'>};
 export type SceneReadAttempt=(attempt:number,total:number,frame?:{number:number;total:number})=>Promise<void>;
 export interface SemanticModel {
  models():Promise<string[]>;
@@ -204,8 +204,9 @@ export class OllamaSemanticModel implements SemanticModel {
    this.verificationObservations.set(key,observed);
   }
   if(observed.kind!=='story')return {matches:false,kind:observed.kind,reason:('El fragmento comprobado no muestra una escena narrativa: '+observed.description).slice(0,1000)};
-  const evidence=await this.evidenceVerifier.assess({description:observed.description,uncertainties:observed.uncertainties},speech,signal);
+  const observation={description:observed.description,uncertainties:observed.uncertainties};
+  const evidence=await this.evidenceVerifier.assess(observation,speech,signal);
   const reason=(evidence.supported?'La observación independiente respalda la frase. ':evidence.relationConflict?'La relación espacial observada contradice la narración. ':'La observación no permite confirmar toda la frase; revisa el fragmento. ')+(evidence.witness??observed.description);
-  return {matches:evidence.supported,kind:observed.kind,reason:reason.slice(0,1000),evidence};
+  return {matches:evidence.supported,kind:observed.kind,reason:reason.slice(0,1000),evidence,observation};
  }
 }

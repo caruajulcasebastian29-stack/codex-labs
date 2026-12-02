@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-12-01T05:51:28.6186166Z",
+  "startedAt": "2026-12-02T01:01:43.9958545Z",
   "success": false,
   "windowsExecutionVerified": false,
   "freshWindowsPrerequisitesVerified": false,
@@ -25,77 +25,77 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 194
+      "elapsedMs": 183
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 20721
+      "elapsedMs": 10943
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 76
+      "elapsedMs": 77
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 23
+      "elapsedMs": 18
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 143
+      "elapsedMs": 67
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 4008
+      "elapsedMs": 4091
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 201
+      "elapsedMs": 103
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 191
+      "elapsedMs": 203
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 45
+      "elapsedMs": 43
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 53806
+      "elapsedMs": 53828
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 154
+      "elapsedMs": 145
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 186975
+      "elapsedMs": 197176
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
       "status": "failed",
-      "elapsedMs": 211019
+      "elapsedMs": 216394
     }
   ],
-  "installerBytes": 3941678,
-  "installerSha256": "9f556bfe95d5319fe0a003748a2bdf19df5cbf343031b2b62941aaeeadaba12d",
+  "installerBytes": 3941585,
+  "installerSha256": "fe68b283069ba873dbd3e20909dcf90968b8830ed87e8e3acf7cfb7ffa573b34",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
-    "minimumVersion": "14.44.35211.0",
     "installedThisRun": false,
-    "detectedVersion": "14.52.37029.0"
+    "detectedVersion": "14.52.37029.0",
+    "minimumVersion": "14.44.35211.0"
   },
   "installedApplicationVersion": "0.11.1",
   "videoToolVersions": {
@@ -137,39 +137,39 @@
     }
   ],
   "launcherRecovery": {
-    "success": true,
     "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
-    "passedTests": 6
+    "passedTests": 6,
+    "success": true
   },
   "diagnostics": [
     {
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
       "id": "video",
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
       "status": "verified"
     },
     {
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
       "id": "transcription",
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
       "status": "missing"
     },
     {
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
       "id": "story",
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
       "status": "missing"
     },
     {
-      "detail": "No se detectó un modelo visual local compatible.",
       "id": "vision",
+      "detail": "No se detectó un modelo visual local compatible.",
       "status": "missing"
     },
     {
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
       "id": "voices",
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
       "status": "missing"
     },
     {
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
       "id": "captions",
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
       "status": "detected"
     }
   ],
@@ -187,9 +187,9 @@
         "sha256": "d75efaa019535e33e5b8c94feb939c63fe333705a957b58878041ed1485fb3c0"
       },
       {
-        "filename": "brain-1.jpg",
-        "sourceTime": 57,
-        "sha256": "85b9a1d05b22a6daa2a47e13144adc1298627b9907d293d27388ff88a0e611a0"
+        "filename": "indoor-room-1.jpg",
+        "sourceTime": 195,
+        "sha256": "9eceb75c8c6c14485d095855eec1976c456274b1ad992614e336c0e1eafffbb6"
       },
       {
         "filename": "street-machine-1.jpg",
@@ -197,21 +197,21 @@
         "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
       }
     ],
-    "elapsedMs": 209967,
-    "projectId": "30344410-2731-4dc5-9b62-5aa05ad6bf74",
+    "elapsedMs": 215400,
+    "projectId": "309a404f-ae5b-4714-b6d5-96ead50b5daa",
     "lastRequest": {
-      "route": "/api/projects/30344410-2731-4dc5-9b62-5aa05ad6bf74/script-editing",
+      "route": "/api/projects/309a404f-ae5b-4714-b6d5-96ead50b5daa/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
     "lastState": {
       "script": {
-        "text": "Se ve un cerebro humano.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "Varias personas están en una habitación.\n\nSe ve una máquina robótica de gran tamaño.",
         "units": [
           {
             "id": "unit-1",
-            "text": "Se ve un cerebro humano.",
-            "visualQuery": "un cerebro humano"
+            "text": "Varias personas están en una habitación.",
+            "visualQuery": "personas en una habitación"
           },
           {
             "id": "unit-2",
@@ -219,13 +219,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
-        "createdAt": "2026-12-01T05:55:57.261Z"
+        "revision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
+        "createdAt": "2026-12-02T01:06:12.471Z"
       },
       "result": {
-        "revision": "2ded2658-aad0-4a64-ba8d-875dd073d217",
-        "scriptRevision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
-        "source": "13cd80312bc79d3361a27233cb3f5142f99d376ffc74827392ff57355dfa83ca",
+        "revision": "ca34dcc0-fa1e-49f0-9605-5a1026729e6a",
+        "scriptRevision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
+        "source": "bd05c0498ab0699f752534b4b58b2739f699621cf90ac4758b6430378b3f0378",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -238,7 +238,7 @@
             "query": "una máquina robótica de gran tamaño",
             "start": 8,
             "end": 11.966667,
-            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura monumental con columnas.",
+            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
             "windowId": "shot-3:window-1",
             "verification": "model"
           }
@@ -246,25 +246,25 @@
         "pending": [
           {
             "unitId": "unit-1",
-            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura monumental con columnas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
             "exhausted": true
           }
         ],
         "checked": {
-          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": [
+          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": [
             "shot-2:window-1",
             "shot-3:window-1"
           ]
         },
         "reviewed": false,
         "limits": {
-          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": 8,
+          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
         },
         "checks": [
           {
             "unitId": "unit-1",
-            "query": "un cerebro humano",
+            "query": "personas en una habitación",
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
@@ -272,36 +272,42 @@
             "answer": {
               "matches": false,
               "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto en un recipiente de vidrio, conectado a un dispositivo que emite una luz roja. El cerebro parece estar en un estado de reposo, con las conexiones eléctricas y el dispositivo aparentemente inactivos. La escena sugiere una investigación científica o una experimentación en un laboratorio.",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
               "evidence": {
                 "supported": false,
-                "tokens": 94,
-                "entailment": 0.0315534770488739,
-                "neutral": 0.004824942443519831,
-                "contradiction": 0.9636215567588806,
+                "tokens": 133,
+                "entailment": 0.3635715842247009,
+                "neutral": 0.08217873424291611,
+                "contradiction": 0.5542497038841248,
                 "context": {
-                  "entailment": 0.0315534770488739,
-                  "neutral": 0.004824942443519831,
-                  "contradiction": 0.9636215567588806
+                  "entailment": 0.3635715842247009,
+                  "neutral": 0.08217873424291611,
+                  "contradiction": 0.5542497038841248
                 },
                 "rawContext": {
-                  "entailment": 0.9929636120796204,
-                  "neutral": 0.003964653704315424,
-                  "contradiction": 0.0030716864857822657
+                  "entailment": 0.6910019516944885,
+                  "neutral": 0.02114104852080345,
+                  "contradiction": 0.2878569960594177
                 },
                 "raw": {
-                  "entailment": 0.9929636120796204,
-                  "neutral": 0.003964653704315424,
-                  "contradiction": 0.0030716864857822657
+                  "entailment": 0.6910019516944885,
+                  "neutral": 0.02114104852080345,
+                  "contradiction": 0.2878569960594177
                 },
-                "contradicted": true,
+                "contradicted": false,
                 "relationConflict": false
+              },
+              "observation": {
+                "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+                "uncertainties": [
+                  "No hay texto visible en el fotograma."
+                ]
               }
             }
           },
           {
             "unitId": "unit-1",
-            "query": "un cerebro humano",
+            "query": "personas en una habitación",
             "windowId": "shot-3:window-1",
             "start": 8,
             "end": 11.966667,
@@ -309,30 +315,36 @@
             "answer": {
               "matches": false,
               "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura monumental con columnas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo.",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
               "evidence": {
                 "supported": false,
-                "tokens": 135,
-                "entailment": 0.09578032791614532,
-                "neutral": 0.2887200713157654,
-                "contradiction": 0.6154995560646057,
+                "tokens": 117,
+                "entailment": 0.16145586967468262,
+                "neutral": 0.17316074669361115,
+                "contradiction": 0.6653833985328674,
                 "context": {
-                  "entailment": 0.09578032791614532,
-                  "neutral": 0.2887200713157654,
-                  "contradiction": 0.6154995560646057
+                  "entailment": 0.16145586967468262,
+                  "neutral": 0.17316074669361115,
+                  "contradiction": 0.6653833985328674
                 },
                 "rawContext": {
-                  "entailment": 0.06286962330341339,
-                  "neutral": 0.48601797223091125,
-                  "contradiction": 0.45111241936683655
+                  "entailment": 0.4518507719039917,
+                  "neutral": 0.1184108778834343,
+                  "contradiction": 0.42973828315734863
                 },
                 "raw": {
-                  "entailment": 0.06286962330341339,
-                  "neutral": 0.48601797223091125,
-                  "contradiction": 0.45111241936683655
+                  "entailment": 0.4518507719039917,
+                  "neutral": 0.1184108778834343,
+                  "contradiction": 0.42973828315734863
                 },
-                "contradicted": true,
+                "contradicted": false,
                 "relationConflict": false
+              },
+              "observation": {
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+                "uncertainties": [
+                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
+                ]
               }
             }
           },
@@ -346,32 +358,37 @@
             "answer": {
               "matches": true,
               "kind": "story",
-              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura monumental con columnas.",
+              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
               "evidence": {
                 "supported": true,
-                "tokens": 139,
-                "entailment": 0.9030278921127319,
-                "neutral": 0.03433185815811157,
-                "contradiction": 0.0626402497291565,
+                "tokens": 120,
+                "entailment": 0.889167308807373,
+                "neutral": 0.07875756174325943,
+                "contradiction": 0.032075103372335434,
                 "context": {
-                  "entailment": 0.6495248675346375,
-                  "neutral": 0.16337421536445618,
-                  "contradiction": 0.18710091710090637
+                  "entailment": 0.889167308807373,
+                  "neutral": 0.07875756174325943,
+                  "contradiction": 0.032075103372335434
                 },
                 "rawContext": {
-                  "entailment": 0.7803491950035095,
-                  "neutral": 0.19536742568016052,
-                  "contradiction": 0.02428344078361988
+                  "entailment": 0.9159502983093262,
+                  "neutral": 0.07493481040000916,
+                  "contradiction": 0.009114895015954971
                 },
                 "raw": {
-                  "entailment": 0.9786275029182434,
-                  "neutral": 0.010809446685016155,
-                  "contradiction": 0.01056300476193428
+                  "entailment": 0.9159502983093262,
+                  "neutral": 0.07493481040000916,
+                  "contradiction": 0.009114895015954971
                 },
                 "contradicted": false,
                 "relationConflict": false,
-                "source": "sentence",
-                "witness": "Un robot gigante se mueve lentamente en una estructura monumental con columnas."
+                "source": "full"
+              },
+              "observation": {
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+                "uncertainties": [
+                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
+                ]
               }
             }
           }
@@ -384,8 +401,8 @@
         "status": "completed",
         "progress": 100,
         "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
-        "startedAt": "2026-12-01T05:55:58.88Z",
-        "operationStartedAt": "2026-12-01T05:59:25.89Z"
+        "startedAt": "2026-12-02T01:06:14.102Z",
+        "operationStartedAt": "2026-12-02T01:09:46.285Z"
       }
     },
     "analysis": {
@@ -423,12 +440,12 @@
     },
     "matchDiagnostics": {
       "script": {
-        "text": "Se ve un cerebro humano.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "Varias personas están en una habitación.\n\nSe ve una máquina robótica de gran tamaño.",
         "units": [
           {
             "id": "unit-1",
-            "text": "Se ve un cerebro humano.",
-            "visualQuery": "un cerebro humano"
+            "text": "Varias personas están en una habitación.",
+            "visualQuery": "personas en una habitación"
           },
           {
             "id": "unit-2",
@@ -436,13 +453,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
-        "createdAt": "2026-12-01T05:55:57.261Z"
+        "revision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
+        "createdAt": "2026-12-02T01:06:12.471Z"
       },
       "result": {
-        "revision": "2ded2658-aad0-4a64-ba8d-875dd073d217",
-        "scriptRevision": "cc16fe0d-7534-4ffc-b257-2614cabcecfa",
-        "source": "13cd80312bc79d3361a27233cb3f5142f99d376ffc74827392ff57355dfa83ca",
+        "revision": "ca34dcc0-fa1e-49f0-9605-5a1026729e6a",
+        "scriptRevision": "7d0b13aa-ebde-4b19-8244-cf16783a7735",
+        "source": "bd05c0498ab0699f752534b4b58b2739f699621cf90ac4758b6430378b3f0378",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -455,7 +472,7 @@
             "query": "una máquina robótica de gran tamaño",
             "start": 8,
             "end": 11.966667,
-            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura monumental con columnas.",
+            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
             "windowId": "shot-3:window-1",
             "verification": "model"
           }
@@ -463,25 +480,25 @@
         "pending": [
           {
             "unitId": "unit-1",
-            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura monumental con columnas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
+            "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla. Ya se comprobaron todas las candidatas disponibles para esta indicación.",
             "exhausted": true
           }
         ],
         "checked": {
-          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": [
+          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": [
             "shot-2:window-1",
             "shot-3:window-1"
           ]
         },
         "reviewed": false,
         "limits": {
-          "b8280155a6dd85b4776ab639920c0bd6e21659de60e21386190142ea374740ef": 8,
+          "cd394aa35b9cf78ebd975cb4ebf1b365fac010d942045d3fabb012f27493ddfc": 8,
           "24aa67a4765ccefeda572d9fe580e60593f52bb97e6df70402ee784a07c4c811": 8
         },
         "checks": [
           {
             "unitId": "unit-1",
-            "query": "un cerebro humano",
+            "query": "personas en una habitación",
             "windowId": "shot-2:window-1",
             "start": 4,
             "end": 8,
@@ -489,36 +506,42 @@
             "answer": {
               "matches": false,
               "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un cerebro humano está expuesto en un recipiente de vidrio, conectado a un dispositivo que emite una luz roja. El cerebro parece estar en un estado de reposo, con las conexiones eléctricas y el dispositivo aparentemente inactivos. La escena sugiere una investigación científica o una experimentación en un laboratorio.",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
               "evidence": {
                 "supported": false,
-                "tokens": 94,
-                "entailment": 0.0315534770488739,
-                "neutral": 0.004824942443519831,
-                "contradiction": 0.9636215567588806,
+                "tokens": 133,
+                "entailment": 0.3635715842247009,
+                "neutral": 0.08217873424291611,
+                "contradiction": 0.5542497038841248,
                 "context": {
-                  "entailment": 0.0315534770488739,
-                  "neutral": 0.004824942443519831,
-                  "contradiction": 0.9636215567588806
+                  "entailment": 0.3635715842247009,
+                  "neutral": 0.08217873424291611,
+                  "contradiction": 0.5542497038841248
                 },
                 "rawContext": {
-                  "entailment": 0.9929636120796204,
-                  "neutral": 0.003964653704315424,
-                  "contradiction": 0.0030716864857822657
+                  "entailment": 0.6910019516944885,
+                  "neutral": 0.02114104852080345,
+                  "contradiction": 0.2878569960594177
                 },
                 "raw": {
-                  "entailment": 0.9929636120796204,
-                  "neutral": 0.003964653704315424,
-                  "contradiction": 0.0030716864857822657
+                  "entailment": 0.6910019516944885,
+                  "neutral": 0.02114104852080345,
+                  "contradiction": 0.2878569960594177
                 },
-                "contradicted": true,
+                "contradicted": false,
                 "relationConflict": false
+              },
+              "observation": {
+                "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
+                "uncertainties": [
+                  "No hay texto visible en el fotograma."
+                ]
               }
             }
           },
           {
             "unitId": "unit-1",
-            "query": "un cerebro humano",
+            "query": "personas en una habitación",
             "windowId": "shot-3:window-1",
             "start": 8,
             "end": 11.966667,
@@ -526,30 +549,36 @@
             "answer": {
               "matches": false,
               "kind": "story",
-              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura monumental con columnas. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo. El robot parece estar en una posición de defensa o observación, con su cuerpo extendido y brazos levantados. La escena sugiere un entorno histórico o ceremonial, posiblemente dentro de un palacio o templo.",
+              "reason": "La observación no permite confirmar toda la frase; revisa el fragmento. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
               "evidence": {
                 "supported": false,
-                "tokens": 135,
-                "entailment": 0.09578032791614532,
-                "neutral": 0.2887200713157654,
-                "contradiction": 0.6154995560646057,
+                "tokens": 117,
+                "entailment": 0.16145586967468262,
+                "neutral": 0.17316074669361115,
+                "contradiction": 0.6653833985328674,
                 "context": {
-                  "entailment": 0.09578032791614532,
-                  "neutral": 0.2887200713157654,
-                  "contradiction": 0.6154995560646057
+                  "entailment": 0.16145586967468262,
+                  "neutral": 0.17316074669361115,
+                  "contradiction": 0.6653833985328674
                 },
                 "rawContext": {
-                  "entailment": 0.06286962330341339,
-                  "neutral": 0.48601797223091125,
-                  "contradiction": 0.45111241936683655
+                  "entailment": 0.4518507719039917,
+                  "neutral": 0.1184108778834343,
+                  "contradiction": 0.42973828315734863
                 },
                 "raw": {
-                  "entailment": 0.06286962330341339,
-                  "neutral": 0.48601797223091125,
-                  "contradiction": 0.45111241936683655
+                  "entailment": 0.4518507719039917,
+                  "neutral": 0.1184108778834343,
+                  "contradiction": 0.42973828315734863
                 },
-                "contradicted": true,
+                "contradicted": false,
                 "relationConflict": false
+              },
+              "observation": {
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+                "uncertainties": [
+                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
+                ]
               }
             }
           },
@@ -563,32 +592,37 @@
             "answer": {
               "matches": true,
               "kind": "story",
-              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura monumental con columnas.",
+              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
               "evidence": {
                 "supported": true,
-                "tokens": 139,
-                "entailment": 0.9030278921127319,
-                "neutral": 0.03433185815811157,
-                "contradiction": 0.0626402497291565,
+                "tokens": 120,
+                "entailment": 0.889167308807373,
+                "neutral": 0.07875756174325943,
+                "contradiction": 0.032075103372335434,
                 "context": {
-                  "entailment": 0.6495248675346375,
-                  "neutral": 0.16337421536445618,
-                  "contradiction": 0.18710091710090637
+                  "entailment": 0.889167308807373,
+                  "neutral": 0.07875756174325943,
+                  "contradiction": 0.032075103372335434
                 },
                 "rawContext": {
-                  "entailment": 0.7803491950035095,
-                  "neutral": 0.19536742568016052,
-                  "contradiction": 0.02428344078361988
+                  "entailment": 0.9159502983093262,
+                  "neutral": 0.07493481040000916,
+                  "contradiction": 0.009114895015954971
                 },
                 "raw": {
-                  "entailment": 0.9786275029182434,
-                  "neutral": 0.010809446685016155,
-                  "contradiction": 0.01056300476193428
+                  "entailment": 0.9159502983093262,
+                  "neutral": 0.07493481040000916,
+                  "contradiction": 0.009114895015954971
                 },
                 "contradicted": false,
                 "relationConflict": false,
-                "source": "sentence",
-                "witness": "Un robot gigante se mueve lentamente en una estructura monumental con columnas."
+                "source": "full"
+              },
+              "observation": {
+                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
+                "uncertainties": [
+                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
+                ]
               }
             }
           }
@@ -601,8 +635,8 @@
         "status": "completed",
         "progress": 100,
         "message": "1 bloques con imagen verificada; 1 pendientes. No se rellenan con otras escenas.",
-        "startedAt": "2026-12-01T05:55:58.88Z",
-        "operationStartedAt": "2026-12-01T05:59:25.89Z"
+        "startedAt": "2026-12-02T01:06:14.102Z",
+        "operationStartedAt": "2026-12-02T01:09:46.285Z"
       }
     },
     "error": "The script has pending or missing visual matches."
@@ -616,27 +650,27 @@
     "detail": ""
   },
   "engineError": "",
-  "finishedAt": "2026-12-01T05:59:34.6079130Z",
-  "elapsedMs": 477863,
-  "sourceCommit": "e064e768e9e1957ad7f52d584255d9167d4caa54",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46585281517",
+  "finishedAt": "2026-12-02T01:09:55.3689830Z",
+  "elapsedMs": 483546,
+  "sourceCommit": "83757a1914074044fd3d7d9f37253a4109b0d4c7",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46782975234",
   "workflowSteps": {
-    "dependencies": "success",
-    "applicationBuild": "success",
-    "tests": "success",
-    "payload": "success",
     "installer": "success",
-    "buildNode": "success",
+    "installedSmoke": "failure",
+    "payload": "success",
     "catalog": "success",
     "videoTools": "success",
+    "tests": "success",
+    "buildNode": "success",
     "nsis": "success",
-    "installedSmoke": "failure"
+    "applicationBuild": "success",
+    "dependencies": "success"
   },
   "testResults": {
+    "passed": 892,
+    "total": 901,
     "failures": [],
     "failed": 0,
-    "total": 901,
-    "passed": 892,
     "skipped": 9
   },
   "installerPublished": false

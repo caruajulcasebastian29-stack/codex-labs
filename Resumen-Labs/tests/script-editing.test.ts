@@ -9,7 +9,7 @@ async function fixture(){const dir=await mkdtemp(path.join(os.tmpdir(),'script-e
  const engine={settings:async()=>({ffmpegPath:'ffmpeg',ffprobePath:'ffprobe'})} as any,projects={folder:()=>path.join(dir,'p'),media:async()=>media,get:async()=>({id:'p',duration:8,audioTracks:[{index:1}]})} as any,analysis={state:async()=>({job:{status:'completed'},result:a})} as any;
  let embeds=0,checks:number[]=[],closed=false,fail=false,rejectAll=false,signatures=0,syntheses=0,failVoice=false;const spoken:{voice:string;text:string}[]=[];let workerImage=0;
  const retrievalFactory=():RetrievalModel=>({start:async()=>{workerImage=0;closed=false;},images:async rgb=>{expect(rgb).toHaveLength(3);embeds++;return vector(Buffer.from(rgb[0],'base64')[2]>Buffer.from(rgb[0],'base64')[0]?1:0);},text:async()=>vector(0),close:()=>{closed=true;}});
- const visual:SemanticModel={models:async()=>['local'],assertReady:async()=>{expect(closed).toBe(true);},describe:async()=>{throw Error('No full-movie caption pass');},match:async()=>{throw Error('No textual selector');},verify:async(_m,_text,window)=>{SceneSampleInputSchema.parse(window);checks.push(window.start);if(fail&&window.start===4)throw Error('Interrupción real de prueba');return {matches:!rejectAll&&(_text.includes('roja')?window.start<4:window.start>=4),kind:'story',reason:window.start>=4?'Se ve la escena azul.':'La escena roja no muestra la idea.'};}};
+ const visual:SemanticModel={models:async()=>['local'],assertReady:async()=>{expect(closed).toBe(true);},describe:async()=>{throw Error('No full-movie caption pass');},match:async()=>{throw Error('No textual selector');},verify:async(_m,_text,window)=>{SceneSampleInputSchema.parse(window);checks.push(window.start);if(fail&&window.start===4)throw Error('Interrupción real de prueba');return {matches:!rejectAll&&!_text.includes('imposible')&&(_text.includes('roja')?window.start<4:window.start>=4),kind:'story',reason:window.start>=4?'Se ve la escena azul.':'La escena roja no muestra la idea.'};}};
  const voice:VoiceProvider={ready:async()=>true,list:async()=>[{id:'test~0',name:'Test',modelPath:'test',speaker:0,language:'es'}],signature:async()=>{signatures++;return 'voice-sha';},synthesize:async(_v,text,_speed,file,signal)=>{syntheses++;if(failVoice)throw Error('Voice failed before publication');spoken.push({voice:_v.id,text});await command('ffmpeg',['-v','error','-y','-f','lavfi','-i','sine=frequency=440:duration=2','-c:a','pcm_s16le',file],signal);}};
  const cuts=new Cuts(engine,projects,analysis),create=()=>new ScriptEditing(engine,projects,analysis,cuts,retrievalFactory,visual,voice);return {dir,editing:create(),create,cuts,a,counts:()=>({embeds,checks:[...checks],signatures,syntheses,spoken:[...spoken]}),fail:()=>{fail=true;},recover:()=>{fail=false;},reject:()=>{rejectAll=true;},breakVoice:()=>{failVoice=true;}};
 }
@@ -25,3 +25,33 @@ it('keeps verified script order even when it reverses source chronology',async()
 it('does not advertise completion before its final checkpoint and active lock are released',async()=>{const f=await fixture(),script=await save(f);let entered!:()=>void,release!:()=>void;const waiting=new Promise<void>(r=>entered=r),gate=new Promise<void>(r=>release=r),original=(f.editing as any).write.bind(f.editing);vi.spyOn(f.editing as any,'write').mockImplementation(async(id:any,name:any,value:any)=>{if(name==='editing-job.json'&&value.status==='completed'){entered();await gate;}return original(id,name,value);});await f.editing.search('p',{revision:script.revision,model:'local',extend:false,start:0,end:8});await waiting;expect((await f.editing.state('p')).job.status).toBe('running');expect(f.editing.isRunning()).toBe(true);release();const s=await finish(f.editing);expect(s.job.status).toBe('completed');expect(f.editing.isRunning()).toBe(false);},30000);
 
 it('preserves the last published narration bytes when a new voice attempt fails',async()=>{const f=await fixture(),script=await save(f);await f.editing.search('p',{revision:script.revision,model:'local',extend:false,start:0,end:8});const matched=await finish(f.editing);await f.editing.review('p',matched.result!.revision);await f.editing.narrate('p',{revision:script.revision,voice:'test~0',speed:1});const good=await finish(f.editing),original=await readFile(await f.editing.media('p','voice'));f.breakVoice();await f.editing.narrate('p',{revision:script.revision,voice:'test~0',speed:1.1});const failed=await finish(f.editing);expect(failed.job.status).toBe('failed');expect(failed.narration?.revision).toBe(good.narration?.revision);expect(await readFile(await f.editing.media('p','voice'))).toEqual(original);},30000);
+it('lets a verified chapter render and narrate while another block stays pending',async()=>{
+ const f=await fixture();
+ const units=parseEditingText('La escena azul aparece.\n\nAlgo imposible.\n\nLa escena roja aparece.');
+ const {script}=await f.editing.save('p',{text:units.map(unit=>unit.text).join('\n\n'),units});
+ await f.editing.search('p',{revision:script!.revision,model:'local',extend:false,start:0,end:8});
+ const found=await finish(f.editing);
+ expect(found.result?.pending.map(item=>item.unitId)).toEqual(['unit-2']);
+ await expect(f.editing.review('p',found.result!.revision)).rejects.toThrow('pendientes');
+ await expect(f.editing.review('p',found.result!.revision,{from:1,to:2})).rejects.toThrow('pendientes');
+ await f.editing.review('p',found.result!.revision,{from:1,to:1});
+ const {plan}=await f.cuts.state('p');
+ expect(plan?.chapter).toEqual({from:1,to:1});
+ expect(plan?.clips).toHaveLength(1);
+ await f.cuts.render('p',plan!.revision);
+ for(let i=0;i<300&&(await f.cuts.state('p')).job.status==='running';i++)await new Promise(r=>setTimeout(r,20));
+ expect((await f.cuts.state('p')).job.status).toBe('completed');
+ await f.editing.narrate('p',{revision:script!.revision,voice:'test~0',speed:1});
+ const narrated=await finish(f.editing);
+ expect(narrated.narration?.chapter).toEqual({from:1,to:1});
+ expect(f.counts().spoken.map(row=>row.text)).toEqual([units[0].text]);
+ await f.editing.combine('p',script!.revision);
+ const combined=await finish(f.editing);
+ expect(combined.combined).not.toBeNull();
+ expect(combined.script?.units).toHaveLength(3);
+ expect(combined.result?.pending).toHaveLength(1);
+ await f.editing.review('p',found.result!.revision,{from:3,to:3});
+ const changed=await f.editing.state('p');
+ expect(changed.narration).toBeNull();
+ expect(changed.combined).toBeNull();
+},30000);

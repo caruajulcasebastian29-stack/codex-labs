@@ -4,6 +4,9 @@ export const EditingScriptInput=z.object({text:z.string().trim().min(1).max(1000
 export type EditingUnit=z.infer<typeof ScriptUnit>;
 export type EditingScript=z.infer<typeof EditingScriptInput>&{revision:string;createdAt:string};
 export const ScriptSearchInput=z.object({revision:z.string().uuid(),model:z.string().trim().min(1).max(200),extend:z.boolean().default(false),start:z.number().finite().nonnegative(),end:z.number().finite().positive()}).strict();
+export const EditingChapter=z.object({from:z.number().int().min(1).max(480),to:z.number().int().min(1).max(480)}).strict().refine(value=>value.from<=value.to);
+export type EditingChapter=z.infer<typeof EditingChapter>;
+export const EditingReviewInput=z.object({revision:z.string().uuid(),chapter:EditingChapter.optional()}).strict();
 export const EditingVoiceInput=z.object({revision:z.string().uuid(),voice:z.string().min(1).max(200),speed:z.number().min(.75).max(1.3)}).strict();
 export function parseEditingText(text:string):EditingUnit[]{
  const result:EditingUnit[]=[];for(const paragraph of text.replace(/\r\n?/g,'\n').trim().split(/\n\s*\n/u).filter(Boolean)){

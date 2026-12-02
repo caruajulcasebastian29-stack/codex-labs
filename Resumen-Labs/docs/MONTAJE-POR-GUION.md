@@ -1,4 +1,4 @@
-# Montaje por guion · 0.11.1
+# Montaje por guion · 0.11.2
 
 Escribe primero lo que contará la narración. Un solo personaje narra todos los bloques. Ejemplo de formato (adáptalo a hechos reales de tu película):
 
@@ -16,13 +16,13 @@ Importa la película, detecta sus planos y prepara el buscador local desde el bo
 
 SigLIP2 compara texto e imágenes para obtener candidatas. Su primer resultado puede equivocarse: no autoriza un corte. Qwen describe las imágenes y un verificador independiente comprueba la búsqueda. No se acepta una escena por semejanza numérica solamente.
 
-El índice y las comprobaciones completas se guardan. Al retomar se reutilizan. El progreso distingue indexación y búsqueda por bloque. Se puede ampliar la búsqueda de candidatas; si se agota, revisa la descripción visual. Las escenas pendientes bloquean la exportación en lugar de añadir material al azar.
+El índice y las comprobaciones completas se guardan. Al retomar se reutilizan. El progreso distingue indexación y búsqueda por bloque. Se puede ampliar la búsqueda de candidatas; si se agota, revisa la descripción visual. Para exportar el guion completo, resuelve todos los bloques pendientes. Si quieres avanzar con una parte, abre «Exportar solo un capítulo», indica un intervalo de bloques con escenas comprobadas y confirma la revisión. Los bloques fuera del intervalo quedan disponibles para continuar.
 
 ## Revisar y exportar
 
 Revisa las tres imágenes de cada coincidencia y, si el formato es reproducible en el navegador, su fragmento de película. Confirma las escenas y exporta el MP4 sin audio original. El orden sigue el guion, aunque no sea cronológico en la película.
 
-Elige la voz local del personaje y genera la narración. Puedes descargar WAV, guion TXT y mapa JSON. «Unir» crea un montaje preliminar con una pista de narración: no conserva el sonido original ni promete sincronización fina. Si la voz dura más, se mantiene el último fotograma; si el video dura más, se completa la pista con silencio.
+Elige la voz local del personaje y genera la narración. Si revisaste un capítulo, la voz y los cortes se limitan a sus bloques. Puedes descargar WAV, guion TXT y mapa JSON. «Unir» crea un montaje preliminar con una pista de narración: no conserva el sonido original ni promete sincronización fina. Si la voz dura más, se mantiene el último fotograma; si el video dura más, se completa la pista con silencio.
 
 Modificar el guion invalida los montajes anteriores para evitar descargar una combinación de revisiones distintas. Los archivos y proyectos anteriores se conservan.
 

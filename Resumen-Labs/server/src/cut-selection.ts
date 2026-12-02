@@ -13,4 +13,19 @@ export function selectCuts(analysis:AnalysisResult,duration:number,target:number
   return {id:'cut-'+(i+1),start:best,end:best+length,reason:'Propuesta por diálogo y cambios de plano, distribuida cronológicamente.'+(analysis.editingSignals?' Se penalizan negro y silencio medidos con FFmpeg.':'')+' Revisa su importancia narrativa y las frases cortadas.'};
  });
 }
-export function cutDialogues(cuts:Cut[],transcript:TranscriptSegment[]){let offset=0;return cuts.flatMap(c=>{const lines=transcript.filter(t=>t.end>c.start&&t.start<c.end).map(t=>({id:t.id,cutId:c.id,sourceStart:Math.max(c.start,t.start),sourceEnd:Math.min(c.end,t.end),start:offset+Math.max(c.start,t.start)-c.start,end:offset+Math.min(c.end,t.end)-c.start,text:t.text,partial:t.start<c.start||t.end>c.end}));offset+=c.end-c.start;return lines;});}
+export function cutDialogues(cuts:Cut[],transcript:TranscriptSegment[],outputDurations?:number[]){
+ let offset=0;
+ return cuts.flatMap((cut,index)=>{
+  const outputDuration=outputDurations?.[index]??cut.end-cut.start;
+  const lines=transcript.filter(line=>line.end>cut.start&&line.start<cut.end).flatMap(line=>{
+   const sourceStart=Math.max(cut.start,line.start),sourceEnd=Math.min(cut.end,line.end,cut.start+outputDuration);
+   if(sourceEnd<=sourceStart)return [];
+   return [{
+    id:line.id,cutId:cut.id,sourceStart,sourceEnd,start:offset+sourceStart-cut.start,
+    end:offset+sourceEnd-cut.start,text:line.text,partial:sourceStart>line.start||sourceEnd<line.end,
+   }];
+  });
+  offset+=outputDuration;
+  return lines;
+ });
+}

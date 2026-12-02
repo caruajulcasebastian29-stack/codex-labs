@@ -1,4 +1,4 @@
-import {RETRIEVAL_ARTIFACTS} from './retrieval-artifacts';
+import {RETRIEVAL_ARTIFACTS,retrievalArtifactsPresent} from './retrieval-artifacts';
 import {replaceFile} from './atomic-files';
 import {spawn,execFile,type ChildProcess} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
@@ -154,7 +154,7 @@ export class Components {
    const voice=voicePackages&&await this.exists(path.join(this.model('voices'),'es_ES-davefx-medium.onnx'))&&await this.exists(path.join(this.model('voices'),'es_ES-davefx-medium.onnx.json'));
    const make=(id:ComponentsState['items'][number]['id'],label:string,ready:boolean,message:string)=>({id,label,ready,message:ready?'Detectado localmente. Su precisión y calidad necesitan comprobarse con una película real.':message});
    items=[make('python','Motor de inteligencia artificial',python,'Necesita descargar un motor privado de la aplicación; no modifica el Python del sistema.'),make('whisper','Diálogos de la película',whisper,'Descarga el transcriptor y su modelo multilingüe. Puede ocupar varios cientos de MB.'),make('voice','Voz española de narración',voice,'Descarga Piper y una voz española. La naturalidad necesita escucharse.'),make('ollama','Motor de comprensión local',ollama,'Descarga e inicia Ollama en este equipo; puede ocupar varios GB.'),make('story-model','Modelo para comprender y escribir',!!catalog&&models.includes(catalog.models.story),'Descarga un modelo local de varios GB. No necesita una API de pago.'),make('writer-model','Redactor para Max y Rex · opcional',!!catalog&&writerRuntimeSupported(ollamaVersion)&&models.includes(catalog.models.writer),ollama&&!writerRuntimeSupported(ollamaVersion)?writerRuntimeMessage:'Descarga por separado un redactor local de varios GB. Es experimental: hay que revisar su fidelidad y su humor.'),make('vision-model','Sincronización de imágenes',!!catalog&&syntaxReady&&evidenceReady&&models.includes(catalog.models.vision),'Prepara el observador visual y el analizador local del guion. No identifica continuamente todos los personajes.')];
-   items.push(make('script-matcher','Buscar escenas para el guion',!!catalog&&syntaxReady&&evidenceReady&&models.includes(catalog.models.vision)&&(await Promise.all(RETRIEVAL_ARTIFACTS.map(a=>this.exists(path.join(this.model('script-retrieval'),a.filename))))).every(Boolean),'Prepara SigLIP 2 para buscar candidatas y Qwen-VL para comprobar sus imágenes.'));
+   items.push(make('script-matcher','Buscar escenas para el guion',!!catalog&&syntaxReady&&evidenceReady&&models.includes(catalog.models.vision)&&await retrievalArtifactsPresent(this.model('script-retrieval')),'Prepara SigLIP 2 para buscar candidatas y Qwen-VL para comprobar sus imágenes.'));
    if(revision!==this.readinessRevision)return this.state();
    this.cached={at:Date.now(),items};
   }

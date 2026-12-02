@@ -1,5 +1,5 @@
 import {ScriptEditing} from './script-editing';
-import {EditingScriptInput,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
+import {EditingScriptInput,ScriptSearchInput,EditingVoiceInput,EditingReviewInput} from '../../shared/src/script-editing';
 import {Cuts,CutOptions,CutEdit,CutRevision} from './cuts';
 import {Synchronization} from './synchronization';
 import {SynchronizationOptions,SynchronizationRevision,SynchronizationChoice} from '../../shared/src/synchronization';
@@ -243,7 +243,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.get('/api/projects/:id/script-editing',async(req,res,next)=>{try{res.json(await editing.state(req.params.id));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/script',async(req,res,next)=>{try{await assertNoIndividualJobs();res.json(await editing.save(req.params.id,EditingScriptInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/search',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.search(req.params.id,ScriptSearchInput.parse(req.body)));}catch(e){next(e);}});
- app.post('/api/projects/:id/script-editing/review',async(req,res,next)=>{try{res.json(await editing.review(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/review',async(req,res,next)=>{try{const {revision,chapter}=EditingReviewInput.parse(req.body);res.json(await editing.review(req.params.id,revision,chapter));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/voice',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.narrate(req.params.id,EditingVoiceInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/combine',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.combine(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/cancel',async(req,res,next)=>{try{res.json(await editing.cancel(req.params.id));}catch(e){next(e);}});

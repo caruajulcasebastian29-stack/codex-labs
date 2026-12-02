@@ -102,7 +102,7 @@ export class Analysis {
    const interval=['-threads','2','-ss',String(start),'-t',String(duration),...formats,'-i',source];
    signal.throwIfAborted();
    update('shots',0,'Detectando planos del bloque…');const cuts:number[]=[];
-   await this.process(settings.ffmpegPath,['-hide_banner','-loglevel','error','-nostdin','-filter_threads','1',...interval,'-an','-vf',`setpts=PTS-STARTPTS,scale=320:-2,select='gt(scene,${options.threshold})',metadata=print:file=-`,'-fps_mode','vfr','-progress','pipe:1','-f','null','-'],line=>{const match=line.match(/pts_time:([\d.]+)/);if(match)cuts.push(Number(match[1]));if(line.startsWith('out_time_us='))update('shots',Number(line.slice(12))/1e6/duration*40,'Detectando planos del bloque…');},undefined,24*60*60*1000,signal);
+   await this.process(settings.ffmpegPath,['-hide_banner','-loglevel','error','-nostdin','-filter_threads','1',...interval,'-map','0:V:0','-an','-vf',`setpts=PTS-STARTPTS,scale=320:-2,select='gt(scene,${options.threshold})',metadata=print:file=-`,'-fps_mode','vfr','-progress','pipe:1','-f','null','-'],line=>{const match=line.match(/pts_time:([\d.]+)/);if(match)cuts.push(Number(match[1]));if(line.startsWith('out_time_us='))update('shots',Number(line.slice(12))/1e6/duration*40,'Detectando planos del bloque…');},undefined,24*60*60*1000,signal);
    const token=(n:number)=>Math.round(n*1e6).toString(36),prefix=`range-${token(start)}-${token(end)}`;
    const shots=makeShots(cuts,duration).map(s=>({...s,id:`${prefix}-${s.id}`,start:s.start+start,end:s.end+start}));
    const transcript:TranscriptSegment[]=[];
@@ -163,7 +163,7 @@ export class Analysis {
    if(job.cancelled)throw new Error('Cancelado');
    update('shots',1,'Detectando planos, pantallas negras y silencios…');const audioIndex=options.audioIndex??p.audioTracks[0]?.index,signals=new EditingSignalReader(p.duration,audioIndex!==undefined);
    // metadata is printed to stdout; neither network protocols nor playlist demuxers are accepted.
-   await this.process(settings.ffmpegPath,['-hide_banner','-loglevel','error','-nostdin','-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,webm,avi,mpegts,ogg,asf,mpeg','-i',source,'-map','0:v:0',...(audioIndex===undefined?['-an']:['-map',`0:${audioIndex}`,'-af',editingAudioFilter]),'-vf',editingVideoFilter(options.threshold),'-fps_mode','vfr','-progress','pipe:1','-f','null','-'],line=>{signals.line(line);if(line.startsWith('out_time_us='))update('shots',1+Number(line.slice(12))/1e6/p.duration*39,'Midiendo planos, negro y silencios…');},job);
+   await this.process(settings.ffmpegPath,['-hide_banner','-loglevel','error','-nostdin','-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,webm,avi,mpegts,ogg,asf,mpeg','-i',source,'-map','0:V:0',...(audioIndex===undefined?['-an']:['-map',`0:${audioIndex}`,'-af',editingAudioFilter]),'-vf',editingVideoFilter(options.threshold),'-fps_mode','vfr','-progress','pipe:1','-f','null','-'],line=>{signals.line(line);if(line.startsWith('out_time_us='))update('shots',1+Number(line.slice(12))/1e6/p.duration*39,'Midiendo planos, negro y silencios…');},job);
    const shots=makeShots(signals.cuts,p.duration);const transcript:TranscriptSegment[]=[];let dialogueStatus:AnalysisResult['dialogueStatus']=options.dialogue?(p.audioTracks.length?'done':'no_audio'):'skipped';
    if(options.dialogue&&p.audioTracks.length){
     const disk=await statfs(temp);if(disk.bavail*disk.bsize<p.duration*32000+256*1024**2)throw new Error('No hay espacio suficiente para el audio temporal. Libera espacio y vuelve a intentar.');

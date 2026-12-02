@@ -1,5 +1,5 @@
 import {beforeAll,beforeEach,afterEach,afterAll,it,expect} from 'vitest';
-import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';import os from 'node:os';import request from 'supertest';
 import {Engine} from '../server/src/engine';import {createApp} from '../server/src/app';
@@ -14,3 +14,15 @@ it('detecta una transferencia incompleta',async()=>{const r=await upload(createA
 it('rechaza listas de reproducción y tamaños demasiado grandes',async()=>{const app=createApp(new Engine(dir));expect((await upload(app,video,'lista.m3u8')).status).toBe(400);expect((await upload(app,video,'a.mp4',33*1024**3)).status).toBe(413);});
 it('no permite rutas de archivos como identificadores',async()=>{const r=await request(createApp(new Engine(dir))).get('/api/projects/no-es-un-id/media');expect(r.status).toBe(404);});
 it('no crea un proyecto si FFprobe no está instalado',async()=>{const engine=new Engine(dir);await engine.save({ffmpegPath:'ffmpeg',ffprobePath:path.join(dir,'ausente')});const r=await upload(createApp(engine));expect(r.status).toBe(400);expect(r.body.error).toContain('FFprobe');expect(await readdir(path.join(dir,'projects'))).toEqual([]);});
+it('limits new and existing projects to the video track when audio continues after it',async()=>{
+ const file=path.join(dir,'tail.mp4');
+ execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=c=blue:s=160x90:r=24:d=1','-f','lavfi','-i','sine=frequency=440:duration=3','-c:v','libx264','-c:a','aac',file]);
+ const result=await upload(createApp(new Engine(dir)),await readFile(file));
+ expect(result.status).toBe(201);
+ expect(result.body).toMatchObject({duration:1,videoStreamIndex:0});
+ const {videoStreamIndex,...previous}=result.body;
+ await writeFile(path.join(dir,'projects',previous.id,'project.json'),JSON.stringify({...previous,duration:3}));
+ const reopened=await request(createApp(new Engine(dir))).get('/api/projects/'+previous.id);
+ expect(reopened.status).toBe(200);
+ expect(reopened.body).toMatchObject({duration:1,videoStreamIndex:0});
+});

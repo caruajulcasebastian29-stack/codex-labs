@@ -10,10 +10,10 @@ export interface TimelineClip {id:string;sceneId:string;scriptLineId:string;sour
 export interface ExportConfig {platform:'youtube'|'tiktok';parts:number;cutPoints:number[];resolution:720|1080;quality:'standard'|'high';}
 export interface AppSettings {targetDuration:number;model:string|null;temperature:number;tone:string;}
 
-export interface MediaProject extends Project { originalName:string;sizeBytes:number;videoCodec:string;container:string;audioTracks:{index:number;codec:string;channels:number;language:string}[]; }
+export interface MediaProject extends Project { videoStreamIndex?:number;originalName:string;sizeBytes:number;videoCodec:string;container:string;audioTracks:{index:number;codec:string;channels:number;language:string}[]; }
 
 export const MediaProjectSchema=z.object({
- id:z.string().uuid(),name:z.string().min(1),originalName:z.string(),sourceMediaId:z.string().regex(/^source\.[a-z0-9]+$/),duration:z.number().positive(),resolution:z.object({width:z.number().positive(),height:z.number().positive()}),fps:z.number().nonnegative(),currentStage:z.number().int(),createdAt:z.string().datetime(),updatedAt:z.string().datetime(),schemaVersion:z.literal(1),sizeBytes:z.number().positive(),videoCodec:z.string(),container:z.string(),audioTracks:z.array(z.object({index:z.number().int(),codec:z.string(),channels:z.number().nonnegative(),language:z.string()}))
+ id:z.string().uuid(),name:z.string().min(1),originalName:z.string(),sourceMediaId:z.string().regex(/^source\.[a-z0-9]+$/),duration:z.number().positive(),videoStreamIndex:z.number().int().nonnegative().optional(),resolution:z.object({width:z.number().positive(),height:z.number().positive()}),fps:z.number().nonnegative(),currentStage:z.number().int(),createdAt:z.string().datetime(),updatedAt:z.string().datetime(),schemaVersion:z.literal(1),sizeBytes:z.number().positive(),videoCodec:z.string(),container:z.string(),audioTracks:z.array(z.object({index:z.number().int(),codec:z.string(),channels:z.number().nonnegative(),language:z.string()}))
 });
 
 export const AnalysisOptionsSchema=z.object({dialogue:z.boolean(),audioIndex:z.number().int().nonnegative().nullable(),language:z.enum(['auto','es','en','pt','fr','de','it']),threshold:z.number().min(0.1).max(0.8)}).strict();

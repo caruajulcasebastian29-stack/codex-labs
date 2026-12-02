@@ -17,7 +17,7 @@ export async function extractSceneFrame(ffmpeg:string,source:string,window:{star
  for(const args of attempts){
   signal.throwIfAborted();await rm(output,{force:true});
   try{
-   await run(ffmpeg,['-v','error','-nostdin','-y','-protocol_whitelist','file,pipe','-threads','1',...args,'-filter_threads','1','-frames:v','1',...JPEG_OUTPUT_ARGS,output],signal,'',undefined,60000);
+   await run(ffmpeg,['-v','error','-nostdin','-y','-protocol_whitelist','file,pipe','-threads','1',...args,'-map','0:V:0','-filter_threads','1','-frames:v','1',...JPEG_OUTPUT_ARGS,output],signal,'',undefined,60000);
    const bytes=await readFile(output);
    if(bytes.length>=32&&bytes.length<=2*1024*1024&&bytes[0]===0xff&&bytes[1]===0xd8&&bytes.at(-2)===0xff&&bytes.at(-1)===0xd9)return;
    detail='El archivo extraído no es un JPEG completo.';

@@ -1,7 +1,7 @@
 import {InvalidModelAnswerError} from '../server/src/story';
 import {it,expect,afterEach,vi} from 'vitest';
 import {mkdtemp,mkdir,writeFile,readFile,rm,stat} from 'node:fs/promises';import path from 'node:path';import os from 'node:os';
-import {ScriptEditing} from '../server/src/script-editing';import {Cuts} from '../server/src/cuts';import {EditingScriptInput,parseEditingText} from '../shared/src/script-editing';
+import {ScriptEditing} from '../server/src/script-editing';import {Cuts} from '../server/src/cuts';import {EditingScriptInput,TimedMontageInput,parseEditingText} from '../shared/src/script-editing';
 import {command,type VoiceProvider} from '../server/src/voices';import {SceneSampleInputSchema,type SemanticModel} from '../server/src/semantic-model';import type {RetrievalModel} from '../server/src/script-retrieval';
 const dirs:string[]=[];afterEach(async()=>{for(const dir of dirs.splice(0))await rm(dir,{recursive:true,force:true});});
 const vector=(i:number)=>Array.from({length:768},(_,n)=>Number(n===i));
@@ -121,3 +121,77 @@ it('montages two real source colors at narration transitions and reports each so
   expect(values[channel===0?2:0]).toBeLessThan(30);
  }
 },45000);
+
+it('ignores legacy source-range tags when building spoken units',()=>{
+ const units=parseEditingText('[cut-18 | 2241.81–2285.91]\n\nLa narración.\n\n[cut-19 | película 2400.00–2410.00 s]\n\nLa respuesta.');
+ expect(units.map(unit=>unit.text)).toEqual(['La narración.','La respuesta.']);
+});
+
+it('mounts on the original dialogue clock without running visual verification',async()=>{
+ const f=await fixture();
+ Object.assign(f.a,{transcript:[
+  {id:'line-1',start:.25,end:3.75,text:'Pregunta original.',words:[],language:'es'},
+  {id:'line-2',start:4.25,end:7.75,text:'Respuesta original.',words:[],language:'es'}
+ ]});
+ const original=await f.editing.dialogueExchange('p');
+ const annotated={...original,dialogues:original.dialogues.map((line,i)=>({...line,speaker:i?'Ana':null}))};
+ await expect(f.editing.labelDialogues('p',{...annotated,dialogues:[{...annotated.dialogues[0],start:.5},annotated.dialogues[1]]})).rejects.toThrow('IDs, tiempos');
+ const {dialogueRevision}=await f.editing.labelDialogues('p',annotated);
+ await expect(f.editing.importTimedMontage('p',{dialogueRevision,blocks:[{first:'line-3',last:'line-2',text:'Inventado.',transition:'cut'}]})).rejects.toThrow('referencias');
+ const state=await f.editing.importTimedMontage('p',{dialogueRevision,blocks:[
+  {first:'line-1',last:'line-1',text:'Empieza el relato.',transition:'cut'},
+  {first:'line-2',last:'line-2',text:'Acotación de la escena graciosa',transition:'fade',audio:'original',sourceStart:4.75,sourceEnd:6.25},
+  {first:'line-1',last:'line-1',text:'Continúa el relato.',transition:'cut'}
+ ]});
+ expect(state.result?.matches.map(({start,end,verification})=>[start,end,verification])).toEqual([[.25,3.75,'dialogue'],[4.75,6.25,'dialogue'],[.25,3.75,'dialogue']]);
+ expect(state.result?.matches[1].reason).toContain('Ana');
+ expect(f.counts()).toMatchObject({embeds:0,checks:[]});
+ await f.editing.review('p',state.result!.revision);
+ const cuts=await f.cuts.state('p');
+ await f.cuts.render('p',cuts.plan!.revision);
+ await vi.waitFor(async()=>expect((await f.cuts.state('p')).job.status).toBe('completed'),{timeout:20000});
+ await f.editing.narrate('p',{revision:state.script!.revision,voice:'test~0',speed:1});
+ const narrated=await finish(f.editing);
+ expect(narrated.job.status,narrated.job.message).toBe('completed');
+ expect(f.counts().spoken.map(item=>item.text)).toEqual(['Empieza el relato.','Continúa el relato.']);
+ await f.editing.combine('p',state.script!.revision);
+ const mounted=await finish(f.editing);
+ expect(mounted.job.status,mounted.job.message).toBe('completed');
+ expect(mounted.combined?.timeline?.map(block=>[block.output.start,block.output.end,block.transition])).toEqual([[0,2,null],[2,3.5,'fade'],[3.5,5.5,'cut']]);
+ expect(mounted.combined?.timeline?.[1]).toMatchObject({source:{start:4.75,end:6.25},audio:'original',speed:1});
+ const output=await f.editing.media('p','combined');
+ const waveform=async(file:string,seconds:string)=>{
+  const raw=path.join(f.dir,'test-audio.raw');
+  await command('ffmpeg',['-v','error','-y','-ss',seconds,'-i',file,'-t','0.25','-vn','-ac','1','-ar','8000','-f','s16le',raw],new AbortController().signal);
+  return await readFile(raw);
+ };
+ const frequency=(pcm:Buffer)=>{
+  let crossings=0,previous=0;
+  for(let i=0;i+1<pcm.length;i+=2){
+   const value=pcm.readInt16LE(i);
+   if(previous<0&&value>=0)crossings++;
+   previous=value;
+  }
+  return crossings/(pcm.length/(2*8000));
+ };
+ expect(frequency(await waveform(output,'0.5'))).toBeCloseTo(440,-1);
+ expect(frequency(await waveform(output,'2.4'))).toBeCloseTo(900,-1);
+ expect(frequency(await waveform(output,'4.2'))).toBeCloseTo(440,-1);
+ const paused=await waveform(await f.editing.media('p','voice'),'2.4');
+ expect(paused.length).toBeGreaterThan(0);
+ expect(paused.every(byte=>byte===0)).toBe(true);
+ const pixel=path.join(f.dir,'fade-pixel');
+ await command('ffmpeg',['-v','error','-ss','2','-i',output,'-frames:v','1','-vf','scale=1:1,format=rgb24','-f','rawvideo',pixel],new AbortController().signal);
+ expect([...await readFile(pixel)].every(v=>v<24)).toBe(true);
+ Object.assign(f.a,{transcript:[...original.dialogues.slice(0,1),{...original.dialogues[1],text:'Diálogo corregido.'}]});
+ expect((await f.editing.state('p')).stale).toBe(true);
+ await expect(f.cuts.render('p',cuts.plan!.revision)).rejects.toThrow('Cambió');
+},45000);
+
+it('recognizes an explicit original audio direction without narrating ambiguous time markers',()=>{
+ const block={first:'line-1',last:'line-2',text:'(Aquí dejar el corte con audio original de 01:35.000 a 01:35.230)'};
+ const base={dialogueRevision:'a'.repeat(64)};
+ expect(TimedMontageInput.parse({...base,blocks:[block]}).blocks[0]).toMatchObject({audio:'original',sourceStart:95,sourceEnd:95.23});
+ expect(TimedMontageInput.safeParse({...base,blocks:[{...block,text:'(audio original desde 1.35 hasta 1.35.23)'}]}).success).toBe(false);
+ expect(TimedMontageInput.parse({...base,blocks:[{...block,text:'Se oyó el audio original durante la escena.'}]}).blocks[0].audio).toBeUndefined();
+});

@@ -14,7 +14,8 @@ export type MountedBlock = {
  output:{start:number;end:number};
  speed:number;
  holdSeconds:number;
- transition:'cut'|null;
+ transition:'cut'|'fade'|null;
+ audio?:'original';
 };
 
 export function pcmSamples(wave: Buffer) {
@@ -36,8 +37,8 @@ export function pcmSamples(wave: Buffer) {
 }
 
 export async function assembleNarratedCuts(input: {
- settings:{ffmpegPath:string;ffprobePath:string};video:string;audio:string;out:string;folder:string;signal:AbortSignal;
- units:{id:string;text:string}[];clips:{start:number;end:number}[];timing:BlockTiming[];expectedFrames:number[];
+ settings:{ffmpegPath:string;ffprobePath:string};video:string;audio:string;movie:string;out:string;folder:string;signal:AbortSignal;
+ units:{id:string;text:string}[];clips:{start:number;end:number;transition?:'cut'|'fade';sourceAudio?:number}[];timing:BlockTiming[];expectedFrames:number[];
  onProgress:(index:number,total:number)=>Promise<void>;
 }):Promise<MountedBlock[]> {
  const {settings,video,audio,out,folder,signal,units,clips,timing,expectedFrames,onProgress}=input;
@@ -72,9 +73,16 @@ export async function assembleNarratedCuts(input: {
   // Keep the center of verified footage when shortening it. Slow a short
   // shot by at most 20%, then hold its last verified frame for any remainder.
   const usedFrames=Math.min(decodedFrames,frames);
-  const inset=Math.floor((decodedFrames-usedFrames)/2);
-  const stretch=Math.min(1.25,frames/usedFrames);
+  const original=clip.sourceAudio!==undefined;
+  const inset=original?0:Math.floor((decodedFrames-usedFrames)/2);
+  const stretch=original?1:Math.min(1.25,frames/usedFrames);
   const holdSeconds=Math.max(0,(frames-usedFrames*stretch)/fps);
+  const fades:string[]=[];
+  const fadeFrames=Math.min(6,Math.floor(frames/4));
+  if(fadeFrames>=2){
+   if(index>0&&clip.transition==='fade')fades.push(`fade=in:s=0:n=${fadeFrames}`);
+   if(clips[index+1]?.transition==='fade')fades.push(`fade=out:s=${frames-fadeFrames-1}:n=${fadeFrames}`);
+  }
   const name=`block-${index+1}.mp4`,part=path.join(folder,name),temporary=part+'.tmp.mp4';
   await onProgress(index,units.length);
   let reusable=false;
@@ -84,7 +92,7 @@ export async function assembleNarratedCuts(input: {
    try {
     await command(settings.ffmpegPath,[
      '-v','error','-nostdin','-y','-ss',String((sourceFrame+inset)/fps),'-t',String(usedFrames/fps),'-i',video,
-     '-map','0:v:0','-an','-vf',`trim=end_frame=${usedFrames},setpts=${stretch}*(PTS-STARTPTS),fps=${fps}:eof_action=pass,tpad=stop_mode=clone:stop_duration=${holdSeconds+0.1}`,
+     '-map','0:v:0','-an','-vf',`trim=end_frame=${usedFrames},setpts=${stretch}*(PTS-STARTPTS),fps=${fps}:eof_action=pass,tpad=stop_mode=clone:stop_duration=${holdSeconds+0.1}${fades.length?','+fades.join(','):''}`,
      '-frames:v',String(frames),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p',
      '-threads','2','-video_track_timescale','90000',temporary
     ],signal);
@@ -101,7 +109,7 @@ export async function assembleNarratedCuts(input: {
    unitId:unit.id,text:unit.text,
    source:{start:Math.min(clip.end,clip.start+inset/fps),end:Math.min(clip.end,clip.start+(inset+usedFrames)/fps)},
    narration:{start:voice.start,end:voice.end},output:{start:outputFrame/fps,end:targetEnd/fps},
-   speed:1/stretch,holdSeconds,transition:index?'cut':null
+   speed:1/stretch,holdSeconds,transition:index?clip.transition??'cut':null,...(original?{audio:'original' as const}:{})
   });
   sourceFrame+=decodedFrames;
   outputFrame=targetEnd;
@@ -111,8 +119,9 @@ export async function assembleNarratedCuts(input: {
  if(free.bavail*free.bsize<outputBytes+(await stat(audio)).size+64*1024**2)throw Error('Libera espacio para unir el montaje. Los bloques ya terminados se conservan.');
  await writeFile(path.join(folder,'join.txt'),files.map(name=>`file '${name}'`).join('\n'));
  const timeout=Math.min(6*60*60*1000,Math.max(30*60*1000,lastVoiceEnd*4000));
+ const programAudio=await mixSelectedOriginal(input,timeout);
  await command(settings.ffmpegPath,[
-  '-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-i',audio,
+  '-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-i',programAudio,
   '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-movflags','+faststart',out
  ],signal,'',folder,timeout);
  const result=JSON.parse(await command(settings.ffprobePath,[
@@ -124,4 +133,42 @@ export async function assembleNarratedCuts(input: {
   throw Error('El montaje final no conserva todas las imágenes y la narración.');
  }
  return timeline;
+}
+
+/** The separate narration WAV keeps its pauses. Only the final render fills the
+ * intervals explicitly marked for movie audio. Consecutive narrative blocks are
+ * copied as one span so a long script with few insertions stays cheap. */
+async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>[0],timeout:number){
+ const {audio,movie,settings,clips,timing,signal,folder}=input;
+ if(clips.every(clip=>clip.sourceAudio===undefined))return audio;
+ const spans:{file:string;start:number;samples:number;track:number}[]=[];
+ let narrativeStart=0;
+ const samples=(seconds:number)=>Math.round(seconds*48000);
+ const narrativeSpan=(end:number)=>{
+  if(end>narrativeStart)spans.push({file:audio,start:narrativeStart,samples:samples(end)-samples(narrativeStart),track:0});
+ };
+ for(const [index,clip] of clips.entries()){
+  if(clip.sourceAudio===undefined)continue;
+  const interval=timing[index];
+  narrativeSpan(interval.start);
+  spans.push({file:movie,start:clip.start,samples:samples(interval.end)-samples(interval.start),track:clip.sourceAudio});
+  narrativeStart=interval.end;
+ }
+ narrativeSpan(timing[timing.length-1].end);
+ const names:string[]=[];
+ for(const [index,span] of spans.entries()){
+  signal.throwIfAborted();
+  const name=`audio-${index+1}.wav`;
+  await command(settings.ffmpegPath,[
+   '-v','error','-nostdin','-y','-ss',String(span.start),'-i',span.file,'-map',`0:${span.track}`,'-vn',
+   '-af',`aresample=48000:async=1:first_pts=0,apad,atrim=end_sample=${span.samples}`,'-ac','1','-c:a','pcm_s16le',path.join(folder,name)
+  ],signal,'',undefined,timeout);
+  names.push(name);
+ }
+ await writeFile(path.join(folder,'audio-join.txt'),names.map(name=>`file '${name}'`).join('\n'));
+ const output=path.join(folder,'program-audio.wav');
+ await command(settings.ffmpegPath,[
+  '-v','error','-nostdin','-y','-f','concat','-safe','1','-i','audio-join.txt','-c:a','pcm_s16le',output
+ ],signal,'',folder,timeout);
+ return output;
 }

@@ -2,7 +2,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {z} from 'zod';
-import {EditingScriptInput,type EditingChapter,type EditingScript,type EditingUnit,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
+import {DialogueEdition,TimedMontageInput,EditingScriptInput,type EditingChapter,type EditingScript,type EditingUnit,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
 import {replaceFile} from './atomic-files';
 import {ProjectError,type Projects} from './projects';
 import type {Engine} from './engine';import type {Analysis} from './analysis';
@@ -18,8 +18,10 @@ import {assembleNarratedCuts, type BlockTiming, type MountedBlock, pcmSamples} f
 const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const Vector=z.array(z.number().finite()).length(768);
 const Indexed=z.object({key:z.string(),id:z.string(),vector:Vector}).strict();
-type Match={unitId:string;textHash:string;query:string;start:number;end:number;reason:string;windowId:string;verification:'model'};
-type SearchResult={revision:string;scriptRevision:string;source:string;model:string;modelIdentity:string;policy:string;start:number;end:number;matches:Match[];pending:{unitId:string;reason:string;exhausted?:boolean}[];checks?:{unitId:string;query:string;windowId:string;start:number;end:number;accepted:boolean;answer:Awaited<ReturnType<SemanticModel['verify']>>}[];checked:Record<string,string[]>;limits?:Record<string,number>;reviewed:boolean;reviewedCutRevision?:string;reviewedChapter?:EditingChapter};
+const DIALOGUE_POLICY='source-dialogue-timing-v1';
+type DialogueLabels={revision:string;sourceRevision:string;speakers:Record<string,string|null>};
+type Match={unitId:string;textHash:string;query:string;start:number;end:number;reason:string;windowId:string;verification:'model'|'dialogue';transition?:'cut'|'fade';sourceAudio?:number};
+type SearchResult={dialogueRevision?:string;revision:string;scriptRevision:string;source:string;model:string;modelIdentity:string;policy:string;start:number;end:number;matches:Match[];pending:{unitId:string;reason:string;exhausted?:boolean}[];checks?:{unitId:string;query:string;windowId:string;start:number;end:number;accepted:boolean;answer:Awaited<ReturnType<SemanticModel['verify']>>}[];checked:Record<string,string[]>;limits?:Record<string,number>;reviewed:boolean;reviewedCutRevision?:string;reviewedChapter?:EditingChapter};
 type Job={status:string;progress:number;message:string;startedAt?:string;operationStartedAt?:string;current?:{unit:number;units:number;query:string;candidate?:number;candidates?:number}};
 type Combined={revision:string;scriptRevision:string;file:string;cutRevision:string;voiceRevision:string;timeline?:MountedBlock[]};
 type Narration={timing?:BlockTiming[];revision:string;scriptRevision:string;seconds:number;file:string;sha256:string;chapter?:EditingChapter;options?:z.infer<typeof EditingVoiceInput>|{max:string;rex:string}};
@@ -31,9 +33,83 @@ export class ScriptEditing{
  private async read<T>(id:string,name:string):Promise<T|null>{try{return JSON.parse(await readFile(this.file(id,name),'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}}
  private async write(id:string,name:string,value:unknown){const file=this.file(id,name),temp=file+'.'+randomUUID()+'.tmp';try{await writeFile(temp,JSON.stringify(value));await replaceFile(temp,file);}finally{await rm(temp,{force:true});}}
  private async source(id:string){const p=await this.projects.get(id),a=await this.analysis.state(id);if(!a.result||a.job.status==='running')throw new ProjectError('Prepara los planos de la película. No es necesario transcribir para usar tu guion.',409);const shots=a.result.shots.filter(shot=>shot.start<p.duration).map(shot=>({...shot,end:Math.min(shot.end,p.duration)}));return {project:p,analysis:{...a.result,shots},key:digest({media:await sourceSignature(await this.projects.media(id)),shots,recipe:RETRIEVAL_RECIPE,models:RETRIEVAL_ARTIFACTS.map(a=>a.sha256)})};}
- async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;stale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const [script,result,narration,combined,saved]=await Promise.all([this.read<EditingScript>(id,'editing-script.json'),this.read<SearchResult>(id,'editing-matches.json'),this.read<Narration>(id,'editing-narration.json'),this.read<Combined>(id,'editing-combined.json'),this.read<Job>(id,'editing-job.json')]);let stale=false;if(result)try{stale=result.source!==(await this.source(id)).key||result.scriptRevision!==script?.revision||result.policy!==EVIDENCE_POLICY;}catch{stale=true;}const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?activeAtRead.job:this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;return {script,result,narration:currentNarration,combined:combinedReady?combined:null,stale,job};}
+ async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;dialogueRevision:string|null;stale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const [script,result,narration,combined,saved]=await Promise.all([this.read<EditingScript>(id,'editing-script.json'),this.read<SearchResult>(id,'editing-matches.json'),this.read<Narration>(id,'editing-narration.json'),this.read<Combined>(id,'editing-combined.json'),this.read<Job>(id,'editing-job.json')]);let stale=false;if(result)try{const source=await this.source(id);stale=result.source!==source.key||result.scriptRevision!==script?.revision||!await this.policyCurrent(id,result,source);}catch{stale=true;}const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?activeAtRead.job:this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');return {script,result,dialogueRevision:labels?.revision??null,narration:currentNarration,combined:combinedReady?combined:null,stale,job};}
  private async lock<T>(work:()=>Promise<T>){if(this.isRunning()||this.cuts.isRunning())throw new ProjectError('Espera o cancela la tarea en curso.',409);this.locked=true;try{return await work();}finally{this.locked=false;}}
- async save(id:string,input:z.infer<typeof EditingScriptInput>){return this.lock(async()=>{await this.projects.get(id);const old=await this.read<EditingScript>(id,'editing-script.json');if(old){await mkdir(this.file(id,'editing-script-history'),{recursive:true});await writeFile(this.file(id,'editing-script-history/'+old.revision+'.json'),JSON.stringify(old));}const script={...input,revision:randomUUID(),createdAt:new Date().toISOString()};await this.write(id,'editing-script.json',script);return this.state(id);});}
+ private async saveScript(id:string,input:z.infer<typeof EditingScriptInput>){await this.projects.get(id);const old=await this.read<EditingScript>(id,'editing-script.json');if(old){await mkdir(this.file(id,'editing-script-history'),{recursive:true});await writeFile(this.file(id,'editing-script-history/'+old.revision+'.json'),JSON.stringify(old));}const script={...input,revision:randomUUID(),createdAt:new Date().toISOString()};await this.write(id,'editing-script.json',script);return script;}
+ async save(id:string,input:z.infer<typeof EditingScriptInput>){return this.lock(async()=>{await this.saveScript(id,input);return this.state(id);});}
+ private dialogueRows(source:Awaited<ReturnType<ScriptEditing['source']>>){
+  const dialogues=source.analysis.transcript.map(({id,start,end,text})=>({id,start,end,text}));
+  return {dialogues,revision:digest({source:source.key,dialogues})};
+ }
+ private async policyCurrent(id:string,result:SearchResult,source:Awaited<ReturnType<ScriptEditing['source']>>){
+  if(result.policy!==DIALOGUE_POLICY)return result.policy===EVIDENCE_POLICY;
+  const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
+  return !!labels&&labels.revision===result.dialogueRevision&&labels.sourceRevision===this.dialogueRows(source).revision;
+ }
+ async dialogueExchange(id:string){
+  const source=await this.source(id),{revision,dialogues}=this.dialogueRows(source);
+  if(!dialogues.length)throw new ProjectError('Transcribe los diálogos de la película o importa un SRT correspondiente.',409);
+  const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
+  return {revision,dialogues:dialogues.map(row=>({...row,speaker:labels?.sourceRevision===revision?labels.speakers[row.id]??null:null}))};
+ }
+ async labelDialogues(id:string,input:z.infer<typeof DialogueEdition>){
+  return this.lock(async()=>{
+   const current=await this.dialogueExchange(id);
+   if(input.revision!==current.revision||input.dialogues.length!==current.dialogues.length||
+      input.dialogues.some(({id,start,end,text},i)=>{
+       const original=current.dialogues[i];
+       return id!==original.id||start!==original.start||end!==original.end||text!==original.text;
+      }))throw new ProjectError('La transcripción cambió. Conserva todos los IDs, tiempos, textos y el orden del archivo original.',409);
+   const speakers=Object.fromEntries(input.dialogues.map(row=>[row.id,row.speaker]));
+   const labels={revision:digest({source:current.revision,speakers}),sourceRevision:current.revision,speakers};
+   await this.write(id,'editing-dialogues.json',labels);
+   return {dialogueRevision:labels.revision,dialogues:input.dialogues.length};
+  });
+ }
+ async importTimedMontage(id:string,input:z.infer<typeof TimedMontageInput>){
+  return this.lock(async()=>{
+   const source=await this.source(id),{revision,dialogues}=this.dialogueRows(source);
+   const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
+   if(!labels||labels.revision!==input.dialogueRevision||labels.sourceRevision!==revision){
+    throw new ProjectError('Importa los personajes de la transcripción actual antes de marcar cortes.',409);
+   }
+   const positions=new Map(dialogues.map((row,i)=>[row.id,i]));
+   const matches:Match[]=[],units:EditingUnit[]=[];
+   for(const [i,block] of input.blocks.entries()){
+    const first=positions.get(block.first),last=positions.get(block.last);
+    if(first===undefined||last===undefined||first>last){
+     throw new ProjectError(`Bloque ${i+1}: las referencias del diálogo no existen o están invertidas.`);
+    }
+    const lower=dialogues[first].start,upper=Math.min(source.project.duration,dialogues[last].end);
+    const start=block.sourceStart??lower,end=block.sourceEnd??upper;
+    if(!(start>=lower&&end<=upper&&end-start>=1/30))throw new ProjectError(`Bloque ${i+1}: los tiempos del corte deben estar dentro de los diálogos indicados y durar al menos un fotograma.`);
+    const tracks=source.project.audioTracks;
+    const track=block.audio==='original'?(tracks.find(track=>track.index===source.analysis.options.audioIndex)??tracks[0]):undefined;
+    if(block.audio==='original'&&!track)throw new ProjectError(`Bloque ${i+1}: la película no tiene una pista de audio original.`);
+    const text=block.text??'[Escena con audio original]';
+    const unitId='unit-'+(i+1);
+    const speaker=labels.speakers[block.first];
+    const query=[block.first,block.last].filter((value,index,list)=>index===0||list[0]!==value).join('–');
+    units.push({id:unitId,text,visualQuery:query});
+    matches.push({unitId,textHash:digest(text),query,start,end,reason:speaker?`Diálogo de ${speaker} · ${query}`:`Referencia de diálogo · ${query}`,
+     windowId:'dialogue-'+unitId,verification:'dialogue',transition:i===0?'cut':block.transition,...(track?{sourceAudio:track.index}:{})});
+   }
+   const parsed=EditingScriptInput.safeParse({text:units.map(unit=>unit.text).join('\n\n'),units});
+   if(!parsed.success)throw new ProjectError('Reduce el tamaño del guion, se admiten hasta 100 000 caracteres.');
+   const previous=await this.read<SearchResult>(id,'editing-matches.json');
+   if(previous){
+    await mkdir(this.file(id,'editing-match-history'),{recursive:true});
+    await this.write(id,'editing-match-history/'+previous.revision+'.json',previous);
+   }
+   const script=await this.saveScript(id,parsed.data);
+   await this.write(id,'editing-matches.json',{revision:randomUUID(),scriptRevision:script.revision,source:source.key,
+    dialogueRevision:labels.revision,model:'',modelIdentity:'',policy:DIALOGUE_POLICY,start:Math.min(...matches.map(x=>x.start)),
+    end:Math.max(...matches.map(x=>x.end)),matches,pending:[],checked:{},reviewed:false} satisfies SearchResult);
+   await this.write(id,'editing-job.json',{status:'completed',progress:100,message:'Cortes asignados por diálogo. Revisa los intervalos antes de exportar.'});
+   this.terminalFallback.delete(id);
+   return this.state(id);
+  });
+ }
  async capabilities(){return {models:await this.visual.models(),voices:(await this.voice.list()).map(({modelPath,...voice})=>voice)};}
  async cancel(id:string){if(this.active?.id===id)this.active.controller.abort();return {cancelled:true};}
  private async current(id:string,revision:string,key?:string){const script=await this.read<EditingScript>(id,'editing-script.json');if(script?.revision!==revision||key&&(await this.source(id)).key!==key)throw Error('Cambió el guion o la película. Los resultados anteriores se conservan.');return script;}
@@ -179,12 +255,20 @@ export class ScriptEditing{
    const chapter=state.result.reviewedChapter;
    const script=chapter?{...state.script,units:state.script.units.slice(chapter.from-1,chapter.to)}:state.script;
    const active=await this.begin(id,'Generando la narración del guion revisado…');
-   void this.speak(active,script,input,voice,chapter);
+   void this.speak(active,script,input,voice,cuts.plan.clips,chapter);
    return {job:active.job};
   });
  }
- private async speak(active:NonNullable<ScriptEditing['active']>,script:EditingScript,input:z.infer<typeof EditingVoiceInput>,voice:Awaited<ReturnType<VoiceProvider['list']>>[number],chapter?:EditingChapter){const {id,controller}=active,signal=controller.signal;const folder=this.file(id,'editing-voice-cache');let unpublished:string|undefined;try{await mkdir(folder,{recursive:true});const settings=await this.engine.settings(),files:string[]=[],timing:BlockTiming[]=[];let samples=0;const deliveryRecipe=createHash('sha256').update(await readFile(fileURLToPath(new URL('../python/synthesize_voice.py',import.meta.url)))).digest('hex');const signature=await this.voice.signature(voice);for(const [i,unit] of script.units.entries()){await this.current(id,script.revision);await this.progress(active,Math.floor(i/script.units.length*95),`Narrando bloque ${i+1} de ${script.units.length}.`);const key=digest({recipe:1,deliveryRecipe,text:unit.text,signature,speed:input.speed}),file=path.join(folder,key+'.wav');let valid=false;try{valid=(await readFile(file+'.sha256','utf8'))===createHash('sha256').update(await readFile(file)).digest('hex');}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
-   if(!valid){const tmp=path.join(folder,key+'.tmp.wav'),normalized=path.join(folder,key+'.ready.wav');try{await this.voice.synthesize(voice,unit.text,input.speed,tmp,signal,'storyteller');await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-i',tmp,'-ar','48000','-ac','1','-c:a','pcm_s16le',normalized],signal);await replaceFile(normalized,file);await writeFile(file+'.sha256',createHash('sha256').update(await readFile(file)).digest('hex'));}finally{await rm(tmp,{force:true});await rm(normalized,{force:true});}}const start=samples;
+ private async speak(active:NonNullable<ScriptEditing['active']>,script:EditingScript,input:z.infer<typeof EditingVoiceInput>,voice:Awaited<ReturnType<VoiceProvider['list']>>[number],clips:{start:number;end:number;sourceAudio?:number}[],chapter?:EditingChapter){const {id,controller}=active,signal=controller.signal;const folder=this.file(id,'editing-voice-cache');let unpublished:string|undefined;try{await mkdir(folder,{recursive:true});const settings=await this.engine.settings(),files:string[]=[],timing:BlockTiming[]=[];let samples=0;const deliveryRecipe=createHash('sha256').update(await readFile(fileURLToPath(new URL('../python/synthesize_voice.py',import.meta.url)))).digest('hex');const signature=await this.voice.signature(voice);for(const [i,unit] of script.units.entries()){await this.current(id,script.revision);await this.progress(active,Math.floor(i/script.units.length*95),`Narrando bloque ${i+1} de ${script.units.length}.`);const clip=clips[i],original=clip.sourceAudio!==undefined;
+   const silenceSamples=Math.round((clip.end-clip.start)*48000);
+   const key=digest(original?{recipe:'silence-v1',samples:silenceSamples}:{recipe:1,deliveryRecipe,text:unit.text,signature,speed:input.speed}),file=path.join(folder,key+'.wav');let valid=false;try{valid=(await readFile(file+'.sha256','utf8'))===createHash('sha256').update(await readFile(file)).digest('hex');}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
+   if(!valid){const tmp=path.join(folder,key+'.tmp.wav'),normalized=path.join(folder,key+'.ready.wav');try{
+    if(original){
+     await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-f','lavfi','-i','anullsrc=r=48000:cl=mono','-af',`atrim=end_sample=${silenceSamples}`,'-c:a','pcm_s16le',normalized],signal);
+    }else{
+     await this.voice.synthesize(voice,unit.text,input.speed,tmp,signal,'storyteller');
+     await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-i',tmp,'-ar','48000','-ac','1','-c:a','pcm_s16le',normalized],signal);
+    }await replaceFile(normalized,file);await writeFile(file+'.sha256',createHash('sha256').update(await readFile(file)).digest('hex'));}finally{await rm(tmp,{force:true});await rm(normalized,{force:true});}}const start=samples;
    samples+=pcmSamples(await readFile(file));
    timing.push({unitId:unit.id,start:start/48000,end:samples/48000});
    files.push(key+'.wav');
@@ -204,20 +288,23 @@ export class ScriptEditing{
    return {job:active.job};
   });
  }
- private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:{id:string;start:number;end:number;reason:string}[]){
+ private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:{id:string;start:number;end:number;reason:string;transition?:'cut'|'fade';sourceAudio?:number}[]){
   const {id,controller}=active,signal=controller.signal;
   const file='editing-final-'+randomUUID()+'.mp4',out=this.file(id,file);
   try{
    const video=await this.cuts.media(id,run),audio=this.file(id,narration.file),settings=await this.engine.settings();
+   const movie=await this.projects.media(id);
    const videoHash=await hashRenderFile(video);
    if(await hashRenderFile(audio)!==narration.sha256)throw Error('La narración guardada cambió.');
    const timeline=await assembleNarratedCuts({
-    settings,video,audio,out,units,clips,timing:narration.timing??[],expectedFrames:frameCounts(clips),
-    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,recipe:1})),signal,
+    settings,video,audio,movie,out,units,clips,timing:narration.timing??[],expectedFrames:frameCounts(clips),
+    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,recipe:3})),signal,
     onProgress:async(index,total)=>this.progress(active,Math.floor(index/total*95),`Ajustando imagen y narración: bloque ${index+1} de ${total}.`)
    });
    if(await hashRenderFile(video)!==videoHash||await hashRenderFile(audio)!==narration.sha256)throw Error('Los archivos del montaje cambiaron durante la exportación.');
    await this.current(id,script.revision,source);
+   const currentEditing=await this.state(id);
+   if(currentEditing.stale)throw Error('La transcripción cambió antes de publicar el montaje.');
    const currentCuts=await this.cuts.state(id),currentVoice=await this.read<Narration>(id,'editing-narration.json');
    if(currentCuts.stale||currentCuts.resultStale||currentCuts.result?.runId!==run||currentVoice?.revision!==narration.revision)throw Error('Los cortes o la voz cambiaron antes de terminar.');
    signal.throwIfAborted();

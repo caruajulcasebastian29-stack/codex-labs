@@ -1,12 +1,67 @@
 /** Real installed script → SigLIP shortlist → independent Qwen/NLI → silent cuts → Piper → preliminary mux. Synthetic licensed stills, not a full-film quality certificate. */
 import {execFile} from 'node:child_process';import {promisify,parseArgs} from 'node:util';import {mkdtemp,readFile,writeFile,rm,rename} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import path from 'node:path';import os from 'node:os';import {createHash} from 'node:crypto';import {command} from '../server/src/voices';import {installedJson} from './installed-app-http';
 const {values}=parseArgs({options:{report:{type:'string'},base:{type:'string'},ffmpeg:{type:'string'},ffprobe:{type:'string'},data:{type:'string'}},strict:true});for(const key of ['report','base','ffmpeg','ffprobe','data'] as const)if(!values[key])throw Error('Missing --'+key);
-const base=values.base!,ffmpeg=values.ffmpeg!,ffprobe=values.ffprobe!,signal=AbortSignal.timeout(70*60*1000),root=fileURLToPath(new URL('..',import.meta.url)),folder=await mkdtemp(path.join(os.tmpdir(),'script-native-')),run=promisify(execFile);const started=Date.now();const report:any={success:false,kind:'installed-script-driven-flow',syntheticInput:true,scope:'Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech and preliminary union. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.'};
+const base=values.base!,ffmpeg=values.ffmpeg!,ffprobe=values.ffprobe!,signal=AbortSignal.timeout(70*60*1000),root=fileURLToPath(new URL('..',import.meta.url)),folder=await mkdtemp(path.join(os.tmpdir(),'script-native-')),run=promisify(execFile);const started=Date.now();const report:any={success:false,kind:'installed-script-driven-flow',syntheticInput:true,scope:'Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech, dialogue-timed montage and selective use of original audio. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.'};
 const save=async()=>{report.elapsedMs=Date.now()-started;await writeFile(values.report!,JSON.stringify(report,null,2));};const assert=(condition:unknown,message:string)=>{if(!condition)throw Error(message);};
 async function api(route:string,body?:unknown){report.lastRequest={route,method:body===undefined?'GET':'POST'};return installedJson<any>(base,route,body,signal);}
 async function poll(route:string,seconds:number){const until=Date.now()+seconds*1000;let last='';while(Date.now()<until){const s=await api(route);report.lastState=s;if(s.job.message!==last){last=s.job.message;await save();}if(s.job.status!=='running'){assert(s.job.status==='completed',s.job.message);return s;}await new Promise(r=>setTimeout(r,1500));}throw Error('The current installed job exceeded its validation deadline.');}
 async function probe(file:string){return JSON.parse(await command(ffprobe,['-v','error','-show_streams','-show_format','-of','json',file],signal));}
 async function pixels(file:string,time:number){const r=await run(ffmpeg,['-v','error','-ss',String(time),'-i',file,'-frames:v','1','-vf','scale=64:36,format=rgb24','-threads:v','1','-f','rawvideo','pipe:1'],{encoding:'buffer',maxBuffer:1024*1024,timeout:30000,windowsHide:true});return r.stdout;}
+async function audioSamples(file:string,time:number){
+ const result=await run(ffmpeg,[
+  '-v','error','-ss',String(time),'-i',file,'-t','0.25','-vn','-ac','1','-ar','8000','-f','s16le','pipe:1'
+ ],{encoding:'buffer',maxBuffer:1024*1024,timeout:30000,windowsHide:true});
+ return result.stdout;
+}
+async function verifyDialogueMontage(project:string,editing:string,voice:string){
+ report.phase='mount-dialogue-times-with-optional-original-audio';
+ await save();
+ const analysis=await api(project+'/analysis');
+ const subtitles=await fetch(base+project+'/analysis/subtitles/import',{method:'POST',headers:{
+  'Content-Type':'text/plain','X-File-Name':'timed-native.srt','X-Analysis-Revision':analysis.revision
+ },body:'1\n00:00:04,100 --> 00:00:07,800\nHablan varias personas.\n\n2\n00:00:08,100 --> 00:00:10,500\nEste tramo conserva el audio de referencia.\n',signal});
+ assert(subtitles.ok,'The timed montage could not import the original dialogue times.');
+ const labels=await api(editing+'/dialogues');
+ assert(labels.dialogues.length===2,'The dialogue exchange did not preserve both lines.');
+ labels.dialogues[0].speaker='Narrador de referencia';
+ const annotated=await api(editing+'/dialogues',labels);
+ const timed=await api(editing+'/timed-montage',{
+  dialogueRevision:annotated.dialogueRevision,blocks:[
+   {first:labels.dialogues[0].id,last:labels.dialogues[0].id,text:'En el primer plano se ve a varias personas.'},
+   {first:labels.dialogues[1].id,last:labels.dialogues[1].id,audio:'original',sourceStart:8.5,sourceEnd:9.5}
+  ]
+ });
+ assert(timed.result.matches.every((match:any)=>match.verification==='dialogue'), 'Timed cuts depend on a visual search.');
+ const original=timed.result.matches[1];
+ assert(original.start===8.5&&original.end===9.5&&Number.isInteger(original.sourceAudio),'The requested original source range was not preserved.');
+ await api(editing+'/review',{revision:timed.result.revision});
+ const cuts=await api(project+'/cuts');
+ await api(project+'/cuts/render',{revision:cuts.plan.revision});
+ await poll(project+'/cuts',180);
+ await api(editing+'/voice',{revision:timed.script.revision,voice,speed:1});
+ const narration=await poll(editing,180);
+ const pause=narration.narration.timing[1];
+ assert(Math.abs(pause.end-pause.start-1)<.001,'The narration does not leave room for the original clip.');
+ await api(editing+'/combine',{revision:timed.script.revision});
+ const mounted=await poll(editing,180);
+ assert(mounted.combined.timeline[1].audio==='original','The timeline did not preserve the original audio flag.');
+ const [mixed,voiceOnly]=await Promise.all(['combined','voice'].map(kind=>fetch(base+editing+'/media/'+kind,{signal})));
+ assert(mixed.ok&&voiceOnly.ok,'The timed montage or separate WAV is missing.');
+ const mp4=path.join(folder,'timed.mp4'),wav=path.join(folder,'timed-voice.wav');
+ await Promise.all([writeFile(mp4,Buffer.from(await mixed.arrayBuffer())),writeFile(wav,Buffer.from(await voiceOnly.arrayBuffer()))]);
+ const [pcm,quiet]=await Promise.all([audioSamples(mp4,pause.start+.2),audioSamples(wav,pause.start+.2)]);
+ assert(quiet.length>0&&quiet.every(value=>value===0),'The original sound leaked into the separate narration WAV.');
+ let crossings=0,previous=0;
+ for(let offset=0;offset+1<pcm.length;offset+=2){
+  const value=pcm.readInt16LE(offset);
+  if(previous<0&&value>=0)crossings++;
+  previous=value;
+ }
+ assert(pcm.length>0&&Math.abs(crossings/(pcm.length/16000)-900)<12,'The intended audio did not survive in the final montage.');
+ report.timedDialogueMontageVerified=true;
+ report.selectiveOriginalAudioVerified=true;
+ report.timedTimeline=mounted.combined.timeline;
+}
 try{
  report.phase='create-reference';
  const names=['authors','indoor-room','street-machine'];
@@ -47,6 +102,7 @@ try{
   const preserved=await api(editing);
   assert(preserved.script.revision===changed.script.revision&&preserved.job.status!=='running','A missing model must preserve the script and leave no orphaned search.');
   report.missingRetrievalModelRejected=true;
+  await verifyDialogueMontage(project,editing,voice);
  }finally{await rename(held,textModel);}
  report.success=true;report.phase='completed';
 }catch(e){report.error=(e as Error).message;process.exitCode=1;}finally{await save();await rm(folder,{recursive:true,force:true});}console.log(JSON.stringify({success:report.success,phase:report.phase,error:report.error}));

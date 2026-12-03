@@ -1,5 +1,5 @@
 import {ScriptEditing} from './script-editing';
-import {EditingScriptInput,ScriptSearchInput,EditingVoiceInput,EditingReviewInput} from '../../shared/src/script-editing';
+import {DialogueEdition,TimedMontageInput,EditingScriptInput,ScriptSearchInput,EditingVoiceInput,EditingReviewInput} from '../../shared/src/script-editing';
 import {Cuts,CutOptions,CutEdit,CutRevision} from './cuts';
 import {Synchronization} from './synchronization';
 import {SynchronizationOptions,SynchronizationRevision,SynchronizationChoice} from '../../shared/src/synchronization';
@@ -241,6 +241,19 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.get('/api/projects/:id/montage/video/:runId',async(req,res,next)=>{try{res.sendFile(await montage.media(req.params.id,req.params.runId),e=>{if(e)next(e);});}catch(e){next(e);}});
  app.get('/api/script-editing/capabilities',async(_req,res,next)=>{try{res.json(await editing.capabilities());}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing',async(req,res,next)=>{try{res.json(await editing.state(req.params.id));}catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{res.json(await editing.dialogueExchange(req.params.id));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{
+  await assertNoIndividualJobs();
+  const parsed=DialogueEdition.safeParse(req.body);
+  if(!parsed.success)throw new ProjectError('Importa el JSON con revision y dialogues. Conserva los IDs y añade speaker o null.');
+  res.json(await editing.labelDialogues(req.params.id,parsed.data));
+ }catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/timed-montage',async(req,res,next)=>{try{
+  await assertNoIndividualJobs();
+  const parsed=TimedMontageInput.safeParse(req.body);
+  if(!parsed.success)throw new ProjectError('Revisa first, last y el texto de cada bloque. Escribe los tiempos de audio original como 01:35.000–01:35.230, o usa sourceStart y sourceEnd en segundos.');
+  res.json(await editing.importTimedMontage(req.params.id,parsed.data));
+ }catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/script',async(req,res,next)=>{try{await assertNoIndividualJobs();res.json(await editing.save(req.params.id,EditingScriptInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/search',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.search(req.params.id,ScriptSearchInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/review',async(req,res,next)=>{try{const {revision,chapter}=EditingReviewInput.parse(req.body);res.json(await editing.review(req.params.id,revision,chapter));}catch(e){next(e);}});

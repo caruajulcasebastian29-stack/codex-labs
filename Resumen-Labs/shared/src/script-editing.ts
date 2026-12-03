@@ -9,8 +9,41 @@ export type EditingChapter=z.infer<typeof EditingChapter>;
 export const EditingReviewInput=z.object({revision:z.string().uuid(),chapter:EditingChapter.optional()}).strict();
 export const EditingVoiceInput=z.object({revision:z.string().uuid(),voice:z.string().min(1).max(200),speed:z.number().min(.75).max(1.3)}).strict();
 export function parseEditingText(text:string):EditingUnit[]{
- const result:EditingUnit[]=[];for(const paragraph of text.replace(/\r\n?/g,'\n').trim().split(/\n\s*\n/u).filter(Boolean)){
+ const clean=text.replace(/\r\n?/g,'\n').replace(/^\s*\[cut-\d+\s*\|[^\n\]]+\][ \t]*$/gimu,'');
+ const result:EditingUnit[]=[];for(const paragraph of clean.trim().split(/\n\s*\n/u).filter(Boolean)){
   const spoken=paragraph.replace(/^(MAX|REX|BURRO|GATO|NARRADOR)\s*:\s*/iu,'').trim();
   for(const sentence of new Intl.Segmenter('es',{granularity:'sentence'}).segment(spoken)){const part=sentence.segment.trim();if(part)result.push({id:'unit-'+(result.length+1),text:part,visualQuery:part.length<=400?part:''});}
  }return result;
 }
+
+// The transcript is the film's clock. The external editor only supplies labels and references.
+const DialogueId=z.string().trim().min(1).max(160);
+export const DialogueEdition=z.object({
+ revision:z.string().regex(/^[\da-f]{64}$/),
+ dialogues:z.array(z.object({
+  id:DialogueId,start:z.number().finite().nonnegative(),end:z.number().finite().positive(),
+  text:z.string(),speaker:z.string().trim().min(1).max(120).nullable()
+ }).strict()).min(1).max(25000)
+}).strict();
+const originalDirective=/^\s*\(([^()]*\baudio original\b[^()]*)\)\s*$/iu;
+const montageBlock=z.preprocess(value=>{
+ if(!value||typeof value!=='object'||!('text' in value)||typeof value.text!=='string'||'audio' in value)return value;
+ const directive=value.text.match(originalDirective)?.[1];
+ if(!directive)return value;
+ const clocks=directive.match(/(?:\d{1,2}:)?\d{1,3}:[0-5]\d(?:[.,]\d{1,3})?/g)??[];
+ if(clocks.length===0&&!/\d/.test(directive))return {...value,audio:'original'};
+ if(clocks.length!==2)return value;
+ const seconds=(clock:string)=>Math.round(clock.replace(',','.').split(':').reduce((total,part)=>total*60+Number(part),0)*1000)/1000;
+ return {...value,audio:'original',sourceStart:seconds(clocks[0]),sourceEnd:seconds(clocks[1])};
+},z.object({
+ first:DialogueId,last:DialogueId,text:z.string().trim().min(1).max(4000).optional(),
+ transition:z.enum(['cut','fade']).default('cut'),
+ audio:z.enum(['narration','original']).optional(),
+ sourceStart:z.number().finite().nonnegative().optional(),
+ sourceEnd:z.number().finite().positive().optional()
+}).strict().refine(block=>(block.audio==='original'||(!!block.text&&!originalDirective.test(block.text)))&&
+ ((block.sourceStart===undefined)===(block.sourceEnd===undefined))));
+export const TimedMontageInput=z.object({
+ dialogueRevision:z.string().regex(/^[\da-f]{64}$/),
+ blocks:z.array(montageBlock).min(1).max(480)
+}).strict();

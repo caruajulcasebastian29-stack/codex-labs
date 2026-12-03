@@ -1,4 +1,23 @@
-# Montaje por guion · 0.11.4
+# Montaje por guion · 0.11.5
+
+## Montar con los tiempos de diálogo
+
+En «Diálogos y tiempos», transcribe la pista seleccionada o importa un SRT de la misma película. Descarga «Diálogos con tiempos e IDs» y cambia solo `speaker` en el JSON. Usa `null` si el personaje no está confirmado. Guarda el JSON en la app.
+
+Pega la narración como lista JSON. Cada bloque indica el primer y último ID de diálogo del corte. Los tiempos se toman de la transcripción original.
+
+```json
+[
+  {"first":"line-18","last":"line-21","text":"Al fin llega a la casa.","transition":"cut"},
+  {"first":"line-22","last":"line-23","text":"(audio original 01:35.000–01:35.230)"}
+]
+```
+
+Usa una acotación en un bloque propio cuando quieras conservar el audio de la película. También puedes usar `"audio":"original"` y precisar `sourceStart` y `sourceEnd` en segundos dentro de los diálogos seleccionados. La voz deja una pausa en esos intervalos. `fade` añade un fundido breve en la unión.
+
+Revisa el orden y los recortes, exporta los cortes y prepara la voz. La app usa directamente las referencias de tiempo de esta ruta. El reproductor y los fotogramas sirven para revisar el contexto visual.
+
+## Guion libre con búsqueda visual
 
 Escribe primero lo que contará la narración. Un solo personaje narra todos los bloques. Ejemplo de formato (adáptalo a hechos reales de tu película):
 
@@ -22,7 +41,7 @@ El índice y las comprobaciones completas se guardan. Al retomar se reutilizan. 
 
 Revisa las tres imágenes de cada coincidencia y, si el formato es reproducible en el navegador, su fragmento de película. Confirma las escenas y exporta el MP4 sin audio original. El orden sigue el guion, aunque no sea cronológico en la película.
 
-Elige la voz local del personaje y genera la narración. Si revisaste un capítulo, la voz y los cortes se limitan a sus bloques. Puedes descargar WAV, guion TXT y mapa JSON. «Unir» crea un montaje preliminar con una pista de narración: no conserva el sonido original ni promete sincronización fina. Si la voz dura más, se mantiene el último fotograma; si el video dura más, se completa la pista con silencio.
+Elige la voz local del personaje y genera la narración. Si revisaste un capítulo, la voz y los cortes se limitan a sus bloques. Puedes descargar WAV, guion TXT y mapa JSON. «Unir» alinea la imagen con la duración real de cada bloque. Si un plano es demasiado corto, puede mantener su último fotograma. El WAV separado contiene la narración y sus pausas. El montaje final añade el sonido de la película en los intervalos expresamente marcados.
 
 Modificar el guion invalida los montajes anteriores para evitar descargar una combinación de revisiones distintas. Los archivos y proyectos anteriores se conservan.
 

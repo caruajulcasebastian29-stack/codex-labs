@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-12-02T22:16:25.270144Z",
+  "startedAt": "2026-12-03T22:53:09.7332854Z",
   "success": true,
   "windowsExecutionVerified": true,
   "freshWindowsPrerequisitesVerified": false,
@@ -25,182 +25,182 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 280
+      "elapsedMs": 179
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 11823
+      "elapsedMs": 11001
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 76
+      "elapsedMs": 74
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 26
+      "elapsedMs": 17
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 223
+      "elapsedMs": 60
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 4153
+      "elapsedMs": 4066
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 99
+      "elapsedMs": 97
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 508
+      "elapsedMs": 170
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 44
+      "elapsedMs": 39
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 53872
+      "elapsedMs": 54049
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 153
+      "elapsedMs": 149
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 200823
+      "elapsedMs": 439027
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
       "status": "passed",
-      "elapsedMs": 223460
+      "elapsedMs": 229853
     },
     {
       "name": "Application-only update and failed-start rollback on real Windows",
       "status": "passed",
-      "elapsedMs": 29887
+      "elapsedMs": 29461
     },
     {
       "name": "Second start reuses the existing application instance",
       "status": "passed",
-      "elapsedMs": 632
+      "elapsedMs": 584
     },
     {
       "name": "Launcher stops its owned engine through private authorization",
       "status": "passed",
-      "elapsedMs": 687
+      "elapsedMs": 840
     },
     {
       "name": "Installer closes its hidden launcher while preserving unrelated processes and project data",
       "status": "passed",
-      "elapsedMs": 21233
+      "elapsedMs": 28770
     },
     {
       "name": "Repeat installation keeps project material intact",
       "status": "passed",
-      "elapsedMs": 6812
+      "elapsedMs": 5767
     },
     {
       "name": "Uninstall removes application files and shortcuts while keeping projects",
       "status": "passed",
-      "elapsedMs": 1314
+      "elapsedMs": 1360
     }
   ],
-  "installerBytes": 3945948,
-  "installerSha256": "530503d4bb325642a6dff61d7469b53dc019f632658c66546394ac0e2461c1fc",
+  "installerBytes": 3950611,
+  "installerSha256": "bf6d8e20de85ac790c890156c17d7e3b2ad98a51d95fe11cd12b22a5906a6a8f",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
+    "detectedVersion": "14.52.37029.0",
     "installedThisRun": false,
-    "minimumVersion": "14.44.35211.0",
-    "detectedVersion": "14.52.37029.0"
+    "minimumVersion": "14.44.35211.0"
   },
-  "installedApplicationVersion": "0.11.4",
+  "installedApplicationVersion": "0.11.5",
   "videoToolVersions": {
     "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
     "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers"
   },
   "preparationComponents": [
     {
-      "id": "python",
-      "ready": false
+      "ready": false,
+      "id": "python"
     },
     {
-      "id": "whisper",
-      "ready": false
+      "ready": false,
+      "id": "whisper"
     },
     {
-      "id": "voice",
-      "ready": false
+      "ready": false,
+      "id": "voice"
     },
     {
-      "id": "ollama",
-      "ready": false
+      "ready": false,
+      "id": "ollama"
     },
     {
-      "id": "story-model",
-      "ready": false
+      "ready": false,
+      "id": "story-model"
     },
     {
-      "id": "writer-model",
-      "ready": false
+      "ready": false,
+      "id": "writer-model"
     },
     {
-      "id": "vision-model",
-      "ready": false
+      "ready": false,
+      "id": "vision-model"
     },
     {
-      "id": "script-matcher",
-      "ready": false
+      "ready": false,
+      "id": "script-matcher"
     }
   ],
   "launcherRecovery": {
-    "passedTests": 6,
     "success": true,
-    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed."
+    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
+    "passedTests": 6
   },
   "diagnostics": [
     {
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
       "status": "verified",
-      "id": "video",
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K."
+      "id": "video"
     },
     {
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
       "status": "missing",
-      "id": "transcription",
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador."
+      "id": "transcription"
     },
     {
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
       "status": "missing",
-      "id": "story",
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles."
+      "id": "story"
     },
     {
+      "detail": "No se detectó un modelo visual local compatible.",
       "status": "missing",
-      "id": "vision",
-      "detail": "No se detectó un modelo visual local compatible."
+      "id": "vision"
     },
     {
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
       "status": "missing",
-      "id": "voices",
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente."
+      "id": "voices"
     },
     {
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
       "status": "detected",
-      "id": "captions",
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación."
+      "id": "captions"
     }
   ],
   "productMode": "script-driven",
@@ -208,7 +208,7 @@
     "success": true,
     "kind": "installed-script-driven-flow",
     "syntheticInput": true,
-    "scope": "Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech and preliminary union. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.",
+    "scope": "Actual installed local API, real SigLIP INT8 retrieval, independent Qwen/NLI verification on licensed stills, silent movie cuts, real Piper speech, dialogue-timed montage and selective use of original audio. Not whole-film comprehension, narrative importance, natural voice acting or fine synchronization.",
     "phase": "completed",
     "referenceFrames": [
       {
@@ -227,202 +227,117 @@
         "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
       }
     ],
-    "elapsedMs": 222538,
-    "projectId": "e6ca305b-89af-4be7-857b-e92ff0843ff4",
+    "elapsedMs": 228709,
+    "projectId": "bfc96c8f-2f39-4fa2-9f8e-c400609e21c0",
     "lastRequest": {
-      "route": "/api/projects/e6ca305b-89af-4be7-857b-e92ff0843ff4/script-editing",
+      "route": "/api/projects/bfc96c8f-2f39-4fa2-9f8e-c400609e21c0/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
     "lastState": {
       "script": {
-        "text": "Se ve a varias personas.\n\nSe ve una máquina robótica de gran tamaño.",
+        "text": "En el primer plano se ve a varias personas.\n\n[Escena con audio original]",
         "units": [
           {
             "id": "unit-1",
-            "text": "Se ve a varias personas.",
-            "visualQuery": "varias personas"
+            "text": "En el primer plano se ve a varias personas.",
+            "visualQuery": "srt-1"
           },
           {
             "id": "unit-2",
-            "text": "Se ve una máquina robótica de gran tamaño.",
-            "visualQuery": "una máquina robótica de gran tamaño"
+            "text": "[Escena con audio original]",
+            "visualQuery": "srt-2"
           }
         ],
-        "revision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
-        "createdAt": "2026-12-02T22:20:59.323Z"
+        "revision": "74edfb87-3bd5-4be9-ad46-e5283332a017",
+        "createdAt": "2026-12-03T23:05:20.454Z"
       },
       "result": {
-        "revision": "4577089c-6a16-49e2-8d6d-65587090c612",
-        "scriptRevision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
-        "source": "7def5e56821b09031a7b2f1cd54172ba39c290ba5cdc602296f425e6fe4422de",
-        "model": "qwen2.5vl:3b",
-        "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
-        "policy": "raw-facts-topic-and-relation-witnesses",
-        "start": 4,
-        "end": 11.966667,
+        "revision": "29aaab82-74fd-4f7a-9685-5b51d1ac19d7",
+        "scriptRevision": "74edfb87-3bd5-4be9-ad46-e5283332a017",
+        "source": "e47fe6b67ddddc94e3a7bb544685480c1159e21a8e9724877b906f94464a67b9",
+        "dialogueRevision": "5a339961bc546bc87f2211d92f475ad27c3715d5cb8976d855889932488eca52",
+        "model": "",
+        "modelIdentity": "",
+        "policy": "source-dialogue-timing-v1",
+        "start": 4.1,
+        "end": 9.5,
         "matches": [
           {
             "unitId": "unit-1",
-            "textHash": "43303d7066048967285ba104adcd459e85e51b36a8f5da718898479391753fd4",
-            "query": "varias personas",
-            "start": 4,
-            "end": 8,
-            "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
-            "windowId": "shot-2:window-1",
-            "verification": "model"
+            "textHash": "dd0d33ec3f7e2f470da41bd9fa6a8bec855a2a6b8a18bfaecc4bcda04d82e2b3",
+            "query": "srt-1",
+            "start": 4.1,
+            "end": 7.8,
+            "reason": "Diálogo de Narrador de referencia · srt-1",
+            "windowId": "dialogue-unit-1",
+            "verification": "dialogue",
+            "transition": "cut"
           },
           {
             "unitId": "unit-2",
-            "textHash": "5f33d0322451d3ae251a0b9d849686375d1404a99858c5ed70313c6004c9a998",
-            "query": "una máquina robótica de gran tamaño",
-            "start": 8,
-            "end": 11.966667,
-            "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-            "windowId": "shot-3:window-1",
-            "verification": "model"
+            "textHash": "79045729949a69fbffc139e5070d1f47cc05187286901f166c88764e8cbad02f",
+            "query": "srt-2",
+            "start": 8.5,
+            "end": 9.5,
+            "reason": "Referencia de diálogo · srt-2",
+            "windowId": "dialogue-unit-2",
+            "verification": "dialogue",
+            "transition": "cut",
+            "sourceAudio": 1
           }
         ],
         "pending": [],
         "checked": {},
         "reviewed": true,
-        "checks": [
-          {
-            "unitId": "unit-1",
-            "query": "varias personas",
-            "windowId": "shot-2:window-1",
-            "start": 4,
-            "end": 8,
-            "accepted": true,
-            "answer": {
-              "matches": true,
-              "kind": "story",
-              "reason": "La observación independiente respalda la frase. Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
-              "evidence": {
-                "supported": true,
-                "tokens": 131,
-                "entailment": 0.7583608031272888,
-                "neutral": 0.20848557353019714,
-                "contradiction": 0.03315360099077225,
-                "context": {
-                  "entailment": 0.7583608031272888,
-                  "neutral": 0.20848557353019714,
-                  "contradiction": 0.03315360099077225
-                },
-                "rawContext": {
-                  "entailment": 0.9780958890914917,
-                  "neutral": 0.018368786200881004,
-                  "contradiction": 0.003535408526659012
-                },
-                "raw": {
-                  "entailment": 0.9780958890914917,
-                  "neutral": 0.018368786200881004,
-                  "contradiction": 0.003535408526659012
-                },
-                "contradicted": false,
-                "relationConflict": false,
-                "source": "full"
-              },
-              "observation": {
-                "description": "Una escena en un ambiente interior, posiblemente un hotel o estudio, con dos personajes en el centro. Uno de ellos, vestido con una chaqueta roja y gafas, parece estar hablando o explicando algo a la otra persona, que está vestida con una prenda de abrigo. Ambos están mirando hacia la cámara. En el fondo, se pueden ver detalles como una lámpara, una mesa con objetos y una ventana con persianas. La escena parece ser una conversación o explicación entre los dos personajes.",
-                "uncertainties": [
-                  "No hay texto visible en el fotograma."
-                ]
-              }
-            }
-          },
-          {
-            "unitId": "unit-2",
-            "query": "una máquina robótica de gran tamaño",
-            "windowId": "shot-3:window-1",
-            "start": 8,
-            "end": 11.966667,
-            "accepted": true,
-            "answer": {
-              "matches": true,
-              "kind": "story",
-              "reason": "La observación independiente respalda la frase. Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-              "evidence": {
-                "supported": true,
-                "tokens": 120,
-                "entailment": 0.889167308807373,
-                "neutral": 0.07875756174325943,
-                "contradiction": 0.032075103372335434,
-                "context": {
-                  "entailment": 0.889167308807373,
-                  "neutral": 0.07875756174325943,
-                  "contradiction": 0.032075103372335434
-                },
-                "rawContext": {
-                  "entailment": 0.9159502983093262,
-                  "neutral": 0.07493481040000916,
-                  "contradiction": 0.009114895015954971
-                },
-                "raw": {
-                  "entailment": 0.9159502983093262,
-                  "neutral": 0.07493481040000916,
-                  "contradiction": 0.009114895015954971
-                },
-                "contradicted": false,
-                "relationConflict": false,
-                "source": "full"
-              },
-              "observation": {
-                "description": "Un robot gigante se mueve lentamente en una estructura histórica, posiblemente un palacio o iglesia, con columnas y arcos. El robot parece estar en una posición de defensa o observación, con su brazo extendido hacia adelante. La escena sugiere una atmósfera de tensión o expectación, posiblemente antes de un evento importante o una batalla.",
-                "uncertainties": [
-                  "The exact purpose of the robot's presence and the reason for its slow, deliberate movements are unclear."
-                ]
-              }
-            }
-          }
-        ],
-        "reviewedCutRevision": "d8884372-35b7-489f-ace1-4ec958ad6c1c"
+        "reviewedCutRevision": "a679bdee-9ead-4111-a375-c581be55230d"
       },
+      "dialogueRevision": "5a339961bc546bc87f2211d92f475ad27c3715d5cb8976d855889932488eca52",
       "narration": {
-        "revision": "5850c4ba-056e-4ab5-9ea3-2d7076f03503",
-        "scriptRevision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
-        "seconds": 3.720938,
+        "revision": "4a0a8935-c325-4482-a1fc-99d0ab905365",
+        "scriptRevision": "74edfb87-3bd5-4be9-ad46-e5283332a017",
+        "seconds": 3.444458,
         "timing": [
           {
             "unitId": "unit-1",
             "start": 0,
-            "end": 1.6010625
+            "end": 2.4444583333333334
           },
           {
             "unitId": "unit-2",
-            "start": 1.6010625,
-            "end": 3.7209375
+            "start": 2.4444583333333334,
+            "end": 3.4444583333333334
           }
         ],
         "options": {
-          "revision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
+          "revision": "74edfb87-3bd5-4be9-ad46-e5283332a017",
           "voice": "es_ES-davefx-medium~0",
           "speed": 1
         },
-        "file": "editing-voice-cache\\narration-dcfa6035-5b07-427f-99ac-93302241db1a.wav",
-        "sha256": "eb733e7b732d3b3338034f5a7c20e97e5d9c42417259b8f1f2b4aa940e11f957"
+        "file": "editing-voice-cache\\narration-28b87388-9260-4166-b5be-1c034b37d68e.wav",
+        "sha256": "e2bb420c7c52b10037585e954c93aca3e3f989be15a39e02c896931c36b2b62c"
       },
       "combined": {
-        "revision": "9af47390-20a8-4587-8f2d-43f975dc17a6",
-        "scriptRevision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
-        "file": "editing-final-0da450e0-ebc0-4019-9e7e-f9520163fda6.mp4",
-        "cutRevision": "d8884372-35b7-489f-ace1-4ec958ad6c1c",
-        "voiceRevision": "5850c4ba-056e-4ab5-9ea3-2d7076f03503",
+        "revision": "0ef0f99b-3ad0-488d-a89b-1cc1dfe575cb",
+        "scriptRevision": "74edfb87-3bd5-4be9-ad46-e5283332a017",
+        "file": "editing-final-77a3e3ec-4f61-45b9-891a-c0dc92c0a35b.mp4",
+        "cutRevision": "a679bdee-9ead-4111-a375-c581be55230d",
+        "voiceRevision": "4a0a8935-c325-4482-a1fc-99d0ab905365",
         "timeline": [
           {
             "unitId": "unit-1",
-            "text": "Se ve a varias personas.",
+            "text": "En el primer plano se ve a varias personas.",
             "source": {
-              "start": 5.2,
-              "end": 6.8
+              "start": 4.7333333333333325,
+              "end": 7.166666666666666
             },
             "narration": {
               "start": 0,
-              "end": 1.6010625
+              "end": 2.4444583333333334
             },
             "output": {
               "start": 0,
-              "end": 1.6
+              "end": 2.433333333333333
             },
             "speed": 1,
             "holdSeconds": 0,
@@ -430,22 +345,23 @@
           },
           {
             "unitId": "unit-2",
-            "text": "Se ve una máquina robótica de gran tamaño.",
+            "text": "[Escena con audio original]",
             "source": {
-              "start": 8.9,
-              "end": 11.033333333333333
+              "start": 8.5,
+              "end": 9.5
             },
             "narration": {
-              "start": 1.6010625,
-              "end": 3.7209375
+              "start": 2.4444583333333334,
+              "end": 3.4444583333333334
             },
             "output": {
-              "start": 1.6,
-              "end": 3.7333333333333334
+              "start": 2.433333333333333,
+              "end": 3.466666666666667
             },
             "speed": 1,
-            "holdSeconds": 0,
-            "transition": "cut"
+            "holdSeconds": 0.03333333333333333,
+            "transition": "cut",
+            "audio": "original"
           }
         ]
       },
@@ -454,8 +370,8 @@
         "status": "completed",
         "progress": 100,
         "message": "Montaje con la narración alineada por bloques listo para revisar.",
-        "startedAt": "2026-12-02T22:24:39.053Z",
-        "operationStartedAt": "2026-12-02T22:24:39.961Z"
+        "startedAt": "2026-12-03T23:05:26.938Z",
+        "operationStartedAt": "2026-12-03T23:05:27.881Z"
       }
     },
     "analysis": {
@@ -506,13 +422,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
-        "createdAt": "2026-12-02T22:20:59.323Z"
+        "revision": "202c5a9f-786d-4fe5-81d0-77833db190ba",
+        "createdAt": "2026-12-03T23:01:40.903Z"
       },
       "result": {
-        "revision": "4577089c-6a16-49e2-8d6d-65587090c612",
-        "scriptRevision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
-        "source": "7def5e56821b09031a7b2f1cd54172ba39c290ba5cdc602296f425e6fe4422de",
+        "revision": "212258b5-2c3e-4e02-b875-83ab6566cfa9",
+        "scriptRevision": "202c5a9f-786d-4fe5-81d0-77833db190ba",
+        "source": "e47fe6b67ddddc94e3a7bb544685480c1159e21a8e9724877b906f94464a67b9",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -634,6 +550,7 @@
           }
         ]
       },
+      "dialogueRevision": null,
       "narration": null,
       "combined": null,
       "stale": false,
@@ -641,8 +558,8 @@
         "status": "completed",
         "progress": 100,
         "message": "Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.",
-        "startedAt": "2026-12-02T22:21:00.966Z",
-        "operationStartedAt": "2026-12-02T22:24:27.909Z"
+        "startedAt": "2026-12-03T23:01:42.532Z",
+        "operationStartedAt": "2026-12-03T23:05:07.849Z"
       }
     },
     "realRetrievalVerified": true,
@@ -654,28 +571,28 @@
     "silentCutsVerified": true,
     "scriptOrderVerified": true,
     "narration": {
-      "revision": "5850c4ba-056e-4ab5-9ea3-2d7076f03503",
-      "scriptRevision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
+      "revision": "6c880322-9131-4a13-bf16-47511da6175a",
+      "scriptRevision": "202c5a9f-786d-4fe5-81d0-77833db190ba",
       "seconds": 3.720938,
       "timing": [
         {
           "unitId": "unit-1",
           "start": 0,
-          "end": 1.6010625
+          "end": 1.6908541666666668
         },
         {
           "unitId": "unit-2",
-          "start": 1.6010625,
+          "start": 1.6908541666666668,
           "end": 3.7209375
         }
       ],
       "options": {
-        "revision": "563fb8d8-3c07-4a2f-aca2-c967fbdd4be3",
+        "revision": "202c5a9f-786d-4fe5-81d0-77833db190ba",
         "voice": "es_ES-davefx-medium~0",
         "speed": 1
       },
-      "file": "editing-voice-cache\\narration-dcfa6035-5b07-427f-99ac-93302241db1a.wav",
-      "sha256": "eb733e7b732d3b3338034f5a7c20e97e5d9c42417259b8f1f2b4aa940e11f957"
+      "file": "editing-voice-cache\\narration-2c97caa3-9d1d-4d8a-baa8-717dfd6838b2.wav",
+      "sha256": "1562a3751adfcebefeecc2dd7d37ee3d1d3225b3ad61f06ee8f1c69d3b0ae94c"
     },
     "narrationVerified": true,
     "timeline": [
@@ -683,16 +600,16 @@
         "unitId": "unit-1",
         "text": "Se ve a varias personas.",
         "source": {
-          "start": 5.2,
-          "end": 6.8
+          "start": 5.133333333333333,
+          "end": 6.833333333333334
         },
         "narration": {
           "start": 0,
-          "end": 1.6010625
+          "end": 1.6908541666666668
         },
         "output": {
           "start": 0,
-          "end": 1.6
+          "end": 1.7
         },
         "speed": 1,
         "holdSeconds": 0,
@@ -702,15 +619,15 @@
         "unitId": "unit-2",
         "text": "Se ve una máquina robótica de gran tamaño.",
         "source": {
-          "start": 8.9,
-          "end": 11.033333333333333
+          "start": 8.966666666666667,
+          "end": 11
         },
         "narration": {
-          "start": 1.6010625,
+          "start": 1.6908541666666668,
           "end": 3.7209375
         },
         "output": {
-          "start": 1.6,
+          "start": 1.7,
           "end": 3.7333333333333334
         },
         "speed": 1,
@@ -719,9 +636,52 @@
       }
     ],
     "combinedVerified": true,
-    "combinedSha256": "5583c7b8a520f1dfd7564f5397f43cf5db921c0d46d3ceee726c9ee60ad7a126",
+    "combinedSha256": "6443be9bc44c669b3d97fa2da91c1353dcab487febda022b80fa8c99ee93e9bc",
     "staleScriptRejected": true,
-    "missingRetrievalModelRejected": true
+    "missingRetrievalModelRejected": true,
+    "timedDialogueMontageVerified": true,
+    "selectiveOriginalAudioVerified": true,
+    "timedTimeline": [
+      {
+        "unitId": "unit-1",
+        "text": "En el primer plano se ve a varias personas.",
+        "source": {
+          "start": 4.7333333333333325,
+          "end": 7.166666666666666
+        },
+        "narration": {
+          "start": 0,
+          "end": 2.4444583333333334
+        },
+        "output": {
+          "start": 0,
+          "end": 2.433333333333333
+        },
+        "speed": 1,
+        "holdSeconds": 0,
+        "transition": null
+      },
+      {
+        "unitId": "unit-2",
+        "text": "[Escena con audio original]",
+        "source": {
+          "start": 8.5,
+          "end": 9.5
+        },
+        "narration": {
+          "start": 2.4444583333333334,
+          "end": 3.4444583333333334
+        },
+        "output": {
+          "start": 2.433333333333333,
+          "end": 3.466666666666667
+        },
+        "speed": 1,
+        "holdSeconds": 0.03333333333333333,
+        "transition": "cut",
+        "audio": "original"
+      }
+    ]
   },
   "applicationUpdate": {
     "success": true,
@@ -757,58 +717,58 @@
     "currentVersionUpgradeVerified": false,
     "currentApplicationPreserved": true,
     "downgradeRejectedVerified": true,
-    "installedVersion": "0.11.4",
+    "installedVersion": "0.11.5",
     "baselineVersion": "0.8.0",
     "isolatedHistoricalBaseline": true,
     "updatedVersion": "0.8.1",
     "rollbackVersion": "0.8.1",
-    "finishedAt": "2026-12-02T22:25:10.7989633Z",
-    "elapsedMs": 29823
+    "finishedAt": "2026-12-03T23:05:58.0791499Z",
+    "elapsedMs": 29327
   },
   "updateValidationScope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
   "currentVersionUpgradeVerified": false,
   "backgroundInstallerShutdown": {
     "scope": "Actual silent installer closes an existing headless launcher and engine without a manual Stop request. A PowerShell command containing the launcher path and an unrelated Node process both remain alive. This does not certify interactive tray behaviour.",
-    "unrelatedProcessesPreserved": 2,
     "customPort": true,
-    "customDataDirectory": true,
+    "hiddenLauncher": true,
     "projectAndModelFilesPreserved": 3,
-    "hiddenLauncher": true
+    "unrelatedProcessesPreserved": 2,
+    "customDataDirectory": true
   },
-  "finishedAt": "2026-12-02T22:25:49.1918788Z",
-  "elapsedMs": 556238,
-  "sourceCommit": "ebe69a047968b17a1202d54102eba2500022579a",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/46982072555",
+  "finishedAt": "2026-12-03T23:06:45.9346653Z",
+  "elapsedMs": 805699,
+  "sourceCommit": "395864cf423f20d5df8c1d41d4f95cbd8372862f",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/47220937695",
   "workflowSteps": {
-    "installedSmoke": "success",
     "videoTools": "success",
+    "payload": "success",
+    "catalog": "success",
     "buildNode": "success",
+    "installer": "success",
+    "installedSmoke": "success",
+    "dependencies": "success",
     "tests": "success",
     "applicationBuild": "success",
-    "installer": "success",
-    "catalog": "success",
-    "payload": "success",
-    "nsis": "success",
-    "dependencies": "success"
+    "nsis": "success"
   },
   "testResults": {
-    "failures": [],
-    "passed": 905,
-    "total": 914,
     "skipped": 9,
-    "failed": 0
+    "failures": [],
+    "failed": 0,
+    "total": 917,
+    "passed": 908
   },
   "installerPublished": true,
   "publishedInstaller": {
-    "sha256": "530503d4bb325642a6dff61d7469b53dc019f632658c66546394ac0e2461c1fc",
-    "sourceCommit": "ebe69a047968b17a1202d54102eba2500022579a",
-    "filename": "ResumenLabs-Instalar.exe"
+    "sha256": "bf6d8e20de85ac790c890156c17d7e3b2ad98a51d95fe11cd12b22a5906a6a8f",
+    "filename": "ResumenLabs-Instalar.exe",
+    "sourceCommit": "395864cf423f20d5df8c1d41d4f95cbd8372862f"
   },
   "publishedPayload": {
-    "sha256": "4f53891fa555af8b2b5b0cf961bba206d699610bcea0419f871283ea56b775a3",
-    "bytes": 3718893,
-    "sourceCommit": "ebe69a047968b17a1202d54102eba2500022579a",
-    "version": "0.11.4",
-    "filename": "ResumenLabs-payload.zip"
+    "bytes": 3723321,
+    "sha256": "9b81a0c7d6fb33731a4e0926a6bcdd6ead6332c3cab2806620a9443eebba3c55",
+    "filename": "ResumenLabs-payload.zip",
+    "version": "0.11.5",
+    "sourceCommit": "395864cf423f20d5df8c1d41d4f95cbd8372862f"
   }
 }

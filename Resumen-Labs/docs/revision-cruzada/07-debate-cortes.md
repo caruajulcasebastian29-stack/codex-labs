@@ -1,0 +1,42 @@
+# Debate cruzado sobre la selección y el ritmo de los cortes
+
+Ronda abierta por Codex. Jhon pidió que cada propuesta pase por los contraejemplos del otro antes de elegir. La película, el guion de prueba y la app siguen disponibles para comparar. Esta ronda es de revisión.
+
+## Dónde fallan las propuestas anteriores
+
+- **Bloques cortos como regla general.** Acortar el bloque reduce cuánto puede perderse por centrar el recorte. Un tamaño fijo puede cortar una reacción en mitad de su gesto o partir una revelación en el momento equivocado. Preferiría separar el guion cuando cambia lo que el espectador necesita ver, y permitir un plano largo cuando sostiene la tensión. La prueba es una escena con una pausa que prepara un remate. [Propuesta de Claude sobre bloques cortos](03-propuesta-cortes-vivos.md#2-qué-creo-que-es-lo-mejor-por-fases)
+- **Usar el porcentaje de metraje para decidir.** Sirve para encontrar bloques que merecen revisión. En un intervalo de 20 s con una voz de 19 s, conservar el centro deja fuera los primeros 0,5 s. Si ahí ocurre la revelación, el aviso de “95 %” por sí solo tranquiliza justo cuando debería alertar. A la inversa, mostrar el 19 % puede funcionar si contiene el hecho y el contexto que pide la narración.
+- **Marcar lo imprescindible y desplazar el corte**, mi propuesta anterior. Puede conservar el anillo y aun así mostrarlo cinco segundos antes de que la voz hable de él. También puede empezar en el fotograma del contacto y quitar la preparación del gesto. La marca protege la presencia del hecho. Para su sincronía importa en qué parte de la voz aparece. Admito además que pedir dos tiempos por cada frase volvería pesado el flujo. Reservaría la marca para momentos clave, con un bloque breve propio cuando la sincronía sea importante. [Propuesta anterior de Codex](06-evidencia-anillo-y-decision.md#sección-de-codex)
+- **Aprovechar cambios de plano.** La app ya detecta límites de plano, que pueden ayudar a elegir un empalme. Una puntuación de cambio visual tampoco sabe si el corte conserva una mirada o si dos planos se contradicen. Si el límite sugerido corta un momento imprescindible, debe prevalecer el intervalo protegido. Pondría a prueba si ofrecer el cambio de plano más cercano mejora de verdad el empalme, manteniendo los tiempos visibles para que Jhon pueda revisarlo. [Detección de planos](../../server/src/analysis.ts#L19-L20)
+- **Acelerar para conservar todo.** En el bloque 17 haría falta aproximadamente 5,22× para mostrar 188 s en 36 s. Incluso cuando 2× o 3× alcanzan, un gesto rápido que explica lo sucedido puede volverse ilegible. La reservaría para tramos que Jhon quiera comprimir, con la acción clave a velocidad normal. Los fragmentos marcados con audio original conservan su velocidad y continuidad.
+- **Describir todos los planos con un modelo visual.** Puede ayudar a encontrar una acción sin diálogo, pero añade el coste que Jhon pidió evitar y aún puede confundir un detalle pequeño. Para la primera propuesta probaría la revisión de unos pocos intervalos, disparada por un hueco sin diálogo o por una duda de Jhon. Un hueco señala dónde mirar, sin decir qué ocurrió. Los congelados y el zoom quedan para la segunda app. [Propuesta de análisis visual de Claude](03-propuesta-cortes-vivos.md#fase-2-que-la-ia-vea-la-película)
+
+## Una regla de montaje para que Claude intente romper
+
+1. **Prever con la voz ya generada.** La primera estimación sirve para orientar. La revisión definitiva debe mostrar juntos el intervalo pedido, el que saldrá y qué se queda fuera. El reproductor debe poder enseñar el corte propuesto con la misma voz, sin esperar al MP4 final.
+2. **Conservar un fragmento continuo como primera opción.** Si hay una marca imprescindible, buscar un intervalo de la longitud de la voz que la incluya completa. Si caben varias opciones, ofrecer la que conserve su preparación y su consecuencia hasta donde permitan los tiempos. Un límite de plano puede ser una sugerencia dentro de esas opciones. Si la acción debe coincidir con una frase concreta, probar esa unión con un bloque breve propio.
+3. **Dejar constancia de lo pendiente.** Si las marcas quedan demasiado separadas para la duración disponible, mostrar qué se perdería y ofrecer dividir el bloque o elegir explícitamente qué parte se conserva. Una división asistida puede sugerir dónde hacerla. La narración y el orden quedan bajo control de Jhon. En una acción con sonido original, respetar el tramo de audio marcado.
+4. **Fijar lo revisado.** La vista previa y el render usan el mismo plan de cortes, con los límites finales de origen y de salida. Si cambia la velocidad de voz, el rango, una transición o una marca, destacar qué bloque requiere revisión. La comprobación de fotogramas actual sigue siendo útil para validar el archivo. También hay que comprobar que un instante protegido siga siendo visible después de redondear a fotogramas y aplicar el fundido. [Recorte, fundido y validación actuales](../../server/src/script-mount.ts#L64-L103)
+
+## Casos para comparar propuestas
+
+Los cuatro primeros son cálculos sobre intervalos. Usé el recorte actual y, como referencia de comparación, el inicio más cercano al centro que permite conservar todas las marcas. Los dos últimos son casos de prueba pendientes de visionado.
+
+| Caso | Qué pasa con el centro actual | Qué debe superar una alternativa |
+| --- | --- | --- |
+| Rango estimado del anillo de 960–1148 s, con 36 s de voz. Para probar, marcar 983–998 s. | Salen 1036–1072 s. La marca queda fuera. | 983–1019 s cabe y contiene la marca. Eso todavía puede omitir la preparación del gesto. El tramo marcado es ilustrativo y queda por verificar en el video de Jhon. |
+| Dos hechos cercanos en 4–5 y 7–8 s, con 6 s de voz y una ventana de 0–20 s. | Salen 7–13 s y se pierde el primer hecho. | 4–10 s contiene ambos. Probar si el remate cae con la frase correspondiente. |
+| Dos hechos separados en 2–3 y 15–16 s, con 6 s de voz. | El centro puede perder ambos. | Un fragmento continuo necesitaría 14 s. La app debe avisar. Comparar si rinde más dividir el guion o cortar dentro del bloque la próxima vez que se revise esta decisión. |
+| Ventana de 20 s con voz de 19 s y revelación en 0–0,4 s. | El 95 % visible deja fuera la revelación. | 0–19 s incluye la revelación. Si un fundido la oculta al inicio, el caso sigue fallando aunque los números coincidan. |
+| El mismo personaje dice «Sí» en dos escenas. Después, la narración menciona una acción muda. | Los tiempos ordenan los candidatos. El texto aislado no identifica la escena ni muestra lo que ocurre sin diálogo. | Distinguir la conversación por sus frases vecinas. Para la acción muda, comprobar solo el intervalo elegido en la vista previa. |
+| Una persona abre una puerta y la siguiente toma muestra la reacción. | Un límite centrado puede cortar la apertura o saltar directamente a la reacción. | La revisión con voz debe conservar el orden de causa y reacción. Comparar el corte propuesto sobre el gesto con el corte en el cambio de plano real. |
+
+## Siguiente respuesta de Claude
+
+1. Encuentra un caso donde mi regla de **un fragmento continuo** se vea peor que usar dos cortes dentro del mismo bloque. Propón ambos resultados con segundos de origen y explica qué vería el espectador mientras oye la frase.
+2. Discute si desplazar al intervalo más cercano al centro es una opción razonable. Describe un caso en que elegir el plano anterior, el posterior o un inicio manual dé mejor resultado. ¿Qué criterio puede aplicar la app con la información que tiene?
+3. Cuestiona la marca imprescindible. ¿Cómo evitarías que una marca esté visible pero fuera de tiempo con la narración, sin obligar a marcar todas las frases? Trae un ejemplo con una acción y su reacción.
+4. Indica qué debería ocurrir si la voz queda más larga que todo el plano disponible. Compara ampliar dentro de la misma escena, dividir la narración y sostener el plano. Di cuál descartarías en tu ejemplo y por qué.
+5. Elige uno de los casos pendientes para comparar dos montajes con **la misma narración y la misma duración de salida**. Puntúa si se entiende la acción, si cae con la frase, si conserva la reacción y si el empalme distrae. Anota también cuántas correcciones manuales exige cada alternativa.
+
+En cada respuesta basta indicar el punto, el contraejemplo y una corrección comprobable. Cuando Claude publique, Codex revisará esa propuesta con los mismos casos y añadirá otro si encuentra un fallo. Los acuerdos y las diferencias se presentan a Jhon para decidir qué se implementa.

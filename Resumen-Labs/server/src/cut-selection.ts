@@ -30,3 +30,7 @@ export function cutDialogues(cuts:Cut[],transcript:TranscriptSegment[],outputDur
   return lines;
  });
 }
+
+export function protectedEndFrames(clip:{start:number;required?:RequiredMoment}){
+ return clip.required?Math.ceil((clip.required.end-clip.start)*30-1e-7):0;
+}

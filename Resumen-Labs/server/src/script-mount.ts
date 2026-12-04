@@ -4,6 +4,7 @@ import path from 'node:path';
 import {replaceFile} from './atomic-files';
 import {hashRenderFile} from './render-cache';
 import {command} from './voices';
+import {protectedEndFrames} from './cut-selection';
 
 const fps = 30;
 export type BlockTiming = {unitId:string;start:number;end:number};
@@ -70,7 +71,7 @@ export function planNarratedCuts({units,clips,timing,expectedFrames}:MountInputs
   }
   if(clip.required&&!original){
    const first=Math.floor((clip.required.start-clip.start)*fps+1e-7);
-   const end=Math.ceil((clip.required.end-clip.start)*fps-1e-7);
+   const end=protectedEndFrames(clip);
    const min=Math.max(0,end-usedFrames),max=Math.min(first,decodedFrames-usedFrames);
    if(min>max)issue='El momento imprescindible no cabe. Dale un bloque propio o ajusta la duración de la narración.';
    else {
@@ -207,7 +208,7 @@ export async function assembleNarratedCuts(input: MountInputs & {
 async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>[0],timeout:number){
  const {audio,movie,settings,clips,timing,signal,folder}=input;
  if(clips.every(clip=>clip.sourceAudio===undefined))return audio;
- const spans:{file:string;start:number;samples:number;track:number}[]=[];
+ const spans:{file:string;start:number;samples:number;track:number;sourceSamples?:number}[]=[];
  let narrativeStart=0;
  const samples=(seconds:number)=>Math.round(seconds*48000);
  const narrativeSpan=(end:number)=>{
@@ -217,7 +218,7 @@ async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>
   if(clip.sourceAudio===undefined)continue;
   const interval=timing[index];
   narrativeSpan(interval.start);
-  spans.push({file:movie,start:clip.start,samples:samples(interval.end)-samples(interval.start),track:clip.sourceAudio});
+  spans.push({file:movie,start:clip.start,samples:samples(interval.end)-samples(interval.start),track:clip.sourceAudio,sourceSamples:samples(clip.end-clip.start)});
   narrativeStart=interval.end;
  }
  narrativeSpan(timing[timing.length-1].end);
@@ -225,9 +226,10 @@ async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>
  for(const [index,span] of spans.entries()){
   signal.throwIfAborted();
   const name=`audio-${index+1}.wav`;
+  const trimSource=span.sourceSamples===undefined?'':`atrim=end_sample=${span.sourceSamples},`;
   await command(settings.ffmpegPath,[
    '-v','error','-nostdin','-y','-ss',String(span.start),'-i',span.file,'-map',`0:${span.track}`,'-vn',
-   '-af',`aresample=48000:async=1:first_pts=0,apad,atrim=end_sample=${span.samples}`,'-ac','1','-c:a','pcm_s16le',path.join(folder,name)
+   '-af',`aresample=48000:async=1:first_pts=0,${trimSource}apad,atrim=end_sample=${span.samples}`,'-ac','1','-c:a','pcm_s16le',path.join(folder,name)
   ],signal,'',undefined,timeout);
   names.push(name);
  }

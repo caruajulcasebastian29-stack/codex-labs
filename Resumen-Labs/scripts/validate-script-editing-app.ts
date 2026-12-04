@@ -25,15 +25,21 @@ async function verifyDialogueMontage(project:string,editing:string,voice:string)
  assert(labels.dialogues.length===2,'The dialogue exchange did not preserve both lines.');
  labels.dialogues[0].speaker='Narrador de referencia';
  const annotated=await api(editing+'/dialogues',labels);
- const timed=await api(editing+'/timed-montage',{
-  dialogueRevision:annotated.dialogueRevision,blocks:[
-   {first:labels.dialogues[0].id,last:labels.dialogues[0].id,text:'En el primer plano se ve a varias personas.'},
-   {first:labels.dialogues[1].id,last:labels.dialogues[1].id,audio:'original',sourceStart:8.5,sourceEnd:9.5}
-  ]
- });
- assert(timed.result.matches.every((match:any)=>match.verification==='dialogue'), 'Timed cuts depend on a visual search.');
+ const sourceResponse=await fetch(base+editing+'/dialogues?includeEmpty=1',{signal});
+ assert(sourceResponse.ok,'The installed application did not return the source reference.');
+ const source=await sourceResponse.json() as {movieFingerprint:string};
+ assert(/^[a-f0-9]{64}$/.test(source.movieFingerprint),'The source content fingerprint was missing.');
+ const blocks=[
+  {first:labels.dialogues[0].id,last:labels.dialogues[0].id,text:'En el primer plano se ve a varias personas.'},
+  {audio:'original',timeBasis:'confirmed',sourceStart:8.5,sourceEnd:9.51,required:{start:9,end:9.51}}
+ ];
+ const otherCopy=await fetch(base+editing+'/timed-montage',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({dialogueRevision:annotated.dialogueRevision,movieFingerprint:'0'.repeat(64),blocks}),signal});
+ assert(otherCopy.status===409,'Confirmed times from another source were accepted.');
+ const timed=await api(editing+'/timed-montage',{dialogueRevision:annotated.dialogueRevision,movieFingerprint:source.movieFingerprint,blocks});
+ assert(timed.result.matches.map((match:any)=>match.verification).join(',')==='dialogue,time','The expected dialogue and time references were not preserved.');
  const original=timed.result.matches[1];
- assert(original.start===8.5&&original.end===9.5&&Number.isInteger(original.sourceAudio),'The requested original source range was not preserved.');
+ assert(original.start===8.5&&original.end===9.51&&Number.isInteger(original.sourceAudio),'The requested original source range was not preserved.');
  await api(editing+'/review',{revision:timed.result.revision});
  const cuts=await api(project+'/cuts');
  await api(project+'/cuts/render',{revision:cuts.plan.revision});
@@ -41,8 +47,10 @@ async function verifyDialogueMontage(project:string,editing:string,voice:string)
  await api(editing+'/voice',{revision:timed.script.revision,voice,speed:1});
  const narration=await poll(editing,180);
  const pause=narration.narration.timing[1];
- assert(Math.abs(pause.end-pause.start-1)<.001,'The narration does not leave room for the original clip.');
- await api(editing+'/combine',{revision:timed.script.revision});
+ assert(Math.abs(pause.end-pause.start-31/30)<.001,'The narration does not leave room for the original clip.');
+ const preview=await api(editing+'/preview',{revision:timed.script.revision});
+ assert(!preview.blocks[1].issue&&preview.blocks[1].source.end===9.51,'The protected fractional end did not fit in the preview.');
+ await api(editing+'/combine',{revision:timed.script.revision,planToken:preview.token});
  const mounted=await poll(editing,180);
  assert(mounted.combined.timeline[1].audio==='original','The timeline did not preserve the original audio flag.');
  const [mixed,voiceOnly]=await Promise.all(['combined','voice'].map(kind=>fetch(base+editing+'/media/'+kind,{signal})));
@@ -58,6 +66,9 @@ async function verifyDialogueMontage(project:string,editing:string,voice:string)
   previous=value;
  }
  assert(pcm.length>0&&Math.abs(crossings/(pcm.length/16000)-900)<12,'The intended audio did not survive in the final montage.');
+ report.protectedTimedMontageVerified=mounted.combined.timeline[1].source.end===9.51;
+ assert(report.protectedTimedMontageVerified,'The exported montage differs from the preview.');
+ report.wrongMovieFingerprintRejected=true;
  report.timedDialogueMontageVerified=true;
  report.selectiveOriginalAudioVerified=true;
  report.timedTimeline=mounted.combined.timeline;

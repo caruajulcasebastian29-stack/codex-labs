@@ -241,7 +241,7 @@ jobs:
           # Script-driven product: require actual neural retrieval, independent
           # visual checking, silent cuts and real narration, never a heuristic fallback.
           $proof=$report.scriptDrivenInstalledApp
-          $scriptPassed=$proof.success -eq $true -and $proof.scriptFirstVerified -eq $true -and $proof.realRetrievalVerified -eq $true -and $proof.realVisualVerificationVerified -eq $true -and $proof.silentCutsVerified -eq $true -and $proof.scriptOrderVerified -eq $true -and $proof.narrationVerified -eq $true -and $proof.combinedVerified -eq $true -and $proof.staleScriptRejected -eq $true -and $proof.missingRetrievalModelRejected -eq $true
+          $scriptPassed=$proof.success -eq $true -and $proof.scriptFirstVerified -eq $true -and $proof.realRetrievalVerified -eq $true -and $proof.realVisualVerificationVerified -eq $true -and $proof.silentCutsVerified -eq $true -and $proof.scriptOrderVerified -eq $true -and $proof.narrationVerified -eq $true -and $proof.combinedVerified -eq $true -and $proof.staleScriptRejected -eq $true -and $proof.missingRetrievalModelRejected -eq $true -and $proof.protectedTimedMontageVerified -eq $true -and $proof.wrongMovieFingerprintRejected -eq $true -and $proof.selectiveOriginalAudioVerified -eq $true
           $passed = $report.success -eq $true -and $scriptPassed -and $report.realWebUpdateVerified -eq $true -and $report.updateRollbackVerified -eq $true -and @($report.workflowSteps.Values | Where-Object { $_ -ne 'success' }).Count -eq 0
           $report.success = $passed
           $report.installerPublished = $passed

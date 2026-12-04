@@ -54,14 +54,15 @@ export function ScriptEditingWorkspace({project,active=true,onClose,onConfigure}
  async function exportDialogues(format:'copy'|'text'|'json'|'script'){
   setBusy(true);setError('');setClipboardStatus('');setCopyFallback('');
   try{
-   const data=await requestLocalJson<DialogueExchange>(base+'/dialogues'+(format==='script'?'?includeEmpty=1':''),AbortSignal.timeout(20000));
+   const data=await requestLocalJson<DialogueExchange>(base+'/dialogues'+(format==='script'?'?includeEmpty=1':''),AbortSignal.timeout(format==='script'?180000:20000));
    const json=JSON.stringify(data,null,2);
    if(format==='json'){downloadText('dialogos-originales.json',json);return;}
    if(format==='text'){
     const lines=data.dialogues.map(row=>`[${row.id}] ${clock(row.start)}–${clock(row.end)} | ${row.speaker??'Personaje por confirmar'} | ${row.text}`).join('\n');
     downloadText('dialogos-con-tiempos.txt',lines);return;
    }
-   const text=format==='script'?narrationPrompt(project.name,project.duration,data.revision,data.dialogues):
+   if(format==='script'&&!data.movieFingerprint)throw Error('La app no pudo comprobar la película actual. Vuelve a preparar sus tiempos.');
+   const text=format==='script'?narrationPrompt(project.name,project.duration,data.revision,data.dialogues,data.movieFingerprint!):
     `Película: ${project.name}
 Identifica quién habla en cada diálogo. Devuelve el mismo objeto JSON con revision y dialogues. Conserva los IDs, tiempos, textos y el orden. Añade el personaje en speaker, o deja null si no se puede confirmar.
 
@@ -102,7 +103,7 @@ Identifica quién habla en cada diálogo. Devuelve el mismo objeto JSON con revi
     transition:match.transition??'cut'
    }];
   });
-  setTimedDraft(JSON.stringify({dialogueRevision:result.dialogueRevision,blocks},null,2));
+  setTimedDraft(JSON.stringify({dialogueRevision:result.dialogueRevision,movieFingerprint:result.timedMedia,blocks},null,2));
  }
  function downloadScript(){
   if(!script)return;
@@ -148,7 +149,7 @@ Identifica quién habla en cada diálogo. Devuelve el mismo objeto JSON con revi
  </section>
  <section className="cuts-card" data-editing-step="4" hidden={step!==4}>
   <h2 tabIndex={-1}>Pegar narración y cortes</h2>
-  <p>Pide primero los momentos importantes. Usa el reproductor para confirmar sus segundos y dáselos a tu IA. Después pega aquí el guion final con las instrucciones de cada corte.</p>
+  <p>Pide primero los momentos importantes. Usa el reproductor para confirmar sus segundos y dáselos a tu IA. Después pega aquí el guion final con la huella de esta copia y las instrucciones de cada corte.</p>
   <button className="secondary" disabled={blocked} onClick={()=>void exportDialogues('script')}>Copiar instrucciones y tiempos para mi IA</button>
   {step===4&&clipboardStatus&&<p role="status">{clipboardStatus}</p>}
   {step===4&&copyFallback&&<label>Texto para la IA<textarea rows={8} readOnly value={copyFallback} onFocus={event=>event.target.select()}/></label>}
@@ -170,6 +171,7 @@ Identifica quién habla en cada diálogo. Devuelve el mismo objeto JSON con revi
    </div>
   </details>
   {result?.timedMedia&&!timedDraft&&<button className="secondary" disabled={blocked} onClick={restoreTimedDraft}>Cargar el guion con sus cortes guardados</button>}
+  {changedUnits.length>0&&<p className="workflow-notice">Cambió el diálogo de los bloques {changedUnits.map(id=>id.replace('unit-','')).join(', ')}. Copia las instrucciones actuales y comprueba esos cortes antes de pegar el guion actualizado.</p>}
   <label>Narración y cortes (JSON)<textarea rows={8} disabled={blocked} value={timedDraft} onChange={event=>setTimedDraft(event.target.value)}/></label>
   <details><summary>Ejemplo de corte con un momento imprescindible y otro con audio original</summary>
    <pre>{JSON.stringify(timedNarrationExample,null,2)}</pre>

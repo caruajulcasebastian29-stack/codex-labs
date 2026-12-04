@@ -13,6 +13,7 @@ import {RETRIEVAL_RECIPE,RETRIEVAL_ARTIFACTS} from './retrieval-artifacts';impor
 import {OllamaSemanticModel,type SemanticModel} from './semantic-model';
 import {PiperProvider,command,type VoiceProvider} from './voices';import {EVIDENCE_POLICY,EVIDENCE_ARTIFACTS} from './visual-entailment';
 import {frameCounts,type Cuts} from './cuts';
+import {protectedEndFrames} from './cut-selection';
 import {automaticStoryRange} from './story-boundaries';
 import {assembleNarratedCuts, planNarratedCuts, renderTransitionSample, type BlockTiming, type MountedBlock, pcmSamples} from './script-mount';
 import {dialogueReference,referenceIsCurrent,type DialogueReference} from './timed-source';
@@ -78,7 +79,8 @@ export class ScriptEditing{
   const source=await this.source(id),{revision,dialogues}=this.dialogueRows(source);
   if(!dialogues.length&&!allowEmpty)throw new ProjectError('Transcribe los diálogos de la película o importa un SRT correspondiente.',409);
   const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
-  return {revision,dialogues:dialogues.map(row=>({...row,speaker:labels?.sourceRevision===revision?labels.speakers[row.id]??null:null}))};
+  const movieFingerprint=allowEmpty?await sourceContentHash(await this.projects.media(id)):undefined;
+  return {revision,movieFingerprint,dialogues:dialogues.map(row=>({...row,speaker:labels?.sourceRevision===revision?labels.speakers[row.id]??null:null}))};
  }
  async labelDialogues(id:string,input:z.infer<typeof DialogueEdition>){
   return this.lock(async()=>{
@@ -104,6 +106,11 @@ export class ScriptEditing{
       input.dialogueRevision!==revision&&input.dialogueRevision!==labelRevision)){
     throw new ProjectError('Los diálogos cambiaron. Vuelve a copiar los tiempos de esta película y actualiza los bloques que los citan.',409);
    }
+   const bound=input.blocks.some(block=>block.timeBasis==='confirmed');
+   const mediaFile=await this.projects.media(id);
+   if(bound&&!input.movieFingerprint)throw new ProjectError('Falta la huella de esta copia. Copia las instrucciones actuales y confirma los tiempos con tu película antes de pegar el guion.',409);
+   const pastedFingerprint=bound?await sourceContentHash(mediaFile):undefined;
+   if(bound&&pastedFingerprint!==input.movieFingerprint)throw new ProjectError('El guion trae tiempos confirmados para otra copia. Copia las instrucciones de esta película y comprueba sus tiempos antes de pegarlo.',409);
    const positions=new Map(dialogues.map((row,i)=>[row.id,i]));
    const matches:Match[]=[],units:EditingUnit[]=[];
    for(const [i,block] of input.blocks.entries()){
@@ -135,12 +142,12 @@ export class ScriptEditing{
     units.push({id:unitId,text,visualQuery:query});
     matches.push({unitId,textHash:digest(text),query,start,end,reason:byDialogue?
      (speaker?`Diálogo de ${speaker} · ${query}`:`Referencia de diálogo · ${query}`):
-     block.timeBasis==='confirmed'?'Tiempo confirmado':'Tiempo estimado a partir de diálogos',
+     block.timeBasis==='confirmed'?'Declarado como confirmado':'Tiempo estimado a partir de diálogos',
      windowId:'timed-'+unitId,verification:byDialogue?'dialogue':'time',reference:reference??undefined,
      required:block.required,transition:i===0?'cut':block.transition,...(track?{sourceAudio:track.index}:{})});
    }
    const legacy=input.dialogueRevision===labelRevision&&!!labelRevision&&matches.every(match=>match.verification==='dialogue'&&!match.required);
-   const timedMedia=legacy?undefined:await sourceContentHash(await this.projects.media(id));
+   const timedMedia=legacy?undefined:pastedFingerprint??await sourceContentHash(mediaFile);
    const latest=await this.source(id);
    if(latest.key!==source.key||this.dialogueRows(latest).revision!==revision){
     throw new ProjectError('Cambió la película o la transcripción durante la importación. Vuelve a copiar los tiempos.',409);
@@ -310,8 +317,8 @@ export class ScriptEditing{
    return {job:active.job};
   });
  }
- private async speak(active:NonNullable<ScriptEditing['active']>,script:EditingScript,input:z.infer<typeof EditingVoiceInput>,voice:Awaited<ReturnType<VoiceProvider['list']>>[number],clips:{start:number;end:number;sourceAudio?:number}[],chapter?:EditingChapter){const {id,controller}=active,signal=controller.signal;const folder=this.file(id,'editing-voice-cache');let unpublished:string|undefined;try{await mkdir(folder,{recursive:true});const settings=await this.engine.settings(),files:string[]=[],timing:BlockTiming[]=[];let samples=0;const deliveryRecipe=createHash('sha256').update(await readFile(fileURLToPath(new URL('../python/synthesize_voice.py',import.meta.url)))).digest('hex');const signature=await this.voice.signature(voice);for(const [i,unit] of script.units.entries()){await this.current(id,script.revision);await this.progress(active,Math.floor(i/script.units.length*95),`Narrando bloque ${i+1} de ${script.units.length}.`);const clip=clips[i],original=clip.sourceAudio!==undefined;
-   const silenceSamples=Math.round((clip.end-clip.start)*48000);
+ private async speak(active:NonNullable<ScriptEditing['active']>,script:EditingScript,input:z.infer<typeof EditingVoiceInput>,voice:Awaited<ReturnType<VoiceProvider['list']>>[number],clips:Parameters<typeof assembleNarratedCuts>[0]['clips'],chapter?:EditingChapter){const {id,controller}=active,signal=controller.signal;const folder=this.file(id,'editing-voice-cache');let unpublished:string|undefined;try{await mkdir(folder,{recursive:true});const settings=await this.engine.settings(),files:string[]=[],timing:BlockTiming[]=[];let samples=0;const deliveryRecipe=createHash('sha256').update(await readFile(fileURLToPath(new URL('../python/synthesize_voice.py',import.meta.url)))).digest('hex');const signature=await this.voice.signature(voice);for(const [i,unit] of script.units.entries()){await this.current(id,script.revision);await this.progress(active,Math.floor(i/script.units.length*95),`Narrando bloque ${i+1} de ${script.units.length}.`);const clip=clips[i],original=clip.sourceAudio!==undefined;
+   const silenceSamples=Math.max(Math.round((clip.end-clip.start)*48000),protectedEndFrames(clip)*1600);
    const key=digest(original?{recipe:'silence-v1',samples:silenceSamples}:{recipe:1,deliveryRecipe,text:unit.text,signature,speed:input.speed}),file=path.join(folder,key+'.wav');let valid=false;try{valid=(await readFile(file+'.sha256','utf8'))===createHash('sha256').update(await readFile(file)).digest('hex');}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
    if(!valid){const tmp=path.join(folder,key+'.tmp.wav'),normalized=path.join(folder,key+'.ready.wav');try{
     if(original){

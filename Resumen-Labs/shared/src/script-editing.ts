@@ -54,6 +54,7 @@ const montageBlock=z.preprocess(value=>{
  ((block.first===undefined)===(block.last===undefined))&&
  (block.first!==undefined?block.timeBasis===undefined:block.sourceStart!==undefined&&block.timeBasis!==undefined)));
 export const TimedMontageInput=z.object({
+ movieFingerprint:z.string().regex(/^[a-f0-9]{64}$/).optional(),
  dialogueRevision:z.string().regex(/^[\da-f]{64}$/).optional(),
  blocks:z.array(montageBlock).min(1).max(480)
 }).strict();

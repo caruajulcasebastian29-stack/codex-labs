@@ -11,7 +11,7 @@ import {command} from './voices';
 import {hashRenderFile,sourceContentHash,sourceSignature} from './render-cache';
 import type {EditingChapter,EditingScript} from '../../shared/src/script-editing';
 import { referenceIsCurrent, type DialogueReference } from './timed-source';
-import {selectCuts,cutDialogues,type Cut} from './cut-selection';
+import {selectCuts,cutDialogues,protectedEndFrames,type Cut} from './cut-selection';
 export const CutOptions=z.object({minutes:z.number().int().min(1).max(60),start:z.number().finite().nonnegative(),end:z.number().finite().positive()}).strict();
 export const CutEdit=z.object({revision:z.string().uuid(),clips:z.array(z.object({id:z.string().regex(/^cut-\d+$/),start:z.number().finite().nonnegative(),end:z.number().finite().positive()}).strict()).min(1).max(100),narration:z.string().max(100000)}).strict();
 export const CutRevision=z.object({revision:z.string().uuid()}).strict();
@@ -21,12 +21,12 @@ type Plan={timedOrigin?:TimedOrigin;revision:string;source:string;clips:Cut[];na
 type Job={status:string;progress:number;message:string};
 type Result={revision:string;runId:string;duration:number};
 const fps=30;
-export function frameCounts(clips:Pick<Cut,'start'|'end'>[]){
+export function frameCounts(clips:Pick<Cut,'start'|'end'|'required'>[]){
  let ideal=0,previous=0;
  return clips.map(clip=>{
   ideal+=(clip.end-clip.start)*fps;
   const end=Math.max(previous+1,Math.round(ideal));
-  const count=end-previous;
+  const count=Math.max(end-previous,protectedEndFrames(clip));
   previous=end;
   return count;
  });

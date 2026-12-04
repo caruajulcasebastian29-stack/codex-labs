@@ -1,7 +1,8 @@
 import {InvalidModelAnswerError} from '../server/src/story';
 import {it,expect,afterEach,vi} from 'vitest';
 import {mkdtemp,mkdir,writeFile,readFile,rm,stat} from 'node:fs/promises';import path from 'node:path';import os from 'node:os';
-import {ScriptEditing} from '../server/src/script-editing';import {Cuts} from '../server/src/cuts';import {EditingScriptInput,TimedMontageInput,parseEditingText} from '../shared/src/script-editing';
+import {ScriptEditing} from '../server/src/script-editing';import {planNarratedCuts} from '../server/src/script-mount';
+import {Cuts,frameCounts} from '../server/src/cuts';import {EditingScriptInput,TimedMontageInput,parseEditingText} from '../shared/src/script-editing';
 import {command,type VoiceProvider} from '../server/src/voices';import {SceneSampleInputSchema,type SemanticModel} from '../server/src/semantic-model';import type {RetrievalModel} from '../server/src/script-retrieval';
 const dirs:string[]=[];afterEach(async()=>{for(const dir of dirs.splice(0))await rm(dir,{recursive:true,force:true});});
 const vector=(i:number)=>Array.from({length:768},(_,n)=>Number(n===i));
@@ -198,13 +199,15 @@ it('recognizes an explicit original audio direction without narrating ambiguous 
 
 it('exports the confirmed moment from a movie without transcribed dialogue and protects transition decisions',async()=>{
  const f=await fixture();
- expect(await f.editing.dialogueExchange('p',true)).toMatchObject({dialogues:[]});
+ const exchange=await f.editing.dialogueExchange('p',true);
+ expect(exchange).toMatchObject({dialogues:[]});
+ const movieFingerprint=exchange.movieFingerprint;
  const first={sourceStart:1,sourceEnd:5,timeBasis:'confirmed',text:'La pista aparece.',required:{start:4.2,end:4.9}};
  const second={sourceStart:6,sourceEnd:8,timeBasis:'confirmed',text:'Mira la reacción.',transition:'fade',required:{start:6,end:6.2}};
- const invalid=TimedMontageInput.parse({blocks:[{...first,sourceEnd:9}]});
+ const invalid=TimedMontageInput.parse({movieFingerprint,blocks:[{...first,sourceEnd:9}]});
  await expect(f.editing.importTimedMontage('p',invalid)).rejects.toThrow('duración de la película');
- await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks:[{...first,sourceEnd:4}]}))).rejects.toThrow('dentro del corte');
- const edit=await f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks:[first,second]}));
+ await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks:[{...first,sourceEnd:4}]}))).rejects.toThrow('dentro del corte');
+ const edit=await f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks:[first,second]}));
  const revision=edit.script!.revision;
  await f.editing.review('p',edit.result!.revision);
  await f.editing.narrate('p',{revision,voice:'test~0',speed:1});
@@ -239,8 +242,8 @@ it('preserves reviewed time references when a mixed plan has a changed dialogue'
  const f=await fixture();
  const line={id:'line-1',start:2,end:4,text:'Un diálogo.',words:[],language:'es'};
  Object.assign(f.a,{transcript:[line]});
- const {revision}=await f.editing.dialogueExchange('p');
- const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({dialogueRevision:revision,blocks:[
+ const {revision,movieFingerprint}=await f.editing.dialogueExchange('p',true);
+ const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({dialogueRevision:revision,movieFingerprint,blocks:[
   {sourceStart:0,sourceEnd:1,timeBasis:'confirmed',text:'Antes de la primera frase.'},
   {first:line.id,last:line.id,text:'Durante el diálogo.'},
   {sourceStart:6,sourceEnd:8,timeBasis:'confirmed',text:'Después de la última frase.'}
@@ -254,11 +257,17 @@ it('preserves reviewed time references when a mixed plan has a changed dialogue'
  expect((await f.cuts.state('p')).plan?.clips).toMatchObject([{start:6,end:8}]);
  await writeFile(path.join(f.dir,'movie.mp4'),Buffer.concat([await readFile(path.join(f.dir,'movie.mp4')),Buffer.from('changed')]));
  expect((await f.editing.state('p')).stale).toBe(true);
+ const saved=await readFile(path.join(f.dir,'p','editing-script.json'));
+ await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks:[
+  {sourceStart:6,sourceEnd:8,timeBasis:'confirmed',text:'La misma escena declarada en otra copia.'}
+ ]}))).rejects.toThrow('otra copia');
+ expect(await readFile(path.join(f.dir,'p','editing-script.json'))).toEqual(saved);
 });
 
 it('does not allow mounting when the generated voice cannot fit the protected interval',async()=>{
  const f=await fixture();
- const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks:[
+ const {movieFingerprint}=await f.editing.dialogueExchange('p',true);
+ const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks:[
   {sourceStart:0,sourceEnd:5,timeBasis:'confirmed',text:'Demasiado breve.',required:{start:1,end:4}}
  ]}));
  await f.editing.review('p',imported.result!.revision);
@@ -273,3 +282,32 @@ it('does not allow mounting when the generated voice cannot fit the protected in
  await expect(f.editing.combine('p',{revision,planToken:preview.token})).rejects.toThrow('no cabe');
  expect((await f.editing.state('p')).combined).toBeNull();
 },45000);
+
+
+it('covers the end of protected cuts at every millisecond, including original audio after narration',()=>{
+ const units=[{id:'unit-1',text:'Narración.'},{id:'unit-2',text:'Audio original.'}];
+ for(let ms=0;ms<1000;ms++){
+  const end=4+ms/1000,duration=2+ms/1000;
+  const clips=[{start:0,end,required:{start:3,end}},
+   {start:10,end:10+duration,sourceAudio:1,required:{start:11,end:10+duration}}];
+  const voiceEnd=10.01;
+  const originalFrames=Math.ceil(duration*30-1e-7);
+  const timing=[{unitId:units[0].id,start:0,end:voiceEnd},{unitId:units[1].id,start:voiceEnd,end:voiceEnd+originalFrames/30}];
+  const result=planNarratedCuts({units,clips,expectedFrames:frameCounts(clips),timing});
+  expect(result[0].issue).toBeUndefined();
+  expect(result[1].issue).toBeUndefined();
+  expect(result[0].timeline.source.end).toBeCloseTo(end,6);
+  expect(result[1].timeline.source.end).toBeCloseTo(10+duration,6);
+ }
+});
+
+it('refuses to import confirmed seconds without a fingerprint and accepts identical file bytes',async()=>{
+ const f=await fixture();
+ const original=await readFile(path.join(f.dir,'movie.mp4'));
+ const {movieFingerprint}=await f.editing.dialogueExchange('p',true);
+ const blocks=[{sourceStart:0,sourceEnd:1,timeBasis:'confirmed',text:'Una toma muda.'}];
+ await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks}))).rejects.toThrow('huella');
+ await writeFile(path.join(f.dir,'movie.mp4'),original);
+ expect((await f.editing.dialogueExchange('p',true)).movieFingerprint).toBe(movieFingerprint);
+ await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks}))).resolves.toMatchObject({stale:false});
+});

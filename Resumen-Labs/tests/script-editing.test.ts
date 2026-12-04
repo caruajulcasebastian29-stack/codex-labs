@@ -195,3 +195,81 @@ it('recognizes an explicit original audio direction without narrating ambiguous 
  expect(TimedMontageInput.safeParse({...base,blocks:[{...block,text:'(audio original desde 1.35 hasta 1.35.23)'}]}).success).toBe(false);
  expect(TimedMontageInput.parse({...base,blocks:[{...block,text:'Se oyó el audio original durante la escena.'}]}).blocks[0].audio).toBeUndefined();
 });
+
+it('exports the confirmed moment from a movie without transcribed dialogue and protects transition decisions',async()=>{
+ const f=await fixture();
+ expect(await f.editing.dialogueExchange('p',true)).toMatchObject({dialogues:[]});
+ const first={sourceStart:1,sourceEnd:5,timeBasis:'confirmed',text:'La pista aparece.',required:{start:4.2,end:4.9}};
+ const second={sourceStart:6,sourceEnd:8,timeBasis:'confirmed',text:'Mira la reacción.',transition:'fade',required:{start:6,end:6.2}};
+ const invalid=TimedMontageInput.parse({blocks:[{...first,sourceEnd:9}]});
+ await expect(f.editing.importTimedMontage('p',invalid)).rejects.toThrow('duración de la película');
+ await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks:[{...first,sourceEnd:4}]}))).rejects.toThrow('dentro del corte');
+ const edit=await f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks:[first,second]}));
+ const revision=edit.script!.revision;
+ await f.editing.review('p',edit.result!.revision);
+ await f.editing.narrate('p',{revision,voice:'test~0',speed:1});
+ const narration=await finish(f.editing);
+ expect(narration.job.status,narration.job.message).toBe('completed');
+ expect(f.counts()).toMatchObject({embeds:0,checks:[],spoken:[{text:first.text},{text:second.text}]});
+ const preview=await f.editing.previewMount('p',revision);
+ expect(preview.blocks.map(block=>block.source)).toEqual([{start:2.9,end:4.9},{start:6,end:8}]);
+ expect(preview.blocks.every(block=>block.affected[0].boundary===1)).toBe(true);
+ const cuts=(await f.cuts.state('p')).plan!;
+ await f.cuts.render('p',cuts.revision);
+ await vi.waitFor(async()=>{const current=await f.cuts.state('p');expect(current.job.status,current.job.message).toBe('completed');},{timeout:30000});
+ await expect(f.editing.combine('p',{revision,planToken:'0'.repeat(64),transitions:[{boundary:1,choice:'accept'}]})).rejects.toThrow('vista previa actual');
+ await expect(f.editing.combine('p',{revision,planToken:preview.token})).rejects.toThrow('Decide los empalmes');
+ const sample=await f.editing.transitionSample('p',revision,preview.token,1);
+ try{
+  const frames=await command('ffprobe',['-v','error','-show_entries','stream=nb_frames','-of','csv=p=0',sample.out],new AbortController().signal);
+  expect(Number(frames.trim())).toBe(60);
+ }finally{await sample.cleanup();}
+ await f.editing.combine('p',{revision,planToken:preview.token,transitions:[{boundary:1,choice:'cut'}]});
+ const mounted=await finish(f.editing);
+ expect(mounted.job.status,mounted.job.message).toBe('completed');
+ expect(mounted.combined?.timeline?.map(block=>block.source)).toEqual(preview.blocks.map(block=>block.source));
+ expect(mounted.combined?.timeline?.[1].transition).toBe('cut');
+ const pixel=path.join(f.dir,'protected-pixel');
+ await command('ffmpeg',['-v','error','-ss','1.5','-i',await f.editing.media('p','combined'),'-frames:v','1','-vf','scale=1:1,format=rgb24','-f','rawvideo',pixel],new AbortController().signal);
+ const [r,,b]=await readFile(pixel);
+ expect(b).toBeGreaterThan(r+100);
+},50000);
+
+it('preserves reviewed time references when a mixed plan has a changed dialogue',async()=>{
+ const f=await fixture();
+ const line={id:'line-1',start:2,end:4,text:'Un diálogo.',words:[],language:'es'};
+ Object.assign(f.a,{transcript:[line]});
+ const {revision}=await f.editing.dialogueExchange('p');
+ const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({dialogueRevision:revision,blocks:[
+  {sourceStart:0,sourceEnd:1,timeBasis:'confirmed',text:'Antes de la primera frase.'},
+  {first:line.id,last:line.id,text:'Durante el diálogo.'},
+  {sourceStart:6,sourceEnd:8,timeBasis:'confirmed',text:'Después de la última frase.'}
+ ]}));
+ Object.assign(f.a,{transcript:[{...line,text:'Un diálogo corregido.'}]});
+ const current=await f.editing.state('p');
+ expect(current.stale).toBe(false);
+ expect(current.changedUnits).toEqual(['unit-2']);
+ await expect(f.editing.review('p',imported.result!.revision)).rejects.toThrow('pendientes');
+ await expect(f.editing.review('p',imported.result!.revision,{from:3,to:3})).resolves.toMatchObject({result:{reviewed:true}});
+ expect((await f.cuts.state('p')).plan?.clips).toMatchObject([{start:6,end:8}]);
+ await writeFile(path.join(f.dir,'movie.mp4'),Buffer.concat([await readFile(path.join(f.dir,'movie.mp4')),Buffer.from('changed')]));
+ expect((await f.editing.state('p')).stale).toBe(true);
+});
+
+it('does not allow mounting when the generated voice cannot fit the protected interval',async()=>{
+ const f=await fixture();
+ const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({blocks:[
+  {sourceStart:0,sourceEnd:5,timeBasis:'confirmed',text:'Demasiado breve.',required:{start:1,end:4}}
+ ]}));
+ await f.editing.review('p',imported.result!.revision);
+ const revision=imported.script!.revision;
+ await f.editing.narrate('p',{revision,voice:'test~0',speed:1});
+ await finish(f.editing);
+ const plan=(await f.cuts.state('p')).plan!;
+ await f.cuts.render('p',plan.revision);
+ await vi.waitFor(async()=>{const cut=await f.cuts.state('p');expect(cut.job.status,cut.job.message).toBe('completed');},{timeout:30000});
+ const preview=await f.editing.previewMount('p',revision);
+ expect(preview.blocks[0].issue).toContain('no cabe');
+ await expect(f.editing.combine('p',{revision,planToken:preview.token})).rejects.toThrow('no cabe');
+ expect((await f.editing.state('p')).combined).toBeNull();
+},45000);

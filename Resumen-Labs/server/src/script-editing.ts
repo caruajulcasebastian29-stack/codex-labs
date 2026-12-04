@@ -2,11 +2,11 @@ import {randomUUID,createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {z} from 'zod';
-import {DialogueEdition,TimedMontageInput,EditingScriptInput,type EditingChapter,type EditingScript,type EditingUnit,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
+import {DialogueEdition,TimedMontageInput,EditingScriptInput,type EditingChapter,type EditingScript,type EditingUnit,type RequiredMoment,MountRequest,ScriptSearchInput,EditingVoiceInput} from '../../shared/src/script-editing';
 import {replaceFile} from './atomic-files';
 import {ProjectError,type Projects} from './projects';
 import type {Engine} from './engine';import type {Analysis} from './analysis';
-import {hashRenderFile,sourceSignature} from './render-cache';import {fingerprint,InvalidModelAnswerError} from './story';
+import {hashRenderFile,sourceContentHash,sourceSignature} from './render-cache';import {fingerprint,InvalidModelAnswerError} from './story';
 import {studyWindows,frameTimes} from './scene-search';
 import {LocalScriptRetrieval,rankVisualVectors,InvalidRetrievalQueryError,type RetrievalModel} from './script-retrieval';
 import {RETRIEVAL_RECIPE,RETRIEVAL_ARTIFACTS} from './retrieval-artifacts';import {searchFrame} from './retrieval-frames';import {extractSceneFrame} from './frame-extraction';
@@ -14,14 +14,15 @@ import {OllamaSemanticModel,type SemanticModel} from './semantic-model';
 import {PiperProvider,command,type VoiceProvider} from './voices';import {EVIDENCE_POLICY,EVIDENCE_ARTIFACTS} from './visual-entailment';
 import {frameCounts,type Cuts} from './cuts';
 import {automaticStoryRange} from './story-boundaries';
-import {assembleNarratedCuts, type BlockTiming, type MountedBlock, pcmSamples} from './script-mount';
+import {assembleNarratedCuts, planNarratedCuts, renderTransitionSample, type BlockTiming, type MountedBlock, pcmSamples} from './script-mount';
+import {dialogueReference,referenceIsCurrent,type DialogueReference} from './timed-source';
 const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const Vector=z.array(z.number().finite()).length(768);
 const Indexed=z.object({key:z.string(),id:z.string(),vector:Vector}).strict();
 const DIALOGUE_POLICY='source-dialogue-timing-v1';
 type DialogueLabels={revision:string;sourceRevision:string;speakers:Record<string,string|null>};
-type Match={unitId:string;textHash:string;query:string;start:number;end:number;reason:string;windowId:string;verification:'model'|'dialogue';transition?:'cut'|'fade';sourceAudio?:number};
-type SearchResult={dialogueRevision?:string;revision:string;scriptRevision:string;source:string;model:string;modelIdentity:string;policy:string;start:number;end:number;matches:Match[];pending:{unitId:string;reason:string;exhausted?:boolean}[];checks?:{unitId:string;query:string;windowId:string;start:number;end:number;accepted:boolean;answer:Awaited<ReturnType<SemanticModel['verify']>>}[];checked:Record<string,string[]>;limits?:Record<string,number>;reviewed:boolean;reviewedCutRevision?:string;reviewedChapter?:EditingChapter};
+type Match={unitId:string;textHash:string;query:string;start:number;end:number;reason:string;windowId:string;verification:'model'|'dialogue'|'time';reference?:DialogueReference;required?:RequiredMoment;transition?:'cut'|'fade';sourceAudio?:number};
+type SearchResult={timedMedia?:string;dialogueRevision?:string;revision:string;scriptRevision:string;source:string;model:string;modelIdentity:string;policy:string;start:number;end:number;matches:Match[];pending:{unitId:string;reason:string;exhausted?:boolean}[];checks?:{unitId:string;query:string;windowId:string;start:number;end:number;accepted:boolean;answer:Awaited<ReturnType<SemanticModel['verify']>>}[];checked:Record<string,string[]>;limits?:Record<string,number>;reviewed:boolean;reviewedCutRevision?:string;reviewedChapter?:EditingChapter};
 type Job={status:string;progress:number;message:string;startedAt?:string;operationStartedAt?:string;current?:{unit:number;units:number;query:string;candidate?:number;candidates?:number}};
 type Combined={revision:string;scriptRevision:string;file:string;cutRevision:string;voiceRevision:string;timeline?:MountedBlock[]};
 type Narration={timing?:BlockTiming[];revision:string;scriptRevision:string;seconds:number;file:string;sha256:string;chapter?:EditingChapter;options?:z.infer<typeof EditingVoiceInput>|{max:string;rex:string}};
@@ -33,7 +34,7 @@ export class ScriptEditing{
  private async read<T>(id:string,name:string):Promise<T|null>{try{return JSON.parse(await readFile(this.file(id,name),'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}}
  private async write(id:string,name:string,value:unknown){const file=this.file(id,name),temp=file+'.'+randomUUID()+'.tmp';try{await writeFile(temp,JSON.stringify(value));await replaceFile(temp,file);}finally{await rm(temp,{force:true});}}
  private async source(id:string){const p=await this.projects.get(id),a=await this.analysis.state(id);if(!a.result||a.job.status==='running')throw new ProjectError('Prepara los planos de la película. No es necesario transcribir para usar tu guion.',409);const shots=a.result.shots.filter(shot=>shot.start<p.duration).map(shot=>({...shot,end:Math.min(shot.end,p.duration)}));return {project:p,analysis:{...a.result,shots},key:digest({media:await sourceSignature(await this.projects.media(id)),shots,recipe:RETRIEVAL_RECIPE,models:RETRIEVAL_ARTIFACTS.map(a=>a.sha256)})};}
- async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;dialogueRevision:string|null;stale:boolean;job:Job}>{
+ async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;dialogueRevision:string|null;stale:boolean;changedUnits:string[];job:Job}>{
   await this.projects.get(id);
   const activeAtRead=this.active?.id===id?this.active:null;
   const [script,result,narration,combined,saved,labels]=await Promise.all([
@@ -42,14 +43,20 @@ export class ScriptEditing{
    this.read<Job>(id,'editing-job.json'),this.read<DialogueLabels>(id,'editing-dialogues.json')
   ]);
   let stale=false,dialogueRevision:string|null=null;
+  let changedUnits:string[]=[];
   if(result||labels){
    try{
     const source=await this.source(id);
     if(labels&&labels.sourceRevision===this.dialogueRows(source).revision)dialogueRevision=labels.revision;
-    const policyCurrent=result?.policy===DIALOGUE_POLICY
-     ?!!dialogueRevision&&result.dialogueRevision===dialogueRevision
-     :result?.policy===EVIDENCE_POLICY;
-    stale=!!result&&(result.source!==source.key||result.scriptRevision!==script?.revision||!policyCurrent);
+    if(result?.timedMedia){
+     stale=result.scriptRevision!==script?.revision||result.timedMedia!==await sourceContentHash(await this.projects.media(id));
+     if(!stale)changedUnits=result.matches.filter(match=>match.reference&&!referenceIsCurrent(source.analysis.transcript,match.reference)).map(match=>match.unitId);
+    }else{
+     const policyCurrent=result?.policy===DIALOGUE_POLICY
+      ?!!dialogueRevision&&result.dialogueRevision===dialogueRevision
+      :result?.policy===EVIDENCE_POLICY;
+     stale=!!result&&(result.source!==source.key||result.scriptRevision!==script?.revision||!policyCurrent);
+    }
    }catch{stale=!!result;}
   }
   const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;
@@ -58,7 +65,7 @@ export class ScriptEditing{
   if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};
   const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;
   const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;
-  return {script,result,dialogueRevision,narration:currentNarration,combined:combinedReady?combined:null,stale,job};
+  return {script,result,dialogueRevision,narration:currentNarration,combined:combinedReady?combined:null,stale,changedUnits,job};
  }
  private async lock<T>(work:()=>Promise<T>){if(this.isRunning()||this.cuts.isRunning())throw new ProjectError('Espera o cancela la tarea en curso.',409);this.locked=true;try{return await work();}finally{this.locked=false;}}
  private async saveScript(id:string,input:z.infer<typeof EditingScriptInput>){await this.projects.get(id);const old=await this.read<EditingScript>(id,'editing-script.json');if(old){await mkdir(this.file(id,'editing-script-history'),{recursive:true});await writeFile(this.file(id,'editing-script-history/'+old.revision+'.json'),JSON.stringify(old));}const script={...input,revision:randomUUID(),createdAt:new Date().toISOString()};await this.write(id,'editing-script.json',script);return script;}
@@ -67,9 +74,9 @@ export class ScriptEditing{
   const dialogues=source.analysis.transcript.map(({id,start,end,text})=>({id,start,end,text}));
   return {dialogues,revision:digest({source:source.key,dialogues})};
  }
- async dialogueExchange(id:string){
+ async dialogueExchange(id:string,allowEmpty=false){
   const source=await this.source(id),{revision,dialogues}=this.dialogueRows(source);
-  if(!dialogues.length)throw new ProjectError('Transcribe los diálogos de la película o importa un SRT correspondiente.',409);
+  if(!dialogues.length&&!allowEmpty)throw new ProjectError('Transcribe los diálogos de la película o importa un SRT correspondiente.',409);
   const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
   return {revision,dialogues:dialogues.map(row=>({...row,speaker:labels?.sourceRevision===revision?labels.speakers[row.id]??null:null}))};
  }
@@ -91,29 +98,52 @@ export class ScriptEditing{
   return this.lock(async()=>{
    const source=await this.source(id),{revision,dialogues}=this.dialogueRows(source);
    const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
-   if(!labels||labels.revision!==input.dialogueRevision||labels.sourceRevision!==revision){
-    throw new ProjectError('Importa los personajes de la transcripción actual antes de marcar cortes.',409);
+   const labelRevision=labels?.sourceRevision===revision?labels.revision:undefined;
+   const dependsOnDialogue=input.blocks.some(block=>block.first!==undefined||block.timeBasis==='dialogue-estimate');
+   if(dependsOnDialogue&&(!dialogues.length||!input.dialogueRevision||
+      input.dialogueRevision!==revision&&input.dialogueRevision!==labelRevision)){
+    throw new ProjectError('Los diálogos cambiaron. Vuelve a copiar los tiempos de esta película y actualiza los bloques que los citan.',409);
    }
    const positions=new Map(dialogues.map((row,i)=>[row.id,i]));
    const matches:Match[]=[],units:EditingUnit[]=[];
    for(const [i,block] of input.blocks.entries()){
-    const first=positions.get(block.first),last=positions.get(block.last);
-    if(first===undefined||last===undefined||first>last){
+    const byDialogue=block.first!==undefined;
+    const first=block.first!==undefined?positions.get(block.first):undefined,last=block.last!==undefined?positions.get(block.last):undefined;
+    if(byDialogue&&(first===undefined||last===undefined||first>last)){
      throw new ProjectError(`Bloque ${i+1}: las referencias del diálogo no existen o están invertidas.`);
     }
-    const lower=dialogues[first].start,upper=Math.min(source.project.duration,dialogues[last].end);
+    const lower=first===undefined?0:dialogues[first].start;
+    const upper=Math.min(source.project.duration,first===undefined||last===undefined?source.project.duration:
+     dialogues.slice(first,last+1).reduce((latest,row)=>Math.max(latest,row.end),0));
     const start=block.sourceStart??lower,end=block.sourceEnd??upper;
-    if(!(start>=lower&&end<=upper&&end-start>=1/30))throw new ProjectError(`Bloque ${i+1}: los tiempos del corte deben estar dentro de los diálogos indicados y durar al menos un fotograma.`);
+    if(!(start>=lower&&end<=upper&&end-start>=1/30)){
+     const range=byDialogue?'los diálogos indicados':'la duración de la película';
+     throw new ProjectError(`Bloque ${i+1}: el corte debe estar dentro de ${range} y durar al menos un fotograma.`);
+    }
+    if(block.required&&(block.required.start<start||block.required.end>end)){
+     throw new ProjectError(`Bloque ${i+1}: el momento imprescindible debe quedar dentro del corte.`);
+    }
     const tracks=source.project.audioTracks;
     const track=block.audio==='original'?(tracks.find(track=>track.index===source.analysis.options.audioIndex)??tracks[0]):undefined;
     if(block.audio==='original'&&!track)throw new ProjectError(`Bloque ${i+1}: la película no tiene una pista de audio original.`);
     const text=block.text??'[Escena con audio original]';
     const unitId='unit-'+(i+1);
-    const speaker=labels.speakers[block.first];
-    const query=[block.first,block.last].filter((value,index,list)=>index===0||list[0]!==value).join('–');
+    const speaker=labelRevision&&block.first!==undefined?labels?.speakers[block.first]:null;
+    const query=byDialogue?[...new Set([block.first,block.last])].join('–'):`${start}–${end} s`;
+    const reference=byDialogue?dialogueReference(source.analysis.transcript,block.first,block.last):
+     block.timeBasis==='dialogue-estimate'?dialogueReference(source.analysis.transcript):null;
     units.push({id:unitId,text,visualQuery:query});
-    matches.push({unitId,textHash:digest(text),query,start,end,reason:speaker?`Diálogo de ${speaker} · ${query}`:`Referencia de diálogo · ${query}`,
-     windowId:'dialogue-'+unitId,verification:'dialogue',transition:i===0?'cut':block.transition,...(track?{sourceAudio:track.index}:{})});
+    matches.push({unitId,textHash:digest(text),query,start,end,reason:byDialogue?
+     (speaker?`Diálogo de ${speaker} · ${query}`:`Referencia de diálogo · ${query}`):
+     block.timeBasis==='confirmed'?'Tiempo confirmado':'Tiempo estimado a partir de diálogos',
+     windowId:'timed-'+unitId,verification:byDialogue?'dialogue':'time',reference:reference??undefined,
+     required:block.required,transition:i===0?'cut':block.transition,...(track?{sourceAudio:track.index}:{})});
+   }
+   const legacy=input.dialogueRevision===labelRevision&&!!labelRevision&&matches.every(match=>match.verification==='dialogue'&&!match.required);
+   const timedMedia=legacy?undefined:await sourceContentHash(await this.projects.media(id));
+   const latest=await this.source(id);
+   if(latest.key!==source.key||this.dialogueRows(latest).revision!==revision){
+    throw new ProjectError('Cambió la película o la transcripción durante la importación. Vuelve a copiar los tiempos.',409);
    }
    const parsed=EditingScriptInput.safeParse({text:units.map(unit=>unit.text).join('\n\n'),units});
    if(!parsed.success)throw new ProjectError('Reduce el tamaño del guion, se admiten hasta 100 000 caracteres.');
@@ -124,9 +154,9 @@ export class ScriptEditing{
    }
    const script=await this.saveScript(id,parsed.data);
    await this.write(id,'editing-matches.json',{revision:randomUUID(),scriptRevision:script.revision,source:source.key,
-    dialogueRevision:labels.revision,model:'',modelIdentity:'',policy:DIALOGUE_POLICY,start:Math.min(...matches.map(x=>x.start)),
+    timedMedia,dialogueRevision:input.dialogueRevision,model:'',modelIdentity:'',policy:DIALOGUE_POLICY,start:Math.min(...matches.map(x=>x.start)),
     end:Math.max(...matches.map(x=>x.end)),matches,pending:[],checked:{},reviewed:false} satisfies SearchResult);
-   await this.write(id,'editing-job.json',{status:'completed',progress:100,message:'Cortes asignados por diálogo. Revisa los intervalos antes de exportar.'});
+   await this.write(id,'editing-job.json',{status:'completed',progress:100,message:'Cortes del guion asignados. Revisa los intervalos antes de exportar.'});
    this.terminalFallback.delete(id);
    return this.state(id);
   });
@@ -259,9 +289,9 @@ export class ScriptEditing{
    if(!units.length||chapter&&units.length!==chapter.to-chapter.from+1)throw new ProjectError('El capítulo debe estar dentro del guion.');
    const matchesByUnit=new Map(state.result.matches.map(match=>[match.unitId,match]));
    const matches=units.map(unit=>matchesByUnit.get(unit.id));
-   if(matches.some(match=>!match))throw new ProjectError('Resuelve los bloques pendientes del intervalo antes de exportar.',409);
+   if(matches.some(match=>!match||state.changedUnits.includes(match.unitId)))throw new ProjectError('Resuelve los bloques pendientes del intervalo antes de exportar.',409);
    const selected={...state.script,units,text:units.map(unit=>unit.text).join('\n\n')};
-   const {plan}=await this.cuts.fromScript(id,selected,matches.filter(match=>match!==undefined),chapter);
+   const {plan}=await this.cuts.fromScript(id,selected,matches.filter(match=>match!==undefined),chapter,state.result.timedMedia);
    if(!plan)throw new ProjectError('No se pudo guardar el plan de cortes.',409);
    await this.write(id,'editing-matches.json',{...state.result,reviewed:true,reviewedCutRevision:plan.revision,reviewedChapter:chapter});
    return this.state(id);
@@ -297,21 +327,66 @@ export class ScriptEditing{
    await writeFile(path.join(folder,'join.txt'),files.map(f=>`file '${f}'`).join('\n'));const out=path.join(folder,'narration-'+randomUUID()+'.wav');unpublished=out;await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-c:a','pcm_s16le',out],signal,'',folder);const seconds=await this.duration(out,signal);if(Math.abs(seconds-samples/48000)>.002)throw Error('La narración no conserva la duración de todos sus bloques.');await this.current(id,script.revision);await this.write(id,'editing-narration.json',{revision:randomUUID(),scriptRevision:script.revision,seconds,chapter,timing,options:input,file:path.relative(this.projects.folder(id),out),sha256:await hashRenderFile(out)} satisfies Narration);unpublished=undefined;await this.progress(active,100,'Narración completa. Puedes descargarla o unirla con los cortes sin audio original.');await this.terminal(active);
  }catch(e){await this.terminal(active,e);}finally{if(unpublished)await rm(unpublished,{force:true}).catch(()=>{});}}
  private async duration(file:string,signal:AbortSignal){const settings=await this.engine.settings(),probe=JSON.parse(await command(settings.ffprobePath,['-v','error','-show_entries','format=duration','-of','json',file],signal));const seconds=Number(probe.format.duration);if(!Number.isFinite(seconds)||seconds<=0)throw Error('Duración de archivo no válida.');return seconds;}
- async combine(id:string,revision:string){
+ private async mountContext(id:string,revision:string){
+  const state=await this.state(id),cuts=await this.cuts.state(id);
+  if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||!state.narration||
+     !cuts.plan||cuts.stale||cuts.plan.scriptRevision!==state.script.revision||
+     state.result.reviewedCutRevision&&state.result.reviewedCutRevision!==cuts.plan.revision){
+   throw new ProjectError('Revisa los cortes y genera la voz actual antes de preparar el montaje.',409);
+  }
+  const narration=state.narration;
+  if(!narration.timing)throw new ProjectError('Genera de nuevo la narración para recuperar los tiempos. Se reutiliza el audio compatible.',409);
+  const chapter=cuts.plan.chapter;
+  const units=chapter?state.script.units.slice(chapter.from-1,chapter.to):state.script.units;
+  const clips=cuts.plan.clips;
+  const plan=planNarratedCuts({units,clips,timing:narration.timing,expectedFrames:frameCounts(clips)});
+  const token=digest({cuts:cuts.plan.revision,voice:narration.revision,plan});
+  return {state,script:state.script,narration,cuts,units,clips,plan,token};
+ }
+ async previewMount(id:string,revision:string){
+  const {plan,clips,token}=await this.mountContext(id,revision);
+  return {token,blocks:plan.map(({timeline,affected,issue},index)=>({...timeline,affected,issue,
+   requested:{start:clips[index].start,end:clips[index].end},required:clips[index].required}))};
+ }
+ async transitionSample(id:string,revision:string,token:string,boundary:number){
+  const context=await this.mountContext(id,revision);
+  if(token!==context.token||!Number.isInteger(boundary)||!context.plan.some(block=>block.affected.some(item=>item.boundary===boundary))){
+   throw new ProjectError('Cambió el empalme. Actualiza la vista previa.',409);
+  }
+  if(!context.cuts.result||context.cuts.resultStale)throw new ProjectError('Exporta los cortes sin audio para poder reproducir este empalme.',409);
+  const video=await this.cuts.media(id,context.cuts.result.runId),folder=this.file(id,'editing-transition-'+randomUUID());
+  await mkdir(folder,{recursive:true});
+  try{
+   const settings=await this.engine.settings(),out=path.join(folder,'empalme.mp4');
+   await renderTransitionSample(settings.ffmpegPath,video,out,context.plan[boundary-1],context.plan[boundary],AbortSignal.timeout(60000));
+   if((await this.mountContext(id,revision)).token!==token)throw new ProjectError('Cambió el empalme. Actualiza la vista previa.',409);
+   return {out,cleanup:()=>rm(folder,{recursive:true,force:true})};
+  }catch(error){await rm(folder,{recursive:true,force:true});throw error;}
+ }
+ async combine(id:string,input:string|z.infer<typeof MountRequest>){
   return this.lock(async()=>{
-   const state=await this.state(id),cuts=await this.cuts.state(id);
-   if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||!state.narration||!cuts.result||cuts.resultStale||cuts.plan?.scriptRevision!==state.script.revision||state.result.reviewedCutRevision&&state.result.reviewedCutRevision!==cuts.plan.revision)throw new ProjectError('Exporta los cortes revisados y genera la voz actual antes de unir.',409);
-   if(!state.narration.timing)throw new ProjectError('Genera de nuevo la narración para recuperar el tiempo de cada frase. Se reutiliza el audio compatible guardado.',409);
-   const chapter=cuts.plan.chapter;
-   const units=chapter?state.script.units.slice(chapter.from-1,chapter.to):state.script.units;
+   const request=typeof input==='string'?{revision:input}:input;
+   const {state,script,narration,cuts,units,clips,plan,token}=await this.mountContext(id,request.revision);
+   if(!cuts.result||cuts.resultStale)throw new ProjectError('Exporta los cortes sin audio antes de unir.',409);
+   const failure=plan.findIndex(block=>block.issue);
+   if(failure!==-1)throw new ProjectError(`Bloque ${(cuts.plan?.chapter?.from??1)+failure}: ${plan[failure].issue}`,409);
+   const conflicts=new Set(plan.flatMap(block=>block.affected.map(item=>item.boundary)));
+   if((conflicts.size||request.planToken)&&request.planToken!==token)throw new ProjectError('Revisa la vista previa actual antes de montar.',409);
+   const choices=new Map(request.transitions?.map(({boundary,choice})=>[boundary,choice]));
+   if(choices.size!==(request.transitions?.length??0)||[...conflicts].some(boundary=>!choices.has(boundary))||
+      [...choices.keys()].some(boundary=>!conflicts.has(boundary))){
+    throw new ProjectError('Decide los empalmes que afectan un momento imprescindible antes de montar.',409);
+   }
+   const selected=clips.map((clip,index)=>choices.get(index)==='cut'?{...clip,transition:'cut' as const}:clip);
    const active=await this.begin(id,'Preparando el montaje por bloques del guion…');
-   void this.join(active,state.script,state.narration,cuts.result.runId,state.result.source,units,cuts.plan.clips);
+   void this.join(active,script,narration,cuts.result.runId,state.result!.source,units,selected);
    return {job:active.job};
   });
  }
- private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:{id:string;start:number;end:number;reason:string;transition?:'cut'|'fade';sourceAudio?:number}[]){
+ private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:Parameters<typeof assembleNarratedCuts>[0]['clips']){
   const {id,controller}=active,signal=controller.signal;
   const file='editing-final-'+randomUUID()+'.mp4',out=this.file(id,file);
+  let published=false;
   try{
    const video=await this.cuts.media(id,run),audio=this.file(id,narration.file),settings=await this.engine.settings();
    const movie=await this.projects.media(id);
@@ -319,20 +394,21 @@ export class ScriptEditing{
    if(await hashRenderFile(audio)!==narration.sha256)throw Error('La narración guardada cambió.');
    const timeline=await assembleNarratedCuts({
     settings,video,audio,movie,out,units,clips,timing:narration.timing??[],expectedFrames:frameCounts(clips),
-    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,recipe:3})),signal,
+    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,clips,recipe:4})),signal,
     onProgress:async(index,total)=>this.progress(active,Math.floor(index/total*95),`Ajustando imagen y narración: bloque ${index+1} de ${total}.`)
    });
    if(await hashRenderFile(video)!==videoHash||await hashRenderFile(audio)!==narration.sha256)throw Error('Los archivos del montaje cambiaron durante la exportación.');
-   await this.current(id,script.revision,source);
+   await this.current(id,script.revision);
    const currentEditing=await this.state(id);
    if(currentEditing.stale)throw Error('La transcripción cambió antes de publicar el montaje.');
    const currentCuts=await this.cuts.state(id),currentVoice=await this.read<Narration>(id,'editing-narration.json');
    if(currentCuts.stale||currentCuts.resultStale||currentCuts.result?.runId!==run||currentVoice?.revision!==narration.revision)throw Error('Los cortes o la voz cambiaron antes de terminar.');
    signal.throwIfAborted();
    await this.write(id,'editing-combined.json',{revision:randomUUID(),scriptRevision:script.revision,file,cutRevision:run,voiceRevision:narration.revision,timeline} satisfies Combined);
+   published=true;
    await this.progress(active,100,'Montaje con la narración alineada por bloques listo para revisar.');
    await this.terminal(active);
-  }catch(error){await rm(out,{force:true}).catch(()=>{});await this.terminal(active,error);}
+  }catch(error){if(!published)await rm(out,{force:true}).catch(()=>{});await this.terminal(active,error);}
  }
  async frame(id:string,unitId:string,number:number){if(!Number.isInteger(number)||number<0||number>2)throw new ProjectError('Fotograma inválido.',404);const state=await this.state(id),match=state.result?.matches.find(m=>m.unitId===unitId);if(state.stale||!match)throw new ProjectError('La escena no está disponible para el guion actual.',409);const file=this.file(id,'editing-frame-'+digest({source:state.result!.source,start:match.start,end:match.end,number})+'.jpg');try{const bytes=await readFile(file);if(bytes.length>=32&&bytes[0]===255&&bytes[1]===216&&bytes.at(-2)===255&&bytes.at(-1)===217)return file;}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}await extractSceneFrame((await this.engine.settings()).ffmpegPath,await this.projects.media(id),match,frameTimes(match.start,match.end)[number],file,AbortSignal.timeout(60000));return file;}
  async media(id:string,kind:'voice'|'combined'){const state=await this.state(id),record=kind==='voice'?state.narration:state.combined;if(!record)throw new ProjectError('Archivo no disponible.',404);return this.file(id,record.file);}

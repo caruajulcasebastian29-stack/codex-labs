@@ -1,5 +1,5 @@
 import {ScriptEditing} from './script-editing';
-import {DialogueEdition,TimedMontageInput,EditingScriptInput,ScriptSearchInput,EditingVoiceInput,EditingReviewInput} from '../../shared/src/script-editing';
+import {DialogueEdition,TimedMontageInput,EditingScriptInput,ScriptSearchInput,EditingVoiceInput,EditingReviewInput,MountRequest} from '../../shared/src/script-editing';
 import {Cuts,CutOptions,CutEdit,CutRevision} from './cuts';
 import {Synchronization} from './synchronization';
 import {SynchronizationOptions,SynchronizationRevision,SynchronizationChoice} from '../../shared/src/synchronization';
@@ -241,7 +241,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.get('/api/projects/:id/montage/video/:runId',async(req,res,next)=>{try{res.sendFile(await montage.media(req.params.id,req.params.runId),e=>{if(e)next(e);});}catch(e){next(e);}});
  app.get('/api/script-editing/capabilities',async(req,res,next)=>{try{res.json(await editing.capabilities(req.query.dialogue!=='1'));}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing',async(req,res,next)=>{try{res.json(await editing.state(req.params.id));}catch(e){next(e);}});
- app.get('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{res.json(await editing.dialogueExchange(req.params.id));}catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{res.json(await editing.dialogueExchange(req.params.id,req.query.includeEmpty==='1'));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{
   await assertNoIndividualJobs();
   const parsed=DialogueEdition.safeParse(req.body);
@@ -251,14 +251,23 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.post('/api/projects/:id/script-editing/timed-montage',async(req,res,next)=>{try{
   await assertNoIndividualJobs();
   const parsed=TimedMontageInput.safeParse(req.body);
-  if(!parsed.success)throw new ProjectError('Revisa first, last y el texto de cada bloque. Escribe los tiempos de audio original como 01:35.000–01:35.230, o usa sourceStart y sourceEnd en segundos.');
+  if(!parsed.success)throw new ProjectError('Revisa la lista de bloques. Usa first y last para los diálogos o sourceStart, sourceEnd y timeBasis para un tramo por tiempo. Los momentos imprescindibles usan required con start y end en segundos.');
   res.json(await editing.importTimedMontage(req.params.id,parsed.data));
  }catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/script',async(req,res,next)=>{try{await assertNoIndividualJobs();res.json(await editing.save(req.params.id,EditingScriptInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/search',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.search(req.params.id,ScriptSearchInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/review',async(req,res,next)=>{try{const {revision,chapter}=EditingReviewInput.parse(req.body);res.json(await editing.review(req.params.id,revision,chapter));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/voice',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.narrate(req.params.id,EditingVoiceInput.parse(req.body)));}catch(e){next(e);}});
- app.post('/api/projects/:id/script-editing/combine',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.combine(req.params.id,CutRevision.parse(req.body).revision));}catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/preview',async(req,res,next)=>{try{
+  res.json(await editing.previewMount(req.params.id,CutRevision.parse(req.body).revision));
+ }catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing/transition-sample',async(req,res,next)=>{try{
+  const {revision,planToken}=MountRequest.parse({revision:req.query.revision,planToken:req.query.token});
+  const sample=await editing.transitionSample(req.params.id,revision,planToken??'',Number(req.query.boundary));
+  res.setHeader('Cache-Control','no-store');
+  res.sendFile(sample.out,err=>{void sample.cleanup().catch(()=>{});if(err)next(err);});
+ }catch(e){next(e);}});
+ app.post('/api/projects/:id/script-editing/combine',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.combine(req.params.id,MountRequest.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/cancel',async(req,res,next)=>{try{res.json(await editing.cancel(req.params.id));}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing/frame/:unit/:frame',async(req,res,next)=>{try{res.sendFile(await editing.frame(req.params.id,req.params.unit,Number(req.params.frame)),e=>{if(e)next(e);});}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing/media/:kind',async(req,res,next)=>{try{if(!['voice','combined'].includes(req.params.kind))throw new ProjectError('Archivo no disponible.',404);res.sendFile(await editing.media(req.params.id,req.params.kind as 'voice'|'combined'),e=>{if(e)next(e);});}catch(e){next(e);}});

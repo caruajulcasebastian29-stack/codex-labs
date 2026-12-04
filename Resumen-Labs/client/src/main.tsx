@@ -37,7 +37,7 @@ function App(){
    ['Insertar película','Selecciona el video o abre un proyecto que ya guardaste.'],
    ['Extraer y copiar diálogos','Copia el texto con horas e IDs para enviarlo a la IA.'],
    ['Pegar diálogos con personajes','Guarda los personajes conservando el texto y los tiempos originales.'],
-   ['Pegar narración y cortes','Importa la narración con referencias a los diálogos. Puedes marcar fragmentos con audio original.'],
+   ['Pegar narración y cortes','Confirma los momentos con sus tiempos y pega la narración con los cortes. Puedes indicar qué debe verse y cuándo se oye el audio original.'],
    ['Revisar cortes','Reproduce los intervalos y exporta los cortes.'],
    ['Voz y montaje','Genera la voz y guarda el MP4, la narración y el mapa de tiempos.']
   ].map(([label,description],index)=><li key={label}><span>{index+1}</span><div><h2>{label}</h2><p>{description}</p></div></li>)}</ol><div className="workflow-notice"><CheckCircle2 size={20}/><strong>Una sola instalación completa</strong><p>No necesitas instalar 0.8.9, después 0.8.10 y luego otra actualización. El último instalador completo incluye las mejoras anteriores.</p></div><button className="primary" onClick={()=>go('projects')}>Empezar con mi película</button></section>}

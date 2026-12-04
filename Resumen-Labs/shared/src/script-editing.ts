@@ -26,6 +26,12 @@ export const DialogueEdition=z.object({
  }).strict()).min(1).max(25000)
 }).strict();
 const originalDirective=/^\s*\(([^()]*\baudio original\b[^()]*)\)\s*$/iu;
+export const RequiredMoment=z.object({
+ start:z.number().finite().nonnegative(),
+ end:z.number().finite().positive(),
+ anchor:z.enum(['start','middle','end']).optional()
+}).strict().refine(moment=>moment.end>moment.start);
+export type RequiredMoment=z.infer<typeof RequiredMoment>;
 const montageBlock=z.preprocess(value=>{
  if(!value||typeof value!=='object'||!('text' in value)||typeof value.text!=='string'||'audio' in value)return value;
  const directive=value.text.match(originalDirective)?.[1];
@@ -36,14 +42,24 @@ const montageBlock=z.preprocess(value=>{
  const seconds=(clock:string)=>Math.round(clock.replace(',','.').split(':').reduce((total,part)=>total*60+Number(part),0)*1000)/1000;
  return {...value,audio:'original',sourceStart:seconds(clocks[0]),sourceEnd:seconds(clocks[1])};
 },z.object({
- first:DialogueId,last:DialogueId,text:z.string().trim().min(1).max(4000).optional(),
+ first:DialogueId.optional(),last:DialogueId.optional(),text:z.string().trim().min(1).max(4000).optional(),
  transition:z.enum(['cut','fade']).default('cut'),
  audio:z.enum(['narration','original']).optional(),
  sourceStart:z.number().finite().nonnegative().optional(),
- sourceEnd:z.number().finite().positive().optional()
+ sourceEnd:z.number().finite().positive().optional(),
+ required:RequiredMoment.optional(),
+ timeBasis:z.enum(['confirmed','dialogue-estimate']).optional()
 }).strict().refine(block=>(block.audio==='original'||(!!block.text&&!originalDirective.test(block.text)))&&
- ((block.sourceStart===undefined)===(block.sourceEnd===undefined))));
+ ((block.sourceStart===undefined)===(block.sourceEnd===undefined))&&
+ ((block.first===undefined)===(block.last===undefined))&&
+ (block.first!==undefined?block.timeBasis===undefined:block.sourceStart!==undefined&&block.timeBasis!==undefined)));
 export const TimedMontageInput=z.object({
- dialogueRevision:z.string().regex(/^[\da-f]{64}$/),
+ dialogueRevision:z.string().regex(/^[\da-f]{64}$/).optional(),
  blocks:z.array(montageBlock).min(1).max(480)
+}).strict();
+
+export const MountRequest=z.object({
+ revision:z.string().uuid(),
+ planToken:z.string().regex(/^[a-f0-9]{64}$/).optional(),
+ transitions:z.array(z.object({boundary:z.number().int().min(1).max(479),choice:z.enum(['cut','accept'])}).strict()).max(479).optional()
 }).strict();

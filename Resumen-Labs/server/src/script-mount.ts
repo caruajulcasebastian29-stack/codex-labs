@@ -1,3 +1,4 @@
+import type {RequiredMoment} from '../../shared/src/script-editing';
 import {mkdir,readFile,rm,stat,statfs,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {replaceFile} from './atomic-files';
@@ -36,31 +37,19 @@ export function pcmSamples(wave: Buffer) {
  throw invalid();
 }
 
-export async function assembleNarratedCuts(input: {
- settings:{ffmpegPath:string;ffprobePath:string};video:string;audio:string;movie:string;out:string;folder:string;signal:AbortSignal;
- units:{id:string;text:string}[];clips:{start:number;end:number;transition?:'cut'|'fade';sourceAudio?:number}[];timing:BlockTiming[];expectedFrames:number[];
- onProgress:(index:number,total:number)=>Promise<void>;
-}):Promise<MountedBlock[]> {
- const {settings,video,audio,out,folder,signal,units,clips,timing,expectedFrames,onProgress}=input;
- if (!units.length || units.length!==timing.length || clips.length!==units.length || expectedFrames.length!==units.length) {
+type MountClip={start:number;end:number;transition?:'cut'|'fade';sourceAudio?:number;required?:RequiredMoment};
+type MountInputs={units:{id:string;text:string}[];clips:MountClip[];timing:BlockTiming[];expectedFrames:number[]};
+type FramePlan={
+ sourceFrame:number;usedFrames:number;frames:number;stretch:number;fades:string[];
+ affected:{boundary:number;moving:number;held:number}[];issue?:string;timeline:MountedBlock;
+};
+export function planNarratedCuts({units,clips,timing,expectedFrames}:MountInputs){
+ if(!units.length||units.length!==timing.length||clips.length!==units.length||expectedFrames.length!==units.length){
   throw Error('Los cortes y la narración no contienen los mismos bloques del guion.');
  }
- const silent=JSON.parse(await command(settings.ffprobePath,[
-  '-v','error','-show_entries','stream=codec_type,nb_frames','-of','json',video
- ],signal));
- if(silent.streams?.length!==1||silent.streams[0].codec_type!=='video'||
-    Number(silent.streams[0].nb_frames)!==expectedFrames.reduce((sum,frames)=>sum+frames,0)) {
-  throw Error('La exportación de cortes cambió. Vuelve a exportar los cortes sin audio antes de montar.');
- }
- const timeline:MountedBlock[]=[], files:string[]=[];
- let sourceFrame=0, outputFrame=0, outputBytes=0, lastVoiceEnd=0;
- await mkdir(folder,{recursive:true});
- const disk=await statfs(folder);
- const estimate=(await stat(video)).size + (await stat(audio)).size + 64*1024**2;
- if (disk.bavail*disk.bsize<estimate) throw Error('Libera espacio para montar el video. Se conservan los cortes y la narración.');
-
- for (const [index,unit] of units.entries()) {
-  signal.throwIfAborted();
+ const plan:FramePlan[]=[];
+ let sourceFrame=0,outputFrame=0,lastVoiceEnd=0;
+ for(const [index,unit] of units.entries()){
   const voice=timing[index],clip=clips[index],decodedFrames=expectedFrames[index];
   if (voice.unitId!==unit.id || !Number.isFinite(voice.end) || voice.start!==lastVoiceEnd || voice.end<=voice.start ||
       !Number.isInteger(decodedFrames) || decodedFrames<=0) throw Error('La posición de un bloque de voz no coincide con el guion revisado.');
@@ -74,25 +63,109 @@ export async function assembleNarratedCuts(input: {
   // shot by at most 20%, then hold its last verified frame for any remainder.
   const usedFrames=Math.min(decodedFrames,frames);
   const original=clip.sourceAudio!==undefined;
-  const inset=original?0:Math.floor((decodedFrames-usedFrames)/2);
+  let inset=original?0:Math.floor((decodedFrames-usedFrames)/2);
+  let issue:string|undefined;
+  if(clip.required&&original&&Math.min(clip.end,clip.start+usedFrames/fps)+1e-7<clip.required.end){
+   issue='El último fotograma del momento imprescindible no cabe en el corte con audio original. Ajusta sus límites.';
+  }
+  if(clip.required&&!original){
+   const first=Math.floor((clip.required.start-clip.start)*fps+1e-7);
+   const end=Math.ceil((clip.required.end-clip.start)*fps-1e-7);
+   const min=Math.max(0,end-usedFrames),max=Math.min(first,decodedFrames-usedFrames);
+   if(min>max)issue='El momento imprescindible no cabe. Dale un bloque propio o ajusta la duración de la narración.';
+   else {
+    const anchor=clip.required.anchor;
+    const preferred=anchor==='start'?first:anchor==='end'?end-usedFrames:anchor==='middle'?Math.round((first+end-usedFrames)/2):inset;
+    inset=Math.max(min,Math.min(max,preferred));
+   }
+  }
   const stretch=original?1:Math.min(1.25,frames/usedFrames);
   const holdSeconds=Math.max(0,(frames-usedFrames*stretch)/fps);
   const fades:string[]=[];
+  const affected:{boundary:number;moving:number;held:number}[]=[];
   const fadeFrames=Math.min(6,Math.floor(frames/4));
   if(fadeFrames>=2){
-   if(index>0&&clip.transition==='fade')fades.push(`fade=in:s=0:n=${fadeFrames}`);
-   if(clips[index+1]?.transition==='fade')fades.push(`fade=out:s=${frames-fadeFrames-1}:n=${fadeFrames}`);
+   const addFade=(boundary:number,direction:'in'|'out',firstFrame:number)=>{
+    fades.push(`fade=${direction}:s=${firstFrame}:n=${fadeFrames}`);
+    if(!clip.required)return;
+    let moving=0,held=0;
+    const first=direction==='in'?firstFrame:firstFrame+1;
+    for(let frame=first;frame<first+fadeFrames;frame++){
+     const from=Math.min(usedFrames-1,Math.floor(frame/stretch)),to=Math.min(usedFrames-1,Math.ceil(frame/stretch));
+     if(clip.start+(inset+to+1)/fps<=clip.required.start+1e-7||
+        clip.start+(inset+from)/fps>=clip.required.end-1e-7)continue;
+     if(frame>=Math.ceil(usedFrames*stretch))held++;
+     else moving++;
+    }
+    if(moving||held)affected.push({boundary,moving,held});
+   };
+   if(index>0&&clip.transition==='fade')addFade(index,'in',0);
+   if(clips[index+1]?.transition==='fade')addFade(index+1,'out',frames-fadeFrames-1);
   }
+  plan.push({sourceFrame:sourceFrame+inset,usedFrames,frames,stretch,fades,affected,issue,
+   timeline:{
+   unitId:unit.id,text:unit.text,
+   source:{start:Math.min(clip.end,clip.start+inset/fps),end:Math.min(clip.end,clip.start+(inset+usedFrames)/fps)},
+   narration:{start:voice.start,end:voice.end},output:{start:outputFrame/fps,end:targetEnd/fps},
+   speed:1/stretch,holdSeconds,transition:index?clip.transition??'cut':null,...(original?{audio:'original' as const}:{})
+  }});
+  sourceFrame+=decodedFrames;
+  outputFrame=targetEnd;
+ }
+ return plan;
+}
+
+function blockFilter(block:FramePlan){
+ const {usedFrames,stretch,timeline,fades}=block;
+ return `trim=end_frame=${usedFrames},setpts=${stretch}*(PTS-STARTPTS),fps=${fps}:eof_action=pass,tpad=stop_mode=clone:stop_duration=${timeline.holdSeconds+0.1}${fades.length?','+fades.join(','):''}`;
+}
+
+export async function renderTransitionSample(ffmpeg:string,video:string,out:string,previous:FramePlan,next:FramePlan,signal:AbortSignal){
+ const inputs=[previous,next].flatMap(block=>['-ss',String(block.sourceFrame/fps),'-t',String(block.usedFrames/fps),'-i',video]);
+ const before=Math.max(0,previous.frames-fps),after=Math.min(next.frames,fps);
+ const filters=`[0:v]${blockFilter(previous)},trim=start_frame=${before}:end_frame=${previous.frames},setpts=PTS-STARTPTS[a];`+
+  `[1:v]${blockFilter(next)},trim=end_frame=${after},setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]`;
+ await command(ffmpeg,['-v','error','-nostdin','-y',...inputs,'-filter_complex',filters,'-map','[v]','-an',
+  '-c:v','libx264','-preset','veryfast','-threads','2','-movflags','+faststart',out],signal);
+}
+
+export async function assembleNarratedCuts(input: MountInputs & {
+ settings:{ffmpegPath:string;ffprobePath:string};video:string;audio:string;movie:string;out:string;folder:string;signal:AbortSignal;
+ onProgress:(index:number,total:number)=>Promise<void>;
+}):Promise<MountedBlock[]> {
+ const {settings,video,audio,out,folder,signal,expectedFrames,onProgress}=input;
+ const plan=planNarratedCuts(input);
+ const failed=plan.findIndex(block=>block.issue);
+ if(failed>=0)throw Error(`Bloque ${failed+1}: ${plan[failed].issue}`);
+ const silent=JSON.parse(await command(settings.ffprobePath,[
+  '-v','error','-show_entries','stream=codec_type,nb_frames','-of','json',video
+ ],signal));
+ if(silent.streams?.length!==1||silent.streams[0].codec_type!=='video'||
+    Number(silent.streams[0].nb_frames)!==expectedFrames.reduce((sum,frames)=>sum+frames,0)) {
+  throw Error('La exportación de cortes cambió. Vuelve a exportar los cortes sin audio antes de montar.');
+ }
+ const files:string[]=[];
+ const outputFrame=plan.reduce((sum,block)=>sum+block.frames,0);
+ const lastVoiceEnd=plan.at(-1)!.timeline.narration.end;
+ let outputBytes=0;
+ await mkdir(folder,{recursive:true});
+ const disk=await statfs(folder);
+ const estimate=(await stat(video)).size + (await stat(audio)).size + 64*1024**2;
+ if (disk.bavail*disk.bsize<estimate) throw Error('Libera espacio para montar el video. Se conservan los cortes y la narración.');
+
+ for (const [index,block] of plan.entries()) {
+  signal.throwIfAborted();
+  const {sourceFrame,usedFrames,frames}=block;
   const name=`block-${index+1}.mp4`,part=path.join(folder,name),temporary=part+'.tmp.mp4';
-  await onProgress(index,units.length);
+  await onProgress(index,plan.length);
   let reusable=false;
   try{reusable=(await readFile(part+'.sha256','utf8'))===await hashRenderFile(part);}
   catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
   if (!reusable) {
    try {
     await command(settings.ffmpegPath,[
-     '-v','error','-nostdin','-y','-ss',String((sourceFrame+inset)/fps),'-t',String(usedFrames/fps),'-i',video,
-     '-map','0:v:0','-an','-vf',`trim=end_frame=${usedFrames},setpts=${stretch}*(PTS-STARTPTS),fps=${fps}:eof_action=pass,tpad=stop_mode=clone:stop_duration=${holdSeconds+0.1}${fades.length?','+fades.join(','):''}`,
+     '-v','error','-nostdin','-y','-ss',String(sourceFrame/fps),'-t',String(usedFrames/fps),'-i',video,
+     '-map','0:v:0','-an','-vf',blockFilter(block),
      '-frames:v',String(frames),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p',
      '-threads','2','-video_track_timescale','90000',temporary
     ],signal);
@@ -105,14 +178,7 @@ export async function assembleNarratedCuts(input: {
   }
   files.push(name);
   outputBytes+=(await stat(part)).size;
-  timeline.push({
-   unitId:unit.id,text:unit.text,
-   source:{start:Math.min(clip.end,clip.start+inset/fps),end:Math.min(clip.end,clip.start+(inset+usedFrames)/fps)},
-   narration:{start:voice.start,end:voice.end},output:{start:outputFrame/fps,end:targetEnd/fps},
-   speed:1/stretch,holdSeconds,transition:index?clip.transition??'cut':null,...(original?{audio:'original' as const}:{})
-  });
-  sourceFrame+=decodedFrames;
-  outputFrame=targetEnd;
+
  }
 
  const free=await statfs(folder);
@@ -132,7 +198,7 @@ export async function assembleNarratedCuts(input: {
     streams[1].codec_type!=='audio' || !(Math.abs(Number(streams[1].duration)-lastVoiceEnd)<.05)) {
   throw Error('El montaje final no conserva todas las imágenes y la narración.');
  }
- return timeline;
+ return plan.map(block=>block.timeline);
 }
 
 /** The separate narration WAV keeps its pauses. Only the final render fills the

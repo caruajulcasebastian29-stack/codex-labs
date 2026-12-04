@@ -8,17 +8,20 @@ import type {Engine} from './engine';
 import type {Analysis} from './analysis';
 import {fingerprint} from './story';
 import {command} from './voices';
-import {hashRenderFile,sourceSignature} from './render-cache';
+import {hashRenderFile,sourceContentHash,sourceSignature} from './render-cache';
 import type {EditingChapter,EditingScript} from '../../shared/src/script-editing';
+import { referenceIsCurrent, type DialogueReference } from './timed-source';
 import {selectCuts,cutDialogues,type Cut} from './cut-selection';
 export const CutOptions=z.object({minutes:z.number().int().min(1).max(60),start:z.number().finite().nonnegative(),end:z.number().finite().positive()}).strict();
 export const CutEdit=z.object({revision:z.string().uuid(),clips:z.array(z.object({id:z.string().regex(/^cut-\d+$/),start:z.number().finite().nonnegative(),end:z.number().finite().positive()}).strict()).min(1).max(100),narration:z.string().max(100000)}).strict();
 export const CutRevision=z.object({revision:z.string().uuid()}).strict();
-type Plan={revision:string;source:string;clips:Cut[];narration:string;reviewed:boolean;mode?:'script';dialogueTiming?:boolean;scriptRevision?:string;chapter?:EditingChapter};
+type TimedOrigin={media:string;references:DialogueReference[]};
+type ScriptMatch=Pick<Cut,'start'|'end'|'reason'|'transition'|'sourceAudio'|'required'>&{unitId:string;verification:'model'|'dialogue'|'time';reference?:DialogueReference};
+type Plan={timedOrigin?:TimedOrigin;revision:string;source:string;clips:Cut[];narration:string;reviewed:boolean;mode?:'script';dialogueTiming?:boolean;scriptRevision?:string;chapter?:EditingChapter};
 type Job={status:string;progress:number;message:string};
 type Result={revision:string;runId:string;duration:number};
 const fps=30;
-export function frameCounts(clips:Cut[]){
+export function frameCounts(clips:Pick<Cut,'start'|'end'>[]){
  let ideal=0,previous=0;
  return clips.map(clip=>{
   ideal+=(clip.end-clip.start)*fps;
@@ -38,11 +41,45 @@ export class Cuts{
  private async write(id:string,name:string,value:unknown){const dest=this.file(id,name),tmp=dest+'.'+randomUUID()+'.tmp';try{await writeFile(tmp,JSON.stringify(value));await replaceFile(tmp,dest);}finally{await rm(tmp,{force:true});}}
  private async archive(id:string){const old=await this.read<Plan>(id,'cuts-plan.json');if(old){const dir=this.file(id,'cuts-history');await mkdir(dir,{recursive:true});await writeFile(path.join(dir,old.revision+'.json'),JSON.stringify(old));}}
  private async source(id:string){const p=await this.projects.get(id),a=await this.analysis.state(id);if(!a.result||a.job.status==='running')throw new ProjectError('Prepara los planos y diálogos antes de elegir cortes.',409);return {project:p,analysis:a.result,key:fingerprint(a.result)+':'+await sourceSignature(await this.projects.media(id)),imageKey:createHash('sha256').update(JSON.stringify({media:await sourceSignature(await this.projects.media(id)),shots:a.result.shots})).digest('hex')};}
- async state(id:string):Promise<{plan:Plan|null;result:Result|null;stale:boolean;resultStale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const plan=await this.read<Plan>(id,'cuts-plan.json'),result=await this.read<Result>(id,'cuts-export.json');let stale=false;if(plan)try{{const source=await this.source(id);stale=plan.source!==(plan.mode==='script'&&!plan.dialogueTiming?source.imageKey:source.key)||plan.clips.some(clip=>clip.end>source.project.duration);}}catch{stale=true;}const saved=await this.read<Job>(id,'cuts-job.json');if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?.job??this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'La exportación se interrumpió. Puedes retomarla; los cortes completos se conservan.'};return {plan,result,stale,resultStale:stale||!!result&&result.revision!==plan?.revision,job};}
+ async state(id:string):Promise<{plan:Plan|null;result:Result|null;stale:boolean;resultStale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const plan=await this.read<Plan>(id,'cuts-plan.json'),result=await this.read<Result>(id,'cuts-export.json');let stale=false;if(plan)try{{const source=await this.source(id);stale=!(await this.isCurrent(id,plan,source));}}catch{stale=true;}const saved=await this.read<Job>(id,'cuts-job.json');if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?.job??this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'La exportación se interrumpió. Puedes retomarla; los cortes completos se conservan.'};return {plan,result,stale,resultStale:stale||!!result&&result.revision!==plan?.revision,job};}
  private async lock<T>(fn:()=>Promise<T>){if(this.isRunning())throw new ProjectError('Espera o cancela la exportación de cortes.',409);this.locked=true;try{return await fn();}finally{this.locked=false;}}
  async propose(id:string,options:z.infer<typeof CutOptions>){return this.lock(async()=>{const s=await this.source(id);if(options.end>s.project.duration||options.end<=options.start)throw new ProjectError('El final debe ser posterior al inicio y estar dentro de la película.');const plan:Plan={revision:randomUUID(),source:s.key,clips:selectCuts(s.analysis,s.project.duration,options.minutes*60,options.start,options.end),narration:'',reviewed:false};await this.archive(id);await this.write(id,'cuts-plan.json',plan);return this.state(id);});}
- async fromScript(id:string,script:EditingScript,matches:{unitId:string;start:number;end:number;reason:string;verification:'model'|'dialogue';transition?:'cut'|'fade';sourceAudio?:number}[],chapter?:EditingChapter){return this.lock(async()=>{const source=await this.source(id);if(matches.length!==script.units.length||new Set(matches.map(m=>m.unitId)).size!==matches.length)throw new ProjectError('Faltan escenas del guion.',409);const clips=script.units.map((unit,i)=>{const match=matches.find(m=>m.unitId===unit.id);if(!match||!['model','dialogue'].includes(match.verification)||match.start<0||match.end<=match.start||match.end>source.project.duration)throw new ProjectError('Una escena no tiene comprobación válida.');return {id:'cut-'+(i+1),start:match.start,end:match.end,reason:match.reason,...(match.transition?{transition:match.transition}:{}),...(match.sourceAudio!==undefined?{sourceAudio:match.sourceAudio}:{})};});const dialogueTiming=matches.some(match=>match.verification==='dialogue');const plan:Plan={revision:randomUUID(),source:dialogueTiming?source.key:source.imageKey,...(dialogueTiming?{dialogueTiming:true}:{}),clips,narration:script.units.map(u=>u.text).join('\n\n'),reviewed:true,mode:'script',scriptRevision:script.revision,...(chapter?{chapter}:{})};await this.archive(id);await this.write(id,'cuts-plan.json',plan);return this.state(id);});}
- private async current(id:string,revision:string){const s=await this.source(id),plan=await this.read<Plan>(id,'cuts-plan.json');if(!plan||plan.revision!==revision||plan.source!==(plan.mode==='script'&&!plan.dialogueTiming?s.imageKey:s.key)||plan.clips.some(clip=>clip.end>s.project.duration))throw new ProjectError('Cambió la selección o los diálogos. Actualiza la vista.',409);return {s,plan};}
+ async fromScript(id:string,script:EditingScript,matches:ScriptMatch[],chapter?:EditingChapter,timedMedia?:string){
+  return this.lock(async()=>{
+   const source=await this.source(id);
+   if(matches.length!==script.units.length||new Set(matches.map(m=>m.unitId)).size!==matches.length)throw new ProjectError('Faltan escenas del guion.',409);
+   const byUnit=new Map(matches.map(match=>[match.unitId,match]));
+   const clips=script.units.map((unit,i)=>{
+    const match=byUnit.get(unit.id);
+    if(!match||!['model','dialogue','time'].includes(match.verification)||match.verification==='time'&&!timedMedia||
+       match.start<0||match.end<=match.start||match.end>source.project.duration)throw new ProjectError('Una escena no tiene comprobación válida.');
+    const {start,end,reason,transition,sourceAudio,required}=match;
+    return {id:'cut-'+(i+1),start,end,reason,transition,sourceAudio,required};
+   });
+   const dialogueTiming=matches.some(match=>match.verification==='dialogue');
+   const timedOrigin=timedMedia?{media:timedMedia,references:matches.flatMap(match=>match.reference?[match.reference]:[])}:undefined;
+   const plan:Plan={revision:randomUUID(),source:timedMedia??(dialogueTiming?source.key:source.imageKey),
+    ...(dialogueTiming?{dialogueTiming:true}:{}),timedOrigin,clips,narration:script.units.map(u=>u.text).join('\n\n'),
+    reviewed:true,mode:'script',scriptRevision:script.revision,...(chapter?{chapter}:{})};
+   if(!await this.isCurrent(id,plan,source))throw new ProjectError('Cambió la película o un diálogo del corte. Vuelve a revisarlo.',409);
+   await this.archive(id);
+   await this.write(id,'cuts-plan.json',plan);
+   return this.state(id);
+  });
+ }
+ private async isCurrent(id:string,plan:Plan,source:Awaited<ReturnType<Cuts['source']>>){
+  if(plan.clips.some(clip=>clip.end>source.project.duration))return false;
+  if(plan.timedOrigin){
+   return plan.timedOrigin.media===await sourceContentHash(await this.projects.media(id))&&
+    plan.timedOrigin.references.every(reference=>referenceIsCurrent(source.analysis.transcript,reference));
+  }
+  return plan.source===(plan.mode==='script'&&!plan.dialogueTiming?source.imageKey:source.key);
+ }
+ private async current(id:string,revision:string){
+  const s=await this.source(id),plan=await this.read<Plan>(id,'cuts-plan.json');
+  if(!plan||plan.revision!==revision||!await this.isCurrent(id,plan,s))throw new ProjectError('Cambió la selección o los diálogos. Actualiza la vista.',409);
+  return {s,plan};
+ }
  async edit(id:string,input:z.infer<typeof CutEdit>){return this.lock(async()=>{const {s,plan}=await this.current(id,input.revision);if(plan.mode==='script')throw new ProjectError('Modifica la búsqueda del guion y vuelve a comprobar la imagen antes de cambiar estos cortes.',409);await this.archive(id);const ids=new Set(plan.clips.map(c=>c.id));if(new Set(input.clips.map(c=>c.id)).size!==input.clips.length||input.clips.some((c,i)=>!ids.has(c.id)||c.end-c.start<1/30||c.end>s.project.duration||(i>0&&c.start<input.clips[i-1].end)))throw new ProjectError('Los cortes deben estar ordenados, sin repetirse ni superponerse y dentro de la película.');plan.clips=input.clips.map(c=>({...c,end:c.start+Math.floor((c.end-c.start)*30+1e-7)/30,reason:plan.clips.find(old=>old.id===c.id)!.reason}));plan.narration=input.narration;plan.reviewed=false;plan.revision=randomUUID();await this.write(id,'cuts-plan.json',plan);return this.state(id);});}
  async review(id:string,revision:string){return this.lock(async()=>{const {plan}=await this.current(id,revision);plan.reviewed=true;await this.write(id,'cuts-plan.json',plan);return this.state(id);});}
  async text(id:string){const {plan}=await this.state(id);if(!plan)throw new ProjectError('Primero prepara una selección.',409);const {s}=await this.current(id,plan.revision),lines=cutDialogues(plan.clips,s.analysis.transcript,frameCounts(plan.clips).map(frames=>frames/fps));return {schemaVersion:1,projectId:id,clipTimes:'original-movie-seconds',dialogueTimes:'exported-summary-seconds',clips:plan.clips,dialogues:lines,narration:plan.narration,prompt:'Escribe un guion narrado en español, por corte, siguiendo únicamente estos diálogos y tiempos. No inventes acciones, nombres ni hechos que el material no demuestra. Marca lo que necesite revisar en la película. Incluye un gancho basado en el material y conserva la continuidad. Devuelve el guion separado de los diálogos originales.\n\n'+plan.clips.map(c=>`[${c.id} | película ${c.start.toFixed(2)}–${c.end.toFixed(2)} s]\n`+lines.filter(l=>l.cutId===c.id).map(l=>(l.partial?'[Diálogo cortado: revisar] ':'')+l.text).join('\n')).join('\n\n')};}

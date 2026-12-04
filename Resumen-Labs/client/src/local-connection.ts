@@ -21,10 +21,10 @@ export function localErrorMessage(error:unknown):string{
 export function isLocalConnectionError(error:unknown):error is LocalConnectionError{return error instanceof LocalConnectionError;}
 
 /** GET retries belong to callers. This function sends every POST exactly once. */
-export async function requestLocalJson<T>(url:string,signal:AbortSignal,body?:unknown,method?:'POST'|'PATCH'):Promise<T>{
+export async function requestLocalJson<T>(url:string,signal:AbortSignal,body?:unknown,method?:'POST'|'PATCH'|'DELETE'):Promise<T>{
  try{
   signal.throwIfAborted();
-  const response=await fetch(url,{method:body===undefined?'GET':method??'POST',headers:body===undefined?undefined:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal});
+  const response=await fetch(url,{method:method??(body===undefined?'GET':'POST'),headers:body===undefined?undefined:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal});
   let data:any;
   try{data=await response.json();}catch(error){if(signal.aborted)throw error;throw new LocalConnectionError('response');}
   if(data===null||typeof data!=='object')throw new LocalConnectionError('response');

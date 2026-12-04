@@ -52,6 +52,8 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  let updatesStarting=false;
  let stageStarting=false;
  let mutationsInFlight=0;
+ let projectDeletion=false;
+ let projectReadsInFlight=0;
  const app=express();app.locals.initializeRuntime=async()=>{await updates.initialize();await components.initializeRuntime();};app.locals.stopAnalysis=()=>{updates.shutdown();components.shutdown();processing.shutdown();analysis.shutdown();story.shutdown();scripts.shutdown();voices.shutdown();montage.shutdown();synchronization.shutdown();duoStage.shutdown();vision.shutdown();highlights.shutdown();cuts.shutdown();editing.shutdown();};app.disable('x-powered-by');app.use(localWebEmbedding);app.use(express.json({limit:'2mb'}));
  app.use('/api',(req,res,next)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
@@ -65,6 +67,9 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  // original evidence is being assembled; ordinary reads and cancellation remain available.
  app.use('/api',async(req,res,next)=>{
   const mutation=!['GET','HEAD','OPTIONS'].includes(req.method);
+  const projectWriteRead=/^\/projects\/[^/]+\/(?:script-editing\/(?:frame\/|transition-sample$)|synchronization\/phrases\/[^/]+\/candidates$|montage\/clips\/[^/]+\/candidates$)/.test(req.path);
+  const tracked=mutation||projectWriteRead;
+  if(tracked&&projectDeletion){res.status(409).json({error:'Espera a que termine la eliminación del proyecto.'});return;}
   const cancellation=/^\/projects\/[^/]+\/(?:script-editing\/cancel|cuts\/cancel|processing\/cancel|voice\/preview\/cancel|duo-stage\/cancel|synchronization\/cancel)$/.test(req.path)||req.path==='/components/cancel'||req.path==='/updates/cancel'||req.path==='/system/shutdown';
   // A restarted engine can see "applying" until its worker's final write.
   // Read that result before rejecting a new task on the next poll interval.
@@ -75,19 +80,26 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
   if(mutation&&(/^\/projects\/[^/]+\/(?:processing|duo-stage|synchronization)$/.test(req.path)||['/components/prepare','/components/studio'].includes(req.path)||req.path==='/voices/prepare'||['/updates/check','/updates/prepare','/updates/apply','/updates/import'].includes(req.path))&&mutationsInFlight){
    res.status(409).json({error:'Espera a que termine la operación anterior antes de confirmar el procesamiento por bloques.'});return;
   }
-  if(mutation){
-   mutationsInFlight++;
+  if(tracked){
+   if(mutation)mutationsInFlight++;
+   else projectReadsInFlight++;
    let released=false;
-   const release=()=>{if(!released){released=true;mutationsInFlight--;}};
+   const release=()=>{
+    if(released)return;
+    released=true;
+    if(mutation)mutationsInFlight--;
+    else projectReadsInFlight--;
+   };
    res.once('finish',release);res.once('close',release);
   }
   next();
  });
- const assertNoIndividualJobs=async()=>{
+ const assertNoIndividualJobs=async(projectId?:string)=>{
   if(editing.isRunning())throw new ProjectError('Espera o cancela la tarea del guion.',409);
   if(cuts.isRunning())throw new ProjectError('Espera o cancela la exportación de cortes.',409);
   if(synchronization.isRunning())throw new ProjectError('Espera o cancela el estudio de sincronización en curso.',409);
-  for(const p of (await projects.list()).projects){
+  const candidates=projectId?[{id:projectId}]:(await projects.list()).projects;
+  for(const p of candidates){
    const states=await Promise.all([analysis.state(p.id),story.state(p.id),scripts.state(p.id),voices.state(p.id),vision.state(p.id),montage.state(p.id),duoStage.state(p.id),highlights.state(p.id)]);
    if(states.some(s=>s.job.status==='running'))throw new ProjectError('Espera o cancela las tareas individuales en curso antes de preparar componentes o procesar la película por bloques.',409);
   }
@@ -158,6 +170,15 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.get('/api/projects',async(_req,res,next)=>{try{res.json(await projects.list());}catch(e){next(e);}});
  app.post('/api/projects/import',async(req,res,next)=>{try{res.status(201).json(await projects.import(req));}catch(e){next(e);}});
  app.get('/api/projects/:id',async(req,res,next)=>{try{res.json(await projects.get(req.params.id));}catch(e){next(e);}});
+ app.delete('/api/projects/:id',async(req,res,next)=>{
+  if(mutationsInFlight!==1||projectReadsInFlight||projectDeletion){next(new ProjectError('Espera a que termine la operación en curso antes de eliminar el proyecto.',409));return;}
+  projectDeletion=true;
+  try{
+   await assertNoIndividualJobs(req.params.id);
+   res.json(await projects.remove(req.params.id));
+  }catch(error){next(error);}
+  finally{projectDeletion=false;}
+ });
  app.get('/api/projects/:id/media',async(req,res,next)=>{try{res.sendFile(await projects.media(req.params.id),e=>{if(e)next(e);});}catch(e){next(e);}});
  app.get('/api/projects/:id/processing',async(req,res,next)=>{try{res.json(await processing.state(req.params.id));}catch(e){next(e);}});
  app.post('/api/projects/:id/processing',async(req,res,next)=>{try{

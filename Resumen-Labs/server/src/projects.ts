@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, writeFile, rename, rm, readdir, statfs } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename, rm, readdir, statfs, lstat, rmdir } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
@@ -81,6 +81,34 @@ export class Projects {
    const timestamp=new Date().toISOString();const project:MediaProject={id,name:originalName.replace(/\.[^.]+$/,'')||'Película',originalName,sourceMediaId:filename,duration,videoStreamIndex,resolution:{width:video.width,height:video.height},fps,currentStage:2,createdAt:timestamp,updatedAt:timestamp,schemaVersion:1,sizeBytes:received,videoCodec:video.codec_name||'desconocido',container:meta.format?.format_name||'desconocido',audioTracks:streams.filter((s:any)=>s.codec_type==='audio').map((s:any)=>({index:s.index,codec:s.codec_name||'desconocido',channels:s.channels||0,language:!s.tags?.language||s.tags.language==='und'?'Sin indicar':s.tags.language}))};
    await writeFile(path.join(temp,'project.json'),JSON.stringify(project,null,2),{flag:'wx',mode:0o600});await rename(temp,this.folder(id));temp='';return project;
   }finally{if(temp)await rm(temp,{recursive:true,force:true});this.importing=false;}
+ }
+ async remove(id:string){
+  const folder=this.folder(id);
+  const directory=await lstat(folder).catch(error=>{
+   if(error.code==='ENOENT')throw new ProjectError('El proyecto ya no está en la lista.',404);
+   throw error;
+  });
+  if(!directory.isDirectory()||directory.isSymbolicLink())throw new ProjectError('No se pudo comprobar la carpeta del proyecto.',409);
+  await this.get(id);
+  try{
+   // Keep the record visible and retryable until the project files are gone.
+   const entries=await readdir(folder);
+   for(const name of entries){
+    if(name==='project.json')continue;
+    await rm(path.join(folder,name),{recursive:true,force:true,maxRetries:3,retryDelay:150});
+   }
+   const metadata=path.join(folder,'project.json');
+   const record=await readFile(metadata);
+   await rm(metadata);
+   try{await rmdir(folder);}catch(error){
+    await writeFile(metadata,record,{flag:'wx',mode:0o600});
+    throw error;
+   }
+   this.legacyVideo.delete(id);
+   return {deleted:true};
+  }catch{
+   throw new ProjectError('No se pudo completar la eliminación. Cierra los archivos abiertos de este proyecto y vuelve a pulsar «Eliminar proyecto».',409);
+  }
  }
  async media(id:string){const p=await this.get(id);if(!p.sourceMediaId||!/^source\.[a-z0-9]+$/.test(p.sourceMediaId))throw new ProjectError('Archivo del proyecto inválido.',404);return path.join(this.folder(id),p.sourceMediaId);}
 }

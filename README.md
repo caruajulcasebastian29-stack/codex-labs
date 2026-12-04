@@ -2,12 +2,14 @@
 
 Aplicación local para montar escenas a partir de los diálogos de una película y preparar una versión narrada.
 
-## Recorrido de la versión 0.11.5
+## Recorrido de la versión 0.11.6
 
-1. Importa la película y transcribe los diálogos o carga un SRT de la misma versión.
-2. Descarga el JSON con los tiempos originales y añade personajes sin alterar los IDs, tiempos ni palabras.
-3. Importa la narración con referencias a los diálogos, revisa los intervalos y exporta los cortes.
-4. Genera la narración con Piper y descarga el montaje, el WAV y el mapa de tiempos. Los bloques marcados con audio original conservan el sonido de la película en el montaje final.
+1. Inserta una película o abre un proyecto guardado.
+2. Extrae y copia los diálogos con sus tiempos y envíalos a la IA.
+3. Pega los diálogos con personajes, conservando IDs, tiempos y palabras.
+4. Copia los diálogos ya ordenados para pedir la narración y pega los bloques que cite la IA.
+5. Revisa los intervalos y exporta los cortes.
+6. Genera la narración con Piper y descarga el montaje, el WAV y el mapa de tiempos. Los bloques marcados conservan el audio original en el montaje final.
 
 La opción «Guion libre con búsqueda visual» sigue disponible para guiones sin referencias de diálogo.
 

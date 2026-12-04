@@ -239,7 +239,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.post('/api/projects/:id/montage/render',async(req,res,next)=>{try{const p=MontageRevision.safeParse(req.body);if(!p.success)throw new ProjectError('Versión inválida.');res.status(202).json(await montage.start(req.params.id,p.data.revision));}catch(e){next(e);}});
  app.post('/api/projects/:id/montage/cancel',async(req,res,next)=>{try{res.json(await montage.cancel(req.params.id));}catch(e){next(e);}});
  app.get('/api/projects/:id/montage/video/:runId',async(req,res,next)=>{try{res.sendFile(await montage.media(req.params.id,req.params.runId),e=>{if(e)next(e);});}catch(e){next(e);}});
- app.get('/api/script-editing/capabilities',async(_req,res,next)=>{try{res.json(await editing.capabilities());}catch(e){next(e);}});
+ app.get('/api/script-editing/capabilities',async(req,res,next)=>{try{res.json(await editing.capabilities(req.query.dialogue!=='1'));}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing',async(req,res,next)=>{try{res.json(await editing.state(req.params.id));}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{res.json(await editing.dialogueExchange(req.params.id));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{

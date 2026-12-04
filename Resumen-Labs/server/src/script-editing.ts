@@ -33,18 +33,39 @@ export class ScriptEditing{
  private async read<T>(id:string,name:string):Promise<T|null>{try{return JSON.parse(await readFile(this.file(id,name),'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}}
  private async write(id:string,name:string,value:unknown){const file=this.file(id,name),temp=file+'.'+randomUUID()+'.tmp';try{await writeFile(temp,JSON.stringify(value));await replaceFile(temp,file);}finally{await rm(temp,{force:true});}}
  private async source(id:string){const p=await this.projects.get(id),a=await this.analysis.state(id);if(!a.result||a.job.status==='running')throw new ProjectError('Prepara los planos de la película. No es necesario transcribir para usar tu guion.',409);const shots=a.result.shots.filter(shot=>shot.start<p.duration).map(shot=>({...shot,end:Math.min(shot.end,p.duration)}));return {project:p,analysis:{...a.result,shots},key:digest({media:await sourceSignature(await this.projects.media(id)),shots,recipe:RETRIEVAL_RECIPE,models:RETRIEVAL_ARTIFACTS.map(a=>a.sha256)})};}
- async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;dialogueRevision:string|null;stale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const [script,result,narration,combined,saved]=await Promise.all([this.read<EditingScript>(id,'editing-script.json'),this.read<SearchResult>(id,'editing-matches.json'),this.read<Narration>(id,'editing-narration.json'),this.read<Combined>(id,'editing-combined.json'),this.read<Job>(id,'editing-job.json')]);let stale=false;if(result)try{const source=await this.source(id);stale=result.source!==source.key||result.scriptRevision!==script?.revision||!await this.policyCurrent(id,result,source);}catch{stale=true;}const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?activeAtRead.job:this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');return {script,result,dialogueRevision:labels?.revision??null,narration:currentNarration,combined:combinedReady?combined:null,stale,job};}
+ async state(id:string):Promise<{script:EditingScript|null;result:SearchResult|null;narration:Narration|null;combined:Combined|null;dialogueRevision:string|null;stale:boolean;job:Job}>{
+  await this.projects.get(id);
+  const activeAtRead=this.active?.id===id?this.active:null;
+  const [script,result,narration,combined,saved,labels]=await Promise.all([
+   this.read<EditingScript>(id,'editing-script.json'),this.read<SearchResult>(id,'editing-matches.json'),
+   this.read<Narration>(id,'editing-narration.json'),this.read<Combined>(id,'editing-combined.json'),
+   this.read<Job>(id,'editing-job.json'),this.read<DialogueLabels>(id,'editing-dialogues.json')
+  ]);
+  let stale=false,dialogueRevision:string|null=null;
+  if(result||labels){
+   try{
+    const source=await this.source(id);
+    if(labels&&labels.sourceRevision===this.dialogueRows(source).revision)dialogueRevision=labels.revision;
+    const policyCurrent=result?.policy===DIALOGUE_POLICY
+     ?!!dialogueRevision&&result.dialogueRevision===dialogueRevision
+     :result?.policy===EVIDENCE_POLICY;
+    stale=!!result&&(result.source!==source.key||result.scriptRevision!==script?.revision||!policyCurrent);
+   }catch{stale=!!result;}
+  }
+  const cutState=(combined||result?.reviewed)?await this.cuts.state(id):null;
+  if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);
+  let job=activeAtRead?.job??this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};
+  if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'Se interrumpió la tarea. Retoma para reutilizar el índice y las coincidencias completas.'};
+  const currentNarration=narration?.scriptRevision===script?.revision&&JSON.stringify(narration?.chapter??null)===JSON.stringify(result?.reviewedChapter??null)?narration:null;
+  const combinedReady=!!combined&&!stale&&result?.reviewed&&combined.scriptRevision===script?.revision&&combined.voiceRevision===currentNarration?.revision&&combined.cutRevision===cutState?.plan?.revision&&!cutState?.resultStale;
+  return {script,result,dialogueRevision,narration:currentNarration,combined:combinedReady?combined:null,stale,job};
+ }
  private async lock<T>(work:()=>Promise<T>){if(this.isRunning()||this.cuts.isRunning())throw new ProjectError('Espera o cancela la tarea en curso.',409);this.locked=true;try{return await work();}finally{this.locked=false;}}
  private async saveScript(id:string,input:z.infer<typeof EditingScriptInput>){await this.projects.get(id);const old=await this.read<EditingScript>(id,'editing-script.json');if(old){await mkdir(this.file(id,'editing-script-history'),{recursive:true});await writeFile(this.file(id,'editing-script-history/'+old.revision+'.json'),JSON.stringify(old));}const script={...input,revision:randomUUID(),createdAt:new Date().toISOString()};await this.write(id,'editing-script.json',script);return script;}
  async save(id:string,input:z.infer<typeof EditingScriptInput>){return this.lock(async()=>{await this.saveScript(id,input);return this.state(id);});}
  private dialogueRows(source:Awaited<ReturnType<ScriptEditing['source']>>){
   const dialogues=source.analysis.transcript.map(({id,start,end,text})=>({id,start,end,text}));
   return {dialogues,revision:digest({source:source.key,dialogues})};
- }
- private async policyCurrent(id:string,result:SearchResult,source:Awaited<ReturnType<ScriptEditing['source']>>){
-  if(result.policy!==DIALOGUE_POLICY)return result.policy===EVIDENCE_POLICY;
-  const labels=await this.read<DialogueLabels>(id,'editing-dialogues.json');
-  return !!labels&&labels.revision===result.dialogueRevision&&labels.sourceRevision===this.dialogueRows(source).revision;
  }
  async dialogueExchange(id:string){
   const source=await this.source(id),{revision,dialogues}=this.dialogueRows(source);
@@ -110,7 +131,7 @@ export class ScriptEditing{
    return this.state(id);
   });
  }
- async capabilities(){return {models:await this.visual.models(),voices:(await this.voice.list()).map(({modelPath,...voice})=>voice)};}
+ async capabilities(includeVisual=true){return {models:includeVisual?await this.visual.models():[],voices:(await this.voice.list()).map(({modelPath,...voice})=>voice)};}
  async cancel(id:string){if(this.active?.id===id)this.active.controller.abort();return {cancelled:true};}
  private async current(id:string,revision:string,key?:string){const script=await this.read<EditingScript>(id,'editing-script.json');if(script?.revision!==revision||key&&(await this.source(id)).key!==key)throw Error('Cambió el guion o la película. Los resultados anteriores se conservan.');return script;}
  private async begin(id:string,message:string){const active={id,controller:new AbortController(),job:{status:'running',progress:0,message,startedAt:new Date().toISOString(),operationStartedAt:new Date().toISOString()} as Job};await this.write(id,'editing-job.json',active.job);this.active=active;this.terminalFallback.delete(id);return active;}

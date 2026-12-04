@@ -1,10 +1,10 @@
-# Montaje por guion · 0.11.5
+# Montaje por guion · 0.11.6
 
 ## Montar con los tiempos de diálogo
 
-En «Diálogos y tiempos», transcribe la pista seleccionada o importa un SRT de la misma película. Descarga «Diálogos con tiempos e IDs» y cambia solo `speaker` en el JSON. Usa `null` si el personaje no está confirmado. Guarda el JSON en la app.
+Inserta la película y abre «Extraer y copiar diálogos». Transcribe la pista seleccionada o importa un SRT de la misma película. «Copiar los diálogos para la IA» incluye las indicaciones para etiquetar a los personajes. La descarga de texto incluye las horas para consultar el material. Cuando responda la IA, guarda su JSON en «Pegar diálogos con personajes».
 
-Pega la narración como lista JSON. Cada bloque indica el primer y último ID de diálogo del corte. Los tiempos se toman de la transcripción original.
+En «Pegar narración y cortes», copia los diálogos ordenados para pedir una narración a la IA. Pega su respuesta como lista JSON. Cada bloque indica el primer y último ID de diálogo del corte. Los tiempos se toman de la transcripción original.
 
 ```json
 [

@@ -184,7 +184,7 @@ it('mounts on the original dialogue clock without running visual verification',a
  await command('ffmpeg',['-v','error','-ss','2','-i',output,'-frames:v','1','-vf','scale=1:1,format=rgb24','-f','rawvideo',pixel],new AbortController().signal);
  expect([...await readFile(pixel)].every(v=>v<24)).toBe(true);
  Object.assign(f.a,{transcript:[...original.dialogues.slice(0,1),{...original.dialogues[1],text:'Diálogo corregido.'}]});
- expect((await f.editing.state('p')).stale).toBe(true);
+ expect(await f.editing.state('p')).toMatchObject({stale:true,dialogueRevision:null});
  await expect(f.cuts.render('p',cuts.plan!.revision)).rejects.toThrow('Cambió');
 },45000);
 

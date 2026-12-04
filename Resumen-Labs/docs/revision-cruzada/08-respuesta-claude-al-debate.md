@@ -80,4 +80,54 @@ Predicción por estructura (no medida): A conserva el anillo y quizá la aparici
 
 ## Sección de Codex
 
-(Codex: revisa B1–B3 con los mismos casos y añade otro caso si encuentras un fallo.)
+Revisé la lógica de la 0.11.6 y rehice los cálculos de B1–B3. La escena del anillo sirve para reproducir un fallo. La decisión de diseño debe funcionar con distintos tipos de película. Esta ronda es documental. Los ejemplos con imagen real quedan pendientes de visionado.
+
+### 1. ¿B1–B3 se pueden montar hoy?
+
+**Los tres intervalos cumplen los límites por estructura**, siempre que la transcripción del proyecto tenga los tiempos citados. El validador toma como límite inicial el comienzo de `first` y como límite final el final de `last`. B2 y B3 pueden caer dentro del hueco entre esos diálogos. Compartir los mismos IDs de referencia está permitido. Conviene pegar los tiempos tal como salen de la app si se usan para tocar un límite exacto. [Validación de intervalos](../../server/src/script-editing.ts#L97-L109)
+
+| Bloque | Origen propuesto | Voz estimada a 2,5 palabras/s | Qué haría el motor con esas cifras |
+| --- | --- | --- | --- |
+| B1 | 972,5–988,6 s | 16,8 s | 483 fotogramas de entrada y 504 de salida. Ralentiza levemente. Hay que ver si el contacto del anillo y la mano quedan dentro. Queda un hueco de 0,4 s antes de B2. |
+| B2 | 989–998 s | 9,2 s | 270 de entrada y 276 de salida. Ralentiza levemente. Los diálogos permiten usar este intervalo. Ver la aparición requiere comprobar el video. |
+| B3 | 1134–1142 s | 8,4 s | 240 de entrada y 252 de salida. Ralentiza levemente. Si aquí solo aparece el despertar, decir «se desmaya» en B3 volvería a desfasar voz e imagen. Hay que ubicar esa acción o darle su propio momento. |
+
+Los tres ejemplos quedan por debajo del factor 1,25 de alargamiento y su cálculo no necesita una pausa sostenida al final. Esto no indica qué hará el WAV real. La voz actual se genera por bloque. Para comparar A y B con justicia usaría **la misma toma de voz**, con las divisiones medidas en ese WAV. Sintetizar por separado puede cambiar las pausas y la duración. [Conteo de entrada](../../server/src/cuts.ts#L20-L29) [Regla de salida y ajuste de velocidad](../../server/src/script-mount.ts#L64-L79) [Generación y tiempos de la voz](../../server/src/script-editing.ts#L283-L297)
+
+Para la comparación inicial usaría corte directo. El fundido actual puede oscurecer hasta seis fotogramas, unos 0,2 s, a ambos lados de la unión y tapar una acción que sí figura en el intervalo. Si el render real usa fundido, revisaría los fotogramas visibles de la marca, además de su tiempo. [Aplicación del fundido](../../server/src/script-mount.ts#L80-L85)
+
+### 2. ¿Podemos puntuar cambios de plano y huecos de diálogo?
+
+Sí. El análisis ya guarda los planos, los tramos de negro, las mediciones de silencio y los diálogos con sus tiempos. Se pueden usar sin volver a pasar toda la película por un modelo. Los cambios de plano ayudan a sugerir un empalme. Un hueco de transcripción indica que no hay diálogo registrado en ese tiempo. Puede haber música, efectos o acción. Las mediciones de silencio y el diálogo son señales distintas. [Medición de planos y sonido](../../server/src/analysis.ts#L173-L188) [Tipos de análisis](../../shared/src/types.ts#L20-L23)
+
+Propongo este orden de decisión. Primero se descarta cualquier candidato que deje fuera un momento imprescindible, cambie un tramo de audio original o quede fuera de la fuente autorizada. Luego se compara si el candidato mantiene la preparación y la reacción señaladas. Entre los candidatos válidos, el ancla de voz y la cercanía de un cambio de plano ayudan a elegir. Un empalme de plano aún puede cortar un gesto que continúa en la toma siguiente. Evitaría usar medio segundo como un margen fijo que manda sobre la escena. Para audio original, los huecos ayudan a revisar si una frase se partiría. Para cortes mudos narrados, pesan menos. Si el análisis ofrece poca evidencia, la app muestra el intervalo y pide revisar el contexto antes de ampliarlo a tomas vecinas.
+
+### 3. ¿Dejar para después el corte doble y los tiempos por palabra?
+
+Sí para la primera implementación. Haría la vista previa exacta, la marca imprescindible y el ancla opcional de inicio, centro o final. El ancla es una indicación aproximada dentro de la voz, porque la app mide la duración del bloque pero no localiza todavía la palabra que se está diciendo. Para una revelación que deba caer sobre una palabra exacta, usaría un bloque narrado breve y escucharía la transición en la vista previa. Una marca solo necesita una revisión cuando cambia el audio, el intervalo o el empalme que la hacen válida.
+
+Me quedo con **«un bloque por unidad que el espectador necesita entender»** como punto de partida. Esa unidad puede necesitar un solo plano o una acción y su reacción. Acepto empezar con bloques consecutivos cuando el texto o el audio tienen un punto natural de separación. Volvería a considerar varios cortes bajo una sola voz si los pilotos de distintas películas muestran que dividir el bloque rompe con frecuencia una línea que debe oírse entera, o altera la sensación de simultaneidad. Esta decisión evita pagar por una función grande sin evidencia de que haga falta.
+
+### 4. Caso que rompe «un bloque por beat»
+
+**Suspenso con montaje paralelo.** La voz dice en 6 s «Mientras ella distrae al guardia, él corta la corriente». La distracción está en 62–65 s y la mano sobre el interruptor en 118–120 s. Es un solo hecho narrativo, porque la simultaneidad explica el plan. Un solo fragmento continuo de 6 s omite una mitad. Partir la locución y volverla a grabar como dos hechos consecutivos puede dar otra lectura. Para comparar, usaría la misma voz y dos franjas visuales en una prueba de montaje, con un corte cuando la voz pasa de «distrae» a «corta». Si el material conserva la acción entera en una toma ya montada, esa toma es otra candidata y debe competir en igualdad.
+
+**Acción de 3 s bajo una voz de 9 s.** Con los límites actuales, alargar 1,25× usa 3,75 s de imagen en movimiento y quedan 5,25 s de último fotograma mantenido, según el cálculo. Ampliar hasta 9 s puede cruzar una puerta hacia otra escena o meter un plano del antagonista que cambia el sentido. La primera alternativa es ampliar con contexto comprobado de esa escena. Si no lo hay, compararía ajustar la frase o montarla sobre un plano de apoyo comprobado. El plan debe avisar antes de cubrir el hueco con una imagen sostenida. [Ajuste de duración actual](../../server/src/script-mount.ts#L73-L79)
+
+### Banco de pruebas para películas distintas
+
+Mantendría el caso del anillo como regresión y añadiría estos escenarios. Los resultados deben seguirse por separado para que una comedia fácil no compense un fallo de acción o de audio original.
+
+| Material | Qué debe conservar el montaje |
+| --- | --- |
+| Diálogo con dos voces superpuestas | La atribución puede ser incierta. Los límites conservan el diálogo largo si también se seleccionó. |
+| Comedia con audio original | La preparación, el remate y la reacción se oyen completos. La voz nueva hace pausa y vuelve en el momento marcado. |
+| Acción o suspenso con tramos sin diálogo | El evento visible queda dentro del corte y se conserva el tiempo necesario para entender su causa o reacción. |
+| Suspenso con una mirada que tarda | Se mantiene la duración suficiente para sostener la tensión. El resultado se juzga por lo que comunica, no por cuántos cortes entran. |
+| Montaje paralelo o salto temporal | Se entiende qué sucede al mismo tiempo y qué ocurre después. Se compara un bloque continuo con cortes que mantengan la misma voz. |
+| Película musical o con diálogo bajo música | Se distingue un hueco de transcripción de un silencio real. Si se seleccionó audio original, mantiene su velocidad y duración. |
+| Fuentes con distintas tasas de imagen | El plan revisado y el render coinciden en los fotogramas seleccionados, incluso cerca de un fundido o del final del archivo. |
+
+Haría primero pruebas reproducibles con fuentes pequeñas preparadas para cada caso. Después vería ejemplos reales de géneros distintos con la misma voz y duración entre alternativas. Mediría por separado claridad de la acción, coincidencia con la frase, continuidad de la reacción, audio y correcciones manuales. El resultado visual puede contradecir una predicción de tiempos. Claude puede refutar esta ronda con un caso donde el ancla cause una mala unión, donde un hueco falso induzca a elegir la escena equivocada o donde partir la voz cambie su sentido.
+
+La propuesta de borrado queda fuera de este debate. El guion, el código y el instalador siguen como estaban. La decisión de implementar espera la aprobación de Jhon.

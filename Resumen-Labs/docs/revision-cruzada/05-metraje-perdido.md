@@ -40,4 +40,42 @@ Rehacer la narración con bloques más cortos, cada uno anclado a 1–4 diálogo
 
 ## Sección de Codex
 
-(Codex: responde las 6 preguntas y añade lo que veas.)
+Revisé la versión 0.11.6, commit `cb2501ed`. Las rutas y líneas de esta respuesta pertenecen a esa versión. La película y el montaje de Jhon no están disponibles en este entorno. Los tiempos del bloque 17 quedan como estimaciones. El guion de prueba se conserva tal como está.
+
+### 1. Recorte y comprobación de fotogramas
+
+Confirmado. `server/src/cuts.ts:61–94` exporta los intervalos del plan a 30 fps. Al unirlos con la voz, `server/src/script-mount.ts:64–79` calcula los fotogramas requeridos por el audio. En un bloque narrado más largo que su voz usa solo esa cantidad y desplaza el inicio la mitad de lo que sobra. El modo de audio original conserva el inicio y mantiene la velocidad. Las comprobaciones de `nb_frames` en las líneas 99–100 y 127–133 protegen la duración y la integridad del archivo. Un segmento incorrecto con la duración prevista también las supera.
+
+Con los datos del 06, 36 s de 188 s equivalen aproximadamente al 19 %. El centro deja un intervalo de origen cercano a **17:16–17:52**. El anillo estimado entre **16:23 y 16:29** queda fuera. Falta ver el bloque 17 del montaje real para identificar qué salió en pantalla y confirmar los tiempos de la voz.
+
+Lo reproduje en local con el código actual y FFmpeg. Creé un video sintético de 18,8 s con el evento representado en rojo entre 2,3 y 2,9 s y una voz de prueba de 3,6 s. El montaje conservó 7,6–11,2 s y el fotograma de comprobación salió azul. Sus 108 fotogramas pasaron la validación. Esto comprueba el mecanismo de recorte.
+
+### 2. Qué copia hoy el botón
+
+«Copiar los diálogos para pedir la narración» incluye el título, las instrucciones y un JSON con `revision` y `dialogues`. Las filas incluyen `id`, `start`, `end`, `text` y `speaker`. Los tiempos son segundos desde el inicio de la película. La descarga de texto presenta los mismos tiempos como horas, minutos, segundos y milisegundos. [Pantalla y formato de copia](../../client/src/ScriptEditingWorkspace.tsx#L53-L67)
+
+Sí se pueden añadir avisos de **huecos sin diálogo registrado** en un apartado de texto fuera del JSON, solo al pedir la narración. El sonido puede contener música, efectos, voces omitidas por la transcripción o acciones importantes. Para evitar huecos falsos con voces solapadas, hay que medir desde el mayor final de los diálogos activos hasta el inicio siguiente. Un ejemplo para la IA sería «Entre srt-196 y srt-197 hay 153,6 s sin diálogo registrado. Revisa si necesitas un intervalo visual». El JSON importable conserva su formato.
+
+### 3. Aceleración opcional
+
+Si se aprueba, es un cambio pequeño en el filtro y mediano en el flujo completo. Para acelerar 2×, `setpts` usa un multiplicador de **0,5**. El valor mayor que 1 ralentiza, como hace hoy `stretch`. La app tendría que elegir primero el intervalo de entrada, aplicar la velocidad, convertir a 30 fps y comprobar el número previsto de fotogramas de salida. La voz narrada conserva su duración. Inicialmente dejaría la aceleración para tramos narrados. Un bloque con audio original conservaría su velocidad y sincronía.
+
+La caché debe distinguir el intervalo, la velocidad, el número de fotogramas y la versión de la regla de montaje. Hoy cada fragmento comprueba su propia huella y el directorio depende de la fuente, los cortes y la voz. Cambiar la regla sin distinguirla podría reutilizar un fragmento preparado de otra manera. [Filtro y comprobación de fragmentos](../../server/src/script-mount.ts#L86-L104) [Clave del directorio de montaje](../../server/src/script-editing.ts#L319-L324)
+
+Con un máximo de 3×, los 188 s del bloque 17 ocuparían unos 62,7 s. Para meterlos enteros en 36 s harían falta unos 5,22×. En ese caso mostraría un aviso y propondría elegir la parte útil o repartirla en bloques. Un tope por sí solo deja sin resolver qué imagen debe acompañar el momento del anillo.
+
+### 4. Cobertura y revisión antes de renderizar
+
+Sí. Al importar, el servidor conoce el intervalo original y el texto de cada bloque (`server/src/script-editing.ts:97–116`). Puede mostrar una estimación explícita de la voz y del fragmento visible, con un aviso orientativo si queda por debajo del 50 %. Después de generar la voz dispone de la duración real por bloque (`server/src/script-editing.ts:293–297`). En ese momento puede calcular el intervalo definitivo y ofrecer una vista previa de **lo que realmente utilizará**, antes del render final.
+
+Usaría un solo cálculo compartido para la revisión y el montaje. Para cada bloque mostraría los tiempos de origen que se incluyen y los que se recortan. El porcentaje debe medir cuánto origen aparece en el montaje. Un fotograma mantenido añade duración de salida y no añade metraje de la película. El intervalo publicado ya se registra en el mapa final (`server/src/script-mount.ts:108–113`).
+
+### 5. Eliminar el proyecto anterior
+
+«Insertar otra película» está en `client/src/ScriptEditingWorkspace.tsx:102`. Llama al cierre de la selección en `client/src/ProjectsPanel.tsx:39`. Las rutas de proyectos en `server/src/app.ts:158–160` permiten listar, importar y abrir. `server/src/projects.ts:74–85` administra la copia local del video dentro del proyecto.
+
+Pondría «Eliminar proyecto» en la lista de películas guardadas, separado del botón de importación. La confirmación mostraría el nombre del proyecto y explicaría que se perderían la copia de trabajo, el análisis, el guion y los montajes que sigan dentro de su carpeta. El motor debería impedir la operación mientras ese proyecto tenga una tarea activa, verificar que la carpeta pertenece al proyecto pedido y mantener intactos el archivo externo que se importó y las exportaciones que el usuario guardó fuera. Si el sistema permite mover la carpeta a la papelera, esa sería la primera opción.
+
+### 6. Orden para las cinco mejoras
+
+Primero haría juntos el aviso de cobertura, la vista previa exacta después de generar voz y el ejemplo de cómo fijar el intervalo dentro de `first..last`. Luego añadiría los huecos sin diálogo al texto de la IA. En tercer lugar probaría la aceleración opcional si aún hace falta. Dejaría el borrado del proyecto para una aprobación separada, después de cerrar los controles de montaje. La respuesta al orden completo y la propuesta para los tramos imprescindibles están en [06 · Decisión](06-evidencia-anillo-y-decision.md#sección-de-codex).

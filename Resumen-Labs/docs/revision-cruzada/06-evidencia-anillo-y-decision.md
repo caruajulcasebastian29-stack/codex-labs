@@ -34,4 +34,23 @@ Si se quiere verificar: mirar el bloque 17 en el montaje final y comprobar qué 
 
 ## Sección de Codex
 
-(Codex: responde aquí.)
+Estoy de acuerdo con poner primero la cobertura. Adelantaría la explicación y la **vista previa de los segundos que van a salir**. El 19 % le habría llamado la atención a Jhon. Ver que el bloque empezaría a las 17:16 le habría permitido saber qué revisar y corregir. Confirmé el recorte en una prueba sintética con FFmpeg. La escena del anillo en el montaje real sigue pendiente de comprobación. Las seis respuestas técnicas están en [05 · Sección de Codex](05-metraje-perdido.md#sección-de-codex).
+
+### Cómo evitar que se pierda un momento importante sin aviso
+
+- **Revisión para todos los bloques.** Mostrar intervalo pedido, intervalo previsto y recorte en ambos extremos. Avisar cuando la cobertura sea baja o quede fuera un intervalo señalado como importante. La primera lectura usa una estimación. La segunda usa la duración real del WAV y permite reproducir ese intervalo de la película.
+- **Una marca de «Momento imprescindible» con inicio y fin.** Jhon podría marcar los segundos en el reproductor. También se podrían importar tiempos revisados. Si la voz alcanza, el montaje desplaza el corte para conservar todo ese tramo. Si el tramo no cabe, o si hay varios demasiado alejados, el bloque queda pendiente con sus tiempos visibles y opciones para acotar, dividir o ajustar la narración. El aviso se aplica aunque la cobertura general sea alta. Los campos actuales `sourceStart` y `sourceEnd` acotan la entrada, que todavía puede sufrir el recorte central. Una marca imprescindible añadiría una condición que el montaje tendría que cumplir.
+- **Sincronía donde importa.** Conservar los segundos del anillo dentro del bloque garantiza que se vean. Para que aparezcan cuando se menciona el anillo, propondría un bloque corto dedicado a esa frase, con el intervalo visual elegido. Se puede usar otro bloque para la salida de Emily. Primero se revisa el encuadre con la voz y luego se confirma el montaje. Los huecos de la transcripción ayudan a encontrar tramos que revisar. La app puede comprobar una marca de tiempo elegida por el usuario. La importancia de una acción sin marcar requiere revisión de las imágenes.
+
+La prueba de aceptación sería un bloque largo con dos hechos marcados, uno cerca del inicio y otro más tarde. Si ambos caben, el plan debe conservarlos, mostrar sus tiempos y mantener la duración de salida. Si no caben, debe avisar antes del render y ofrecer dividir el bloque. Agregaría un caso con un solo hecho fuera del centro para reproducir este problema.
+
+### Orden que propongo
+
+1. Cobertura con aviso y vista previa del tramo exacto tras generar la voz, junto con el ejemplo de cómo fijar los tiempos.
+2. Marca de momento imprescindible y aviso antes de exportar si queda fuera.
+3. Avisos de huecos sin diálogo en el texto que se copia para pedir la narración.
+4. Aceleración opcional con tope y aviso cuando el intervalo entero siga sin caber.
+5. Pegado simplificado de personajes y mensajes de validación, si Jhon aprueba ese grupo. Es un arreglo independiente que se puede revisar en paralelo con el diseño del montaje.
+6. Eliminación de proyectos con confirmación explícita. Congelados manuales y zoom quedan para Resumen Editor.
+
+Esta ronda deja el guion de prueba y el código de la app tal como estaban. Las decisiones de implementación quedan pendientes de aprobación.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "windows-installer-automated-smoke-test",
-  "startedAt": "2026-12-04T00:31:43.922382Z",
+  "startedAt": "2026-12-04T17:02:09.4116948Z",
   "success": true,
   "windowsExecutionVerified": true,
   "freshWindowsPrerequisitesVerified": false,
@@ -25,112 +25,112 @@
     {
       "name": "Windows x64 prerequisite",
       "status": "passed",
-      "elapsedMs": 182
+      "elapsedMs": 177
     },
     {
       "name": "Silent per-user install with spaces and a custom inherited PowerShell module path",
       "status": "passed",
-      "elapsedMs": 11446
+      "elapsedMs": 9243
     },
     {
       "name": "Installed payload and private video runtimes",
       "status": "passed",
-      "elapsedMs": 74
+      "elapsedMs": 54
     },
     {
       "name": "Web launch protocol is registered to a fixed local command",
       "status": "passed",
-      "elapsedMs": 45
+      "elapsedMs": 14
     },
     {
       "name": "Desktop and Start Menu shortcuts",
       "status": "passed",
-      "elapsedMs": 185
+      "elapsedMs": 95
     },
     {
       "name": "Launch without an external Node installation or terminal commands",
       "status": "passed",
-      "elapsedMs": 4055
+      "elapsedMs": 3693
     },
     {
       "name": "Compiled page, JavaScript asset and actual engine health",
       "status": "passed",
-      "elapsedMs": 102
+      "elapsedMs": 77
     },
     {
       "name": "Shutdown rejects requests without the private launcher authorization",
       "status": "passed",
-      "elapsedMs": 180
+      "elapsedMs": 221
     },
     {
       "name": "Preparation API distinguishes missing models from prepared components",
       "status": "passed",
-      "elapsedMs": 40
+      "elapsedMs": 30
     },
     {
       "name": "Installed launcher recovers only its own failed engine and respects controlled shutdown",
       "status": "passed",
-      "elapsedMs": 53334
+      "elapsedMs": 52718
     },
     {
       "name": "Real one-second FFmpeg video-and-audio export diagnostic",
       "status": "passed",
-      "elapsedMs": 153
+      "elapsedMs": 108
     },
     {
       "name": "Prepare local script retrieval, visual verification and Spanish voice",
       "status": "passed",
-      "elapsedMs": 350106
+      "elapsedMs": 689476
     },
     {
       "name": "Installed script-first app verifies scene content, exports silent cuts and adds real narration",
       "status": "passed",
-      "elapsedMs": 380235
+      "elapsedMs": 213358
     },
     {
       "name": "Application-only update and failed-start rollback on real Windows",
       "status": "passed",
-      "elapsedMs": 31711
+      "elapsedMs": 27492
     },
     {
       "name": "Second start reuses the existing application instance",
       "status": "passed",
-      "elapsedMs": 553
+      "elapsedMs": 389
     },
     {
       "name": "Launcher stops its owned engine through private authorization",
       "status": "passed",
-      "elapsedMs": 705
+      "elapsedMs": 632
     },
     {
       "name": "Installer closes its hidden launcher while preserving unrelated processes and project data",
       "status": "passed",
-      "elapsedMs": 16021
+      "elapsedMs": 21773
     },
     {
       "name": "Repeat installation keeps project material intact",
       "status": "passed",
-      "elapsedMs": 5974
+      "elapsedMs": 5600
     },
     {
       "name": "Uninstall removes application files and shortcuts while keeping projects",
       "status": "passed",
-      "elapsedMs": 1340
+      "elapsedMs": 1011
     }
   ],
-  "installerBytes": 3951385,
-  "installerSha256": "1e43733a078262230ea93299a3f5ec7a3ee0fbcd58f18b09aba66a5151486b63",
+  "installerBytes": 3958463,
+  "installerSha256": "ddc18c3bf72b7872d2015d3a12a847dc6da4819f18556d5630f7a1ffadc34da1",
   "authenticodeStatus": "NotSigned",
   "os": "Microsoft Windows NT 10.0.26100.0",
   "visualCppPrerequisite": {
+    "detectedVersion": "14.52.37029.0",
     "minimumVersion": "14.44.35211.0",
-    "installedThisRun": false,
-    "detectedVersion": "14.52.37029.0"
+    "installedThisRun": false
   },
-  "installedApplicationVersion": "0.11.6",
+  "installedApplicationVersion": "0.11.7",
   "videoToolVersions": {
-    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
-    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers"
+    "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers"
   },
   "preparationComponents": [
     {
@@ -167,40 +167,40 @@
     }
   ],
   "launcherRecovery": {
-    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed.",
+    "passedTests": 6,
     "success": true,
-    "passedTests": 6
+    "scope": "Installed launcher with six isolated real Node fixtures: tray requested, NoTray, nonzero recovery, retained settings/logs/data, exit zero, controlled nonzero shutdown, stop during backoff, failing replacement startup and maximum three retries. No models or heavy jobs are run or resumed."
   },
   "diagnostics": [
     {
+      "id": "video",
       "status": "verified",
-      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K.",
-      "id": "video"
+      "detail": "Se creó y comprobó un MP4 de un segundo con video y audio. No verifica películas completas ni 4K."
     },
     {
+      "id": "transcription",
       "status": "missing",
-      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador.",
-      "id": "transcription"
+      "detail": "Falta Python, el transcriptor o sus archivos de modelo. Su preparación se incluirá en el instalador."
     },
     {
+      "id": "story",
       "status": "missing",
-      "detail": "No se detectó un motor de comprensión con modelos locales disponibles.",
-      "id": "story"
+      "detail": "No se detectó un motor de comprensión con modelos locales disponibles."
     },
     {
+      "id": "vision",
       "status": "missing",
-      "detail": "No se detectó un modelo visual local compatible.",
-      "id": "vision"
+      "detail": "No se detectó un modelo visual local compatible."
     },
     {
+      "id": "voices",
       "status": "missing",
-      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente.",
-      "id": "voices"
+      "detail": "Falta el motor de voz o sus modelos. No se ha descargado nada automáticamente."
     },
     {
+      "id": "captions",
       "status": "detected",
-      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación.",
-      "id": "captions"
+      "detail": "Filtro ASS disponible. Las fuentes y su aspecto deben revisarse en la exportación."
     }
   ],
   "productMode": "script-driven",
@@ -227,10 +227,10 @@
         "sha256": "bde25ac7d5bd3c8d4457a5d57bc190bceebf0b575e1d61c11883efc389df79f3"
       }
     ],
-    "elapsedMs": 379079,
-    "projectId": "dd41097c-f290-4f64-8253-f8fd87f6b095",
+    "elapsedMs": 212649,
+    "projectId": "cd839df5-6219-4e2c-bdc8-eaba99e979e4",
     "lastRequest": {
-      "route": "/api/projects/dd41097c-f290-4f64-8253-f8fd87f6b095/script-editing",
+      "route": "/api/projects/cd839df5-6219-4e2c-bdc8-eaba99e979e4/script-editing",
       "method": "GET"
     },
     "scriptFirstVerified": true,
@@ -246,22 +246,23 @@
           {
             "id": "unit-2",
             "text": "[Escena con audio original]",
-            "visualQuery": "srt-2"
+            "visualQuery": "8.5–9.51 s"
           }
         ],
-        "revision": "6b19e603-7986-45e3-9ea2-bc93fb84d1e6",
-        "createdAt": "2026-12-04T00:44:56.064Z"
+        "revision": "52b3d58e-4dcd-4917-905d-8cded8d4c46e",
+        "createdAt": "2026-12-04T17:18:12.302Z"
       },
       "result": {
-        "revision": "3a7241f7-f503-4474-a226-948f3f27795b",
-        "scriptRevision": "6b19e603-7986-45e3-9ea2-bc93fb84d1e6",
-        "source": "6f38085bc9bc91c2c7ef697999e6aa32046c8799b7ca6a64f20dce194a3d1543",
-        "dialogueRevision": "0160f2ba74028fcb559a00e42bfb04c71f4d72bcda57b0e528549a3c6670364d",
+        "revision": "9de5a3bc-0daa-42e5-ae45-65e87ab19164",
+        "scriptRevision": "52b3d58e-4dcd-4917-905d-8cded8d4c46e",
+        "source": "dbedde92c9ac0659c850ceecc84f7c59d03ea54910d699d9cd3b540b7a423d42",
+        "timedMedia": "603f100311ad849944b444817d6787ca5e3b5009d8e763afc7c5b6b0c4e281da",
+        "dialogueRevision": "5451704073b79acd3d0b216c25c72cb004a4f20117ed8e8015dbfa4339cfd7eb",
         "model": "",
         "modelIdentity": "",
         "policy": "source-dialogue-timing-v1",
         "start": 4.1,
-        "end": 9.5,
+        "end": 9.51,
         "matches": [
           {
             "unitId": "unit-1",
@@ -270,19 +271,28 @@
             "start": 4.1,
             "end": 7.8,
             "reason": "Diálogo de Narrador de referencia · srt-1",
-            "windowId": "dialogue-unit-1",
+            "windowId": "timed-unit-1",
             "verification": "dialogue",
+            "reference": {
+              "first": "srt-1",
+              "last": "srt-1",
+              "hash": "d41cb6409433248d005dfcfaa12f175ab150231a2ef84f50a1b9bb0c3da0cbd3"
+            },
             "transition": "cut"
           },
           {
             "unitId": "unit-2",
             "textHash": "79045729949a69fbffc139e5070d1f47cc05187286901f166c88764e8cbad02f",
-            "query": "srt-2",
+            "query": "8.5–9.51 s",
             "start": 8.5,
-            "end": 9.5,
-            "reason": "Referencia de diálogo · srt-2",
-            "windowId": "dialogue-unit-2",
-            "verification": "dialogue",
+            "end": 9.51,
+            "reason": "Declarado como confirmado",
+            "windowId": "timed-unit-2",
+            "verification": "time",
+            "required": {
+              "start": 9,
+              "end": 9.51
+            },
             "transition": "cut",
             "sourceAudio": 1
           }
@@ -290,54 +300,54 @@
         "pending": [],
         "checked": {},
         "reviewed": true,
-        "reviewedCutRevision": "f60d461c-b671-4987-ac71-300d7f7ffc9b"
+        "reviewedCutRevision": "13c32aa2-1d46-46af-afe0-27bea00ba25f"
       },
-      "dialogueRevision": "0160f2ba74028fcb559a00e42bfb04c71f4d72bcda57b0e528549a3c6670364d",
+      "dialogueRevision": "5451704073b79acd3d0b216c25c72cb004a4f20117ed8e8015dbfa4339cfd7eb",
       "narration": {
-        "revision": "fba4fc94-eb11-42be-a390-731deab32dde",
-        "scriptRevision": "6b19e603-7986-45e3-9ea2-bc93fb84d1e6",
-        "seconds": 3.456063,
+        "revision": "f85dee67-169b-42a3-a890-fe54778d8ac5",
+        "scriptRevision": "52b3d58e-4dcd-4917-905d-8cded8d4c46e",
+        "seconds": 3.477792,
         "timing": [
           {
             "unitId": "unit-1",
             "start": 0,
-            "end": 2.4560625
+            "end": 2.4444583333333334
           },
           {
             "unitId": "unit-2",
-            "start": 2.4560625,
-            "end": 3.4560625
+            "start": 2.4444583333333334,
+            "end": 3.4777916666666666
           }
         ],
         "options": {
-          "revision": "6b19e603-7986-45e3-9ea2-bc93fb84d1e6",
+          "revision": "52b3d58e-4dcd-4917-905d-8cded8d4c46e",
           "voice": "es_ES-davefx-medium~0",
           "speed": 1
         },
-        "file": "editing-voice-cache\\narration-5e706ba1-d3db-4154-9509-3ad976e5a6e0.wav",
-        "sha256": "4db7c2fb3cd19c5074d93302733a234ac9ee31641e1e8967245a484d9c7c4bdd"
+        "file": "editing-voice-cache\\narration-a4d05fb6-4bfd-4a96-a3f4-f510c28ee174.wav",
+        "sha256": "63c24ba9eb09fff65f1f0a1ddfe2e0d6c322e894a4365c6a72bc53e1f35a0cd3"
       },
       "combined": {
-        "revision": "50351556-a31f-41d7-bfb4-2e16f07f8977",
-        "scriptRevision": "6b19e603-7986-45e3-9ea2-bc93fb84d1e6",
-        "file": "editing-final-2e2ddaed-968c-46b1-be2e-bad895e26a8f.mp4",
-        "cutRevision": "f60d461c-b671-4987-ac71-300d7f7ffc9b",
-        "voiceRevision": "fba4fc94-eb11-42be-a390-731deab32dde",
+        "revision": "b1ef9bd5-52cd-465d-9617-e7b3681ef2f4",
+        "scriptRevision": "52b3d58e-4dcd-4917-905d-8cded8d4c46e",
+        "file": "editing-final-e2956e89-578b-4a12-a541-bf9a75d14f6b.mp4",
+        "cutRevision": "13c32aa2-1d46-46af-afe0-27bea00ba25f",
+        "voiceRevision": "f85dee67-169b-42a3-a890-fe54778d8ac5",
         "timeline": [
           {
             "unitId": "unit-1",
             "text": "En el primer plano se ve a varias personas.",
             "source": {
-              "start": 4.699999999999999,
+              "start": 4.7333333333333325,
               "end": 7.166666666666666
             },
             "narration": {
               "start": 0,
-              "end": 2.4560625
+              "end": 2.4444583333333334
             },
             "output": {
               "start": 0,
-              "end": 2.466666666666667
+              "end": 2.433333333333333
             },
             "speed": 1,
             "holdSeconds": 0,
@@ -348,30 +358,31 @@
             "text": "[Escena con audio original]",
             "source": {
               "start": 8.5,
-              "end": 9.5
+              "end": 9.51
             },
             "narration": {
-              "start": 2.4560625,
-              "end": 3.4560625
+              "start": 2.4444583333333334,
+              "end": 3.4777916666666666
             },
             "output": {
-              "start": 2.466666666666667,
-              "end": 3.466666666666667
+              "start": 2.433333333333333,
+              "end": 3.5
             },
             "speed": 1,
-            "holdSeconds": 0,
+            "holdSeconds": 0.03333333333333333,
             "transition": "cut",
             "audio": "original"
           }
         ]
       },
       "stale": false,
+      "changedUnits": [],
       "job": {
         "status": "completed",
         "progress": 100,
         "message": "Montaje con la narración alineada por bloques listo para revisar.",
-        "startedAt": "2026-12-04T00:45:02.496Z",
-        "operationStartedAt": "2026-12-04T00:45:03.438Z"
+        "startedAt": "2026-12-04T17:18:17.172Z",
+        "operationStartedAt": "2026-12-04T17:18:17.832Z"
       }
     },
     "analysis": {
@@ -422,13 +433,13 @@
             "visualQuery": "una máquina robótica de gran tamaño"
           }
         ],
-        "revision": "c16686f0-ed5c-46ac-96b1-cb13e7c953b6",
-        "createdAt": "2026-12-04T00:38:46.041Z"
+        "revision": "d375df0f-4c2f-4ef0-a160-62d24390b8a2",
+        "createdAt": "2026-12-04T17:14:46.797Z"
       },
       "result": {
-        "revision": "bbd66219-02ac-4348-9ebe-89d1e7f0a750",
-        "scriptRevision": "c16686f0-ed5c-46ac-96b1-cb13e7c953b6",
-        "source": "6f38085bc9bc91c2c7ef697999e6aa32046c8799b7ca6a64f20dce194a3d1543",
+        "revision": "729feb47-9b42-48df-8606-4a100223ffee",
+        "scriptRevision": "d375df0f-4c2f-4ef0-a160-62d24390b8a2",
+        "source": "dbedde92c9ac0659c850ceecc84f7c59d03ea54910d699d9cd3b540b7a423d42",
         "model": "qwen2.5vl:3b",
         "modelIdentity": "3b98322123fbca915e8cbed8c7f638f17266affbdc678617ec86c05b8692c226",
         "policy": "raw-facts-topic-and-relation-witnesses",
@@ -555,12 +566,13 @@
       "narration": null,
       "combined": null,
       "stale": false,
+      "changedUnits": [],
       "job": {
         "status": "completed",
         "progress": 100,
         "message": "Todas las ideas tienen una escena comprobada. Revisa los cortes junto al guion.",
-        "startedAt": "2026-12-04T00:38:47.66Z",
-        "operationStartedAt": "2026-12-04T00:44:44.254Z"
+        "startedAt": "2026-12-04T17:14:48.381Z",
+        "operationStartedAt": "2026-12-04T17:18:03.107Z"
       }
     },
     "realRetrievalVerified": true,
@@ -572,28 +584,28 @@
     "silentCutsVerified": true,
     "scriptOrderVerified": true,
     "narration": {
-      "revision": "8177e6ee-03ce-44cd-b254-f8ccdcb0968e",
-      "scriptRevision": "c16686f0-ed5c-46ac-96b1-cb13e7c953b6",
-      "seconds": 3.682479,
+      "revision": "757e1c45-e92e-4e91-89aa-95800e96f93e",
+      "scriptRevision": "d375df0f-4c2f-4ef0-a160-62d24390b8a2",
+      "seconds": 3.831,
       "timing": [
         {
           "unitId": "unit-1",
           "start": 0,
-          "end": 1.5272708333333334
+          "end": 1.6059583333333334
         },
         {
           "unitId": "unit-2",
-          "start": 1.5272708333333334,
-          "end": 3.6824791666666665
+          "start": 1.6059583333333334,
+          "end": 3.831
         }
       ],
       "options": {
-        "revision": "c16686f0-ed5c-46ac-96b1-cb13e7c953b6",
+        "revision": "d375df0f-4c2f-4ef0-a160-62d24390b8a2",
         "voice": "es_ES-davefx-medium~0",
         "speed": 1
       },
-      "file": "editing-voice-cache\\narration-a49bfa2a-d2d1-4549-8d43-ebc8395e7260.wav",
-      "sha256": "8199cf36bd1c879a79b43035b0e209f4afe824572b6a264f06fcb65e9e1c53d1"
+      "file": "editing-voice-cache\\narration-d76d100f-c3a0-4c67-a09d-85602f883f91.wav",
+      "sha256": "7b234525f0f03f77ea821b8925f73eb0013af8f11c4ce381760a4a6b6b205bee"
     },
     "narrationVerified": true,
     "timeline": [
@@ -601,16 +613,16 @@
         "unitId": "unit-1",
         "text": "Se ve a varias personas.",
         "source": {
-          "start": 5.233333333333333,
-          "end": 6.766666666666667
+          "start": 5.2,
+          "end": 6.8
         },
         "narration": {
           "start": 0,
-          "end": 1.5272708333333334
+          "end": 1.6059583333333334
         },
         "output": {
           "start": 0,
-          "end": 1.5333333333333334
+          "end": 1.6
         },
         "speed": 1,
         "holdSeconds": 0,
@@ -620,16 +632,16 @@
         "unitId": "unit-2",
         "text": "Se ve una máquina robótica de gran tamaño.",
         "source": {
-          "start": 8.9,
-          "end": 11.066666666666666
+          "start": 8.866666666666667,
+          "end": 11.1
         },
         "narration": {
-          "start": 1.5272708333333334,
-          "end": 3.6824791666666665
+          "start": 1.6059583333333334,
+          "end": 3.831
         },
         "output": {
-          "start": 1.5333333333333334,
-          "end": 3.7
+          "start": 1.6,
+          "end": 3.8333333333333335
         },
         "speed": 1,
         "holdSeconds": 0,
@@ -637,9 +649,11 @@
       }
     ],
     "combinedVerified": true,
-    "combinedSha256": "0d3d25d569787ebcc9b8ed697513132deb72cc35868f5200fa15a5e3d5eae62e",
+    "combinedSha256": "b4ced62d6f9c0e5bffde7f281820e4dc8fdab93fc9505585b41a97f5e7810567",
     "staleScriptRejected": true,
     "missingRetrievalModelRejected": true,
+    "protectedTimedMontageVerified": true,
+    "wrongMovieFingerprintRejected": true,
     "timedDialogueMontageVerified": true,
     "selectiveOriginalAudioVerified": true,
     "timedTimeline": [
@@ -647,16 +661,16 @@
         "unitId": "unit-1",
         "text": "En el primer plano se ve a varias personas.",
         "source": {
-          "start": 4.699999999999999,
+          "start": 4.7333333333333325,
           "end": 7.166666666666666
         },
         "narration": {
           "start": 0,
-          "end": 2.4560625
+          "end": 2.4444583333333334
         },
         "output": {
           "start": 0,
-          "end": 2.466666666666667
+          "end": 2.433333333333333
         },
         "speed": 1,
         "holdSeconds": 0,
@@ -667,18 +681,18 @@
         "text": "[Escena con audio original]",
         "source": {
           "start": 8.5,
-          "end": 9.5
+          "end": 9.51
         },
         "narration": {
-          "start": 2.4560625,
-          "end": 3.4560625
+          "start": 2.4444583333333334,
+          "end": 3.4777916666666666
         },
         "output": {
-          "start": 2.466666666666667,
-          "end": 3.466666666666667
+          "start": 2.433333333333333,
+          "end": 3.5
         },
         "speed": 1,
-        "holdSeconds": 0,
+        "holdSeconds": 0.03333333333333333,
         "transition": "cut",
         "audio": "original"
       }
@@ -690,86 +704,86 @@
     "updateRollbackVerified": true,
     "checks": [
       {
-        "status": "passed",
-        "name": "Current application rejects the signed historical candidate without stopping its engine"
+        "name": "Current application rejects the signed historical candidate without stopping its engine",
+        "status": "passed"
       },
       {
-        "status": "passed",
-        "name": "Updater-controlled startup errors exit without a modal dialog in tray mode"
+        "name": "Updater-controlled startup errors exit without a modal dialog in tray mode",
+        "status": "passed"
       },
       {
-        "status": "passed",
-        "name": "Signed application-only update replaces app and restarts only its owned engine"
+        "name": "Signed application-only update replaces app and restarts only its owned engine",
+        "status": "passed"
       },
       {
-        "status": "passed",
-        "name": "A signed but broken application restores the previous version and restarts it"
+        "name": "A signed but broken application restores the previous version and restarts it",
+        "status": "passed"
       },
       {
-        "status": "passed",
-        "name": "Application updates and rollback preserve projects, checkpoints, models and tools"
+        "name": "Application updates and rollback preserve projects, checkpoints, models and tools",
+        "status": "passed"
       },
       {
-        "status": "passed",
-        "name": "Current application remains unchanged after isolated update and rollback"
+        "name": "Current application remains unchanged after isolated update and rollback",
+        "status": "passed"
       }
     ],
     "scope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
     "currentVersionUpgradeVerified": false,
     "currentApplicationPreserved": true,
     "downgradeRejectedVerified": true,
-    "installedVersion": "0.11.6",
+    "installedVersion": "0.11.7",
     "baselineVersion": "0.8.0",
     "isolatedHistoricalBaseline": true,
     "updatedVersion": "0.8.1",
     "rollbackVersion": "0.8.1",
-    "finishedAt": "2026-12-04T00:45:35.8807933Z",
-    "elapsedMs": 31501
+    "finishedAt": "2026-12-04T17:18:46.2511349Z",
+    "elapsedMs": 27414
   },
   "updateValidationScope": "Current installed application rejects a signed older release without changing its engine or application. A separate temporary installation uses the current launcher, updater and private runtimes with the production-key-signed historical 0.8.0 payload to test 0.8.1 replacement and 0.8.2 failed-start rollback. No future release signature is fabricated. Does not verify an upgrade from the current application to a future version or public network transport.",
   "currentVersionUpgradeVerified": false,
   "backgroundInstallerShutdown": {
-    "scope": "Actual silent installer closes an existing headless launcher and engine without a manual Stop request. A PowerShell command containing the launcher path and an unrelated Node process both remain alive. This does not certify interactive tray behaviour.",
-    "unrelatedProcessesPreserved": 2,
     "customDataDirectory": true,
-    "customPort": true,
     "projectAndModelFilesPreserved": 3,
+    "scope": "Actual silent installer closes an existing headless launcher and engine without a manual Stop request. A PowerShell command containing the launcher path and an unrelated Node process both remain alive. This does not certify interactive tray behaviour.",
+    "customPort": true,
+    "unrelatedProcessesPreserved": 2,
     "hiddenLauncher": true
   },
-  "finishedAt": "2026-12-04T00:46:12.4039913Z",
-  "elapsedMs": 856583,
-  "sourceCommit": "66840e25a07466b97ce657b6b9e78447f3f78d5b",
-  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/47236139560",
+  "finishedAt": "2026-12-04T17:19:21.5520765Z",
+  "elapsedMs": 1026272,
+  "sourceCommit": "d6856236282128f1c131268052fb77358ca4ab62",
+  "workflowUrl": "https://github.com/caruajulcasebastian29-stack/codex-labs/actions/runs/47381669992",
   "workflowSteps": {
+    "applicationBuild": "success",
+    "payload": "success",
+    "dependencies": "success",
+    "catalog": "success",
+    "nsis": "success",
+    "videoTools": "success",
+    "installer": "success",
     "buildNode": "success",
     "installedSmoke": "success",
-    "dependencies": "success",
-    "nsis": "success",
-    "installer": "success",
-    "catalog": "success",
-    "payload": "success",
-    "tests": "success",
-    "videoTools": "success",
-    "applicationBuild": "success"
+    "tests": "success"
   },
   "testResults": {
+    "failed": 0,
+    "passed": 913,
     "failures": [],
-    "passed": 908,
-    "skipped": 9,
-    "total": 917,
-    "failed": 0
+    "total": 922,
+    "skipped": 9
   },
   "installerPublished": true,
   "publishedInstaller": {
+    "sha256": "ddc18c3bf72b7872d2015d3a12a847dc6da4819f18556d5630f7a1ffadc34da1",
     "filename": "ResumenLabs-Instalar.exe",
-    "sourceCommit": "66840e25a07466b97ce657b6b9e78447f3f78d5b",
-    "sha256": "1e43733a078262230ea93299a3f5ec7a3ee0fbcd58f18b09aba66a5151486b63"
+    "sourceCommit": "d6856236282128f1c131268052fb77358ca4ab62"
   },
   "publishedPayload": {
+    "sha256": "79f023febba58015107d47b7ea1d6b1bf0484a629ab0c8b9724e99cbd400a859",
+    "bytes": 3731417,
     "filename": "ResumenLabs-payload.zip",
-    "version": "0.11.6",
-    "sourceCommit": "66840e25a07466b97ce657b6b9e78447f3f78d5b",
-    "bytes": 3724180,
-    "sha256": "afac114421bfc13e29bc171dcec6985205efe1e632498bae27f1af28ed0bdbe3"
+    "version": "0.11.7",
+    "sourceCommit": "d6856236282128f1c131268052fb77358ca4ab62"
   }
 }

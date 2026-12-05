@@ -60,6 +60,7 @@ export const TimedMontageInput=z.object({
 }).strict();
 
 export const MountRequest=z.object({
+ keepFullCuts:z.boolean().optional(),
  revision:z.string().uuid(),
  planToken:z.string().regex(/^[a-f0-9]{64}$/).optional(),
  transitions:z.array(z.object({boundary:z.number().int().min(1).max(479),choice:z.enum(['cut','accept'])}).strict()).max(479).optional()

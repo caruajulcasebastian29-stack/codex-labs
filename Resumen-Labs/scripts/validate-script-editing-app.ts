@@ -72,6 +72,19 @@ async function verifyDialogueMontage(project:string,editing:string,voice:string)
  report.timedDialogueMontageVerified=true;
  report.selectiveOriginalAudioVerified=true;
  report.timedTimeline=mounted.combined.timeline;
+ report.phase='mount-preserving-requested-cuts';
+ const full=await api(editing+'/preview',{revision:timed.script.revision,keepFullCuts:true});
+ assert(full.keepFullCuts&&full.blocks.every((block:any)=>!block.issue&&block.source.start===block.requested.start&&
+  block.requested.end-block.source.end<=1/30+1e-7),'The full-cuts option omitted a requested source interval.');
+ await api(editing+'/combine',{revision:timed.script.revision,planToken:full.token,keepFullCuts:true});
+ const fullMount=await poll(editing,180);
+ assert(fullMount.combined.timeline.length===2&&fullMount.combined.timeline.every((block:any,i:number)=>
+  JSON.stringify(block.source)===JSON.stringify(full.blocks[i].source)&&JSON.stringify(block.output)===JSON.stringify(full.blocks[i].output)),
+  'The full montage did not match the displayed preview.');
+ const saved=await fetch(base+editing+'/media/voice',{signal});
+ assert(saved.ok&&Buffer.from(await saved.arrayBuffer()).equals(await readFile(wav)),'The full montage changed the saved narration.');
+ report.fullCutsMontageVerified=true;
+
 }
 try{
  report.phase='create-reference';

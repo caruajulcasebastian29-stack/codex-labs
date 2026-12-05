@@ -311,3 +311,67 @@ it('refuses to import confirmed seconds without a fingerprint and accepts identi
  expect((await f.editing.dialogueExchange('p',true)).movieFingerprint).toBe(movieFingerprint);
  await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks}))).resolves.toMatchObject({stale:false});
 });
+
+
+it('keeps a protected interval longer than the narration, padding each cut without changing the saved WAV',async()=>{
+ const f=await fixture();
+ const {movieFingerprint}=await f.editing.dialogueExchange('p',true);
+ const blocks=[
+  {sourceStart:0,sourceEnd:4,timeBasis:'confirmed',required:{start:.3,end:3.8},text:'Se ve el plano completo.'},
+  {sourceStart:4,sourceEnd:5,timeBasis:'confirmed',audio:'original'},
+  {sourceStart:5,sourceEnd:8,timeBasis:'confirmed',text:'Sigue la narración.'}
+ ];
+ const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks}));
+ await f.editing.review('p',imported.result!.revision);
+ const revision=imported.script!.revision;
+ await f.editing.narrate('p',{revision,voice:'test~0',speed:.88});
+ const narration=await finish(f.editing);
+ expect(narration.narration?.options).toMatchObject({speed:.88});
+ const wav=await f.editing.media('p','voice'),original=await readFile(wav);
+ const shorter=await f.editing.previewMount('p',revision);
+ expect(shorter.blocks[0].issue).toContain('Faltan 1.50 s');
+ const full=await f.editing.previewMount('p',revision,true);
+ expect(full.token).not.toBe(shorter.token);
+ expect(full.blocks.every(block=>!block.issue)).toBe(true);
+ expect(full.blocks.map(block=>block.source)).toEqual([{start:0,end:4},{start:4,end:5},{start:5,end:8}]);
+ const cutPlan=(await f.cuts.state('p')).plan!;
+ await f.cuts.render('p',cutPlan.revision);
+ await vi.waitFor(async()=>{const s=await f.cuts.state('p');expect(s.job.status,s.job.message).toBe('completed');},{timeout:30000});
+ await expect(f.editing.combine('p',{revision,keepFullCuts:true,planToken:shorter.token})).rejects.toThrow('vista previa');
+ await f.editing.combine('p',{revision,keepFullCuts:true,planToken:full.token});
+ const state=await finish(f.editing);
+ expect(state.job.status,state.job.message).toBe('completed');
+ expect(state.combined?.timeline?.map(block=>block.output)).toEqual([{start:0,end:4},{start:4,end:5},{start:5,end:8}]);
+ const output=await f.editing.media('p','combined');
+ const frequency=async(time:number)=>{
+  const raw=path.join(f.dir,'kept-cuts-audio.raw');
+  await command('ffmpeg',['-v','error','-y','-ss',String(time),'-i',output,'-t','0.25','-vn','-ac','1','-ar','8000','-f','s16le',raw],new AbortController().signal);
+  const pcm=await readFile(raw);
+  let crossings=0,previous=0,peak=0;
+  for(let i=0;i+1<pcm.length;i+=2){
+   const value=pcm.readInt16LE(i);
+   peak=Math.max(peak,Math.abs(value));
+   if(previous<0&&value>=0)crossings++;
+   previous=value;
+  }
+  return {hz:crossings/(pcm.length/16000),peak};
+ };
+ expect((await frequency(.5)).hz).toBeCloseTo(440,-1);
+ expect((await frequency(2.5)).peak).toBeLessThan(10);
+ expect((await frequency(4.2)).hz).toBeCloseTo(900,-1);
+ expect((await frequency(5.2)).hz).toBeCloseTo(440,-1);
+ expect((await frequency(7.5)).peak).toBeLessThan(10);
+ expect(await readFile(await f.editing.media('p','voice'))).toEqual(original);
+},50000);
+
+it('does not lose a protected original-audio frame at a half-frame boundary',()=>{
+ const units=[{id:'unit-1',text:'Primero.'},{id:'unit-2',text:'Audio original.'},{id:'unit-3',text:'Después.'}];
+ for(const [start,end,audioStart,audioEnd] of [[8.297,12.042,223200,404000],[39.319,41.579,1471200,1580000]]){
+  const clips=[{start:0,end:3},{start,end,sourceAudio:1,required:{start,end}},{start:0,end:1}];
+  const timing=[{unitId:units[0].id,start:0,end:audioStart/48000},{unitId:units[1].id,start:audioStart/48000,end:audioEnd/48000},
+   {unitId:units[2].id,start:audioEnd/48000,end:(audioEnd+48000)/48000}];
+  const plan=planNarratedCuts({units,clips,timing,expectedFrames:frameCounts(clips)});
+  expect(plan[1].issue).toBeUndefined();
+  expect(plan[1].timeline.source.end).toBeCloseTo(end,6);
+ }
+});

@@ -334,7 +334,7 @@ export class ScriptEditing{
    await writeFile(path.join(folder,'join.txt'),files.map(f=>`file '${f}'`).join('\n'));const out=path.join(folder,'narration-'+randomUUID()+'.wav');unpublished=out;await command(settings.ffmpegPath,['-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-c:a','pcm_s16le',out],signal,'',folder);const seconds=await this.duration(out,signal);if(Math.abs(seconds-samples/48000)>.002)throw Error('La narración no conserva la duración de todos sus bloques.');await this.current(id,script.revision);await this.write(id,'editing-narration.json',{revision:randomUUID(),scriptRevision:script.revision,seconds,chapter,timing,options:input,file:path.relative(this.projects.folder(id),out),sha256:await hashRenderFile(out)} satisfies Narration);unpublished=undefined;await this.progress(active,100,'Narración completa. Puedes descargarla o unirla con los cortes sin audio original.');await this.terminal(active);
  }catch(e){await this.terminal(active,e);}finally{if(unpublished)await rm(unpublished,{force:true}).catch(()=>{});}}
  private async duration(file:string,signal:AbortSignal){const settings=await this.engine.settings(),probe=JSON.parse(await command(settings.ffprobePath,['-v','error','-show_entries','format=duration','-of','json',file],signal));const seconds=Number(probe.format.duration);if(!Number.isFinite(seconds)||seconds<=0)throw Error('Duración de archivo no válida.');return seconds;}
- private async mountContext(id:string,revision:string){
+ private async mountContext(id:string,revision:string,keepFullCuts=false){
   const state=await this.state(id),cuts=await this.cuts.state(id);
   if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||!state.narration||
      !cuts.plan||cuts.stale||cuts.plan.scriptRevision!==state.script.revision||
@@ -346,17 +346,17 @@ export class ScriptEditing{
   const chapter=cuts.plan.chapter;
   const units=chapter?state.script.units.slice(chapter.from-1,chapter.to):state.script.units;
   const clips=cuts.plan.clips;
-  const plan=planNarratedCuts({units,clips,timing:narration.timing,expectedFrames:frameCounts(clips)});
-  const token=digest({cuts:cuts.plan.revision,voice:narration.revision,plan});
+  const plan=planNarratedCuts({units,clips,timing:narration.timing,expectedFrames:frameCounts(clips),keepFullCuts});
+  const token=digest({cuts:cuts.plan.revision,voice:narration.revision,plan,keepFullCuts});
   return {state,script:state.script,narration,cuts,units,clips,plan,token};
  }
- async previewMount(id:string,revision:string){
-  const {plan,clips,token}=await this.mountContext(id,revision);
-  return {token,blocks:plan.map(({timeline,affected,issue},index)=>({...timeline,affected,issue,
+ async previewMount(id:string,revision:string,keepFullCuts=false){
+  const {plan,clips,token}=await this.mountContext(id,revision,keepFullCuts);
+  return {token,keepFullCuts,blocks:plan.map(({timeline,affected,issue},index)=>({...timeline,affected,issue,
    requested:{start:clips[index].start,end:clips[index].end},required:clips[index].required}))};
  }
- async transitionSample(id:string,revision:string,token:string,boundary:number){
-  const context=await this.mountContext(id,revision);
+ async transitionSample(id:string,revision:string,token:string,boundary:number,keepFullCuts=false){
+  const context=await this.mountContext(id,revision,keepFullCuts);
   if(token!==context.token||!Number.isInteger(boundary)||!context.plan.some(block=>block.affected.some(item=>item.boundary===boundary))){
    throw new ProjectError('Cambió el empalme. Actualiza la vista previa.',409);
   }
@@ -366,14 +366,14 @@ export class ScriptEditing{
   try{
    const settings=await this.engine.settings(),out=path.join(folder,'empalme.mp4');
    await renderTransitionSample(settings.ffmpegPath,video,out,context.plan[boundary-1],context.plan[boundary],AbortSignal.timeout(60000));
-   if((await this.mountContext(id,revision)).token!==token)throw new ProjectError('Cambió el empalme. Actualiza la vista previa.',409);
+   if((await this.mountContext(id,revision,keepFullCuts)).token!==token)throw new ProjectError('Cambió el empalme. Actualiza la vista previa.',409);
    return {out,cleanup:()=>rm(folder,{recursive:true,force:true})};
   }catch(error){await rm(folder,{recursive:true,force:true});throw error;}
  }
  async combine(id:string,input:string|z.infer<typeof MountRequest>){
   return this.lock(async()=>{
    const request=typeof input==='string'?{revision:input}:input;
-   const {state,script,narration,cuts,units,clips,plan,token}=await this.mountContext(id,request.revision);
+   const {state,script,narration,cuts,units,clips,plan,token}=await this.mountContext(id,request.revision,request.keepFullCuts);
    if(!cuts.result||cuts.resultStale)throw new ProjectError('Exporta los cortes sin audio antes de unir.',409);
    const failure=plan.findIndex(block=>block.issue);
    if(failure!==-1)throw new ProjectError(`Bloque ${(cuts.plan?.chapter?.from??1)+failure}: ${plan[failure].issue}`,409);
@@ -386,11 +386,11 @@ export class ScriptEditing{
    }
    const selected=clips.map((clip,index)=>choices.get(index)==='cut'?{...clip,transition:'cut' as const}:clip);
    const active=await this.begin(id,'Preparando el montaje por bloques del guion…');
-   void this.join(active,script,narration,cuts.result.runId,state.result!.source,units,selected);
+   void this.join(active,script,narration,cuts.result.runId,state.result!.source,units,selected,request.keepFullCuts??false);
    return {job:active.job};
   });
  }
- private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:Parameters<typeof assembleNarratedCuts>[0]['clips']){
+ private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:Parameters<typeof assembleNarratedCuts>[0]['clips'],keepFullCuts:boolean){
   const {id,controller}=active,signal=controller.signal;
   const file='editing-final-'+randomUUID()+'.mp4',out=this.file(id,file);
   let published=false;
@@ -400,8 +400,8 @@ export class ScriptEditing{
    const videoHash=await hashRenderFile(video);
    if(await hashRenderFile(audio)!==narration.sha256)throw Error('La narración guardada cambió.');
    const timeline=await assembleNarratedCuts({
-    settings,video,audio,movie,out,units,clips,timing:narration.timing??[],expectedFrames:frameCounts(clips),
-    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,clips,recipe:4})),signal,
+    settings,video,audio,movie,out,units,clips,timing:narration.timing??[],expectedFrames:frameCounts(clips),keepFullCuts,
+    folder:this.file(id,'editing-mount-'+digest({source,run,videoHash,voice:narration.revision,clips,keepFullCuts,recipe:5})),signal,
     onProgress:async(index,total)=>this.progress(active,Math.floor(index/total*95),`Ajustando imagen y narración: bloque ${index+1} de ${total}.`)
    });
    if(await hashRenderFile(video)!==videoHash||await hashRenderFile(audio)!==narration.sha256)throw Error('Los archivos del montaje cambiaron durante la exportación.');

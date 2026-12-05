@@ -280,11 +280,12 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.post('/api/projects/:id/script-editing/review',async(req,res,next)=>{try{const {revision,chapter}=EditingReviewInput.parse(req.body);res.json(await editing.review(req.params.id,revision,chapter));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/voice',async(req,res,next)=>{try{await assertNoIndividualJobs();res.status(202).json(await editing.narrate(req.params.id,EditingVoiceInput.parse(req.body)));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/preview',async(req,res,next)=>{try{
-  res.json(await editing.previewMount(req.params.id,CutRevision.parse(req.body).revision));
+  const {revision,keepFullCuts}=MountRequest.parse(req.body);
+  res.json(await editing.previewMount(req.params.id,revision,keepFullCuts));
  }catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing/transition-sample',async(req,res,next)=>{try{
   const {revision,planToken}=MountRequest.parse({revision:req.query.revision,planToken:req.query.token});
-  const sample=await editing.transitionSample(req.params.id,revision,planToken??'',Number(req.query.boundary));
+  const sample=await editing.transitionSample(req.params.id,revision,planToken??'',Number(req.query.boundary),req.query.keepFullCuts==='1');
   res.setHeader('Cache-Control','no-store');
   res.sendFile(sample.out,err=>{void sample.cleanup().catch(()=>{});if(err)next(err);});
  }catch(e){next(e);}});

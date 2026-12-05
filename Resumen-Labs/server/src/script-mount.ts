@@ -39,12 +39,12 @@ export function pcmSamples(wave: Buffer) {
 }
 
 type MountClip={start:number;end:number;transition?:'cut'|'fade';sourceAudio?:number;required?:RequiredMoment};
-type MountInputs={units:{id:string;text:string}[];clips:MountClip[];timing:BlockTiming[];expectedFrames:number[]};
+type MountInputs={units:{id:string;text:string}[];clips:MountClip[];timing:BlockTiming[];expectedFrames:number[];keepFullCuts?:boolean};
 type FramePlan={
  sourceFrame:number;usedFrames:number;frames:number;stretch:number;fades:string[];
  affected:{boundary:number;moving:number;held:number}[];issue?:string;timeline:MountedBlock;
 };
-export function planNarratedCuts({units,clips,timing,expectedFrames}:MountInputs){
+export function planNarratedCuts({units,clips,timing,expectedFrames,keepFullCuts=false}:MountInputs){
  if(!units.length||units.length!==timing.length||clips.length!==units.length||expectedFrames.length!==units.length){
   throw Error('Los cortes y la narración no contienen los mismos bloques del guion.');
  }
@@ -57,8 +57,11 @@ export function planNarratedCuts({units,clips,timing,expectedFrames}:MountInputs
   lastVoiceEnd=voice.end;
   // Round absolute endpoints. Rounding every duration would accumulate drift.
   const final=index===units.length-1;
-  const targetEnd=Math.max(outputFrame+1,final?Math.ceil(voice.end*fps-1e-7):Math.round(voice.end*fps));
-  if (Math.abs(targetEnd/fps-voice.end)>=1/fps+1e-6) throw Error('Hay bloques de voz demasiado breves para mantener la sincronización.');
+  const startSample=Math.round(voice.start*48000),endSample=Math.round(voice.end*48000);
+  const targetEnd=keepFullCuts
+   ?outputFrame+Math.max(decodedFrames,Math.ceil((endSample-startSample)/1600))
+   :Math.max(outputFrame+1,final?Math.ceil(endSample/1600):Math.round(endSample/1600));
+  if (!keepFullCuts&&Math.abs(targetEnd/fps-voice.end)>=1/fps+1e-6) throw Error('Hay bloques de voz demasiado breves para mantener la sincronización.');
   const frames=targetEnd-outputFrame;
   // Keep the center of verified footage when shortening it. Slow a short
   // shot by at most 20%, then hold its last verified frame for any remainder.
@@ -73,14 +76,18 @@ export function planNarratedCuts({units,clips,timing,expectedFrames}:MountInputs
    const first=Math.floor((clip.required.start-clip.start)*fps+1e-7);
    const end=protectedEndFrames(clip);
    const min=Math.max(0,end-usedFrames),max=Math.min(first,decodedFrames-usedFrames);
-   if(min>max)issue='El momento imprescindible no cabe. Dale un bloque propio o ajusta la duración de la narración.';
+   if(min>max){
+    const requiredSeconds=(end-first)/fps;
+    const missing=Math.max(0,(end-first-frames)/fps);
+    issue=`El momento imprescindible no cabe. La voz dura ${(voice.end-voice.start).toFixed(2)} s y la marca necesita ${requiredSeconds.toFixed(2)} s. Faltan ${missing.toFixed(2)} s.`;
+   }
    else {
     const anchor=clip.required.anchor;
     const preferred=anchor==='start'?first:anchor==='end'?end-usedFrames:anchor==='middle'?Math.round((first+end-usedFrames)/2):inset;
     inset=Math.max(min,Math.min(max,preferred));
    }
   }
-  const stretch=original?1:Math.min(1.25,frames/usedFrames);
+  const stretch=original||keepFullCuts?1:Math.min(1.25,frames/usedFrames);
   const holdSeconds=Math.max(0,(frames-usedFrames*stretch)/fps);
   const fades:string[]=[];
   const affected:{boundary:number;moving:number;held:number}[]=[];
@@ -148,10 +155,12 @@ export async function assembleNarratedCuts(input: MountInputs & {
  const files:string[]=[];
  const outputFrame=plan.reduce((sum,block)=>sum+block.frames,0);
  const lastVoiceEnd=plan.at(-1)!.timeline.narration.end;
+ const expectedAudioEnd=input.keepFullCuts?outputFrame/fps:lastVoiceEnd;
  let outputBytes=0;
  await mkdir(folder,{recursive:true});
  const disk=await statfs(folder);
- const estimate=(await stat(video)).size + (await stat(audio)).size + 64*1024**2;
+ const audioScratch=input.keepFullCuts?Math.ceil(expectedAudioEnd*48000*2*2):0;
+ const estimate=(await stat(video)).size + (await stat(audio)).size + audioScratch + 64*1024**2;
  if (disk.bavail*disk.bsize<estimate) throw Error('Libera espacio para montar el video. Se conservan los cortes y la narración.');
 
  for (const [index,block] of plan.entries()) {
@@ -183,10 +192,10 @@ export async function assembleNarratedCuts(input: MountInputs & {
  }
 
  const free=await statfs(folder);
- if(free.bavail*free.bsize<outputBytes+(await stat(audio)).size+64*1024**2)throw Error('Libera espacio para unir el montaje. Los bloques ya terminados se conservan.');
+ if(free.bavail*free.bsize<outputBytes+(await stat(audio)).size+audioScratch+64*1024**2)throw Error('Libera espacio para unir el montaje. Los bloques ya terminados se conservan.');
  await writeFile(path.join(folder,'join.txt'),files.map(name=>`file '${name}'`).join('\n'));
- const timeout=Math.min(6*60*60*1000,Math.max(30*60*1000,lastVoiceEnd*4000));
- const programAudio=await mixSelectedOriginal(input,timeout);
+ const timeout=Math.min(6*60*60*1000,Math.max(30*60*1000,expectedAudioEnd*4000));
+ const programAudio=await mixMontageAudio(input,plan,timeout);
  await command(settings.ffmpegPath,[
   '-v','error','-nostdin','-y','-f','concat','-safe','1','-i','join.txt','-i',programAudio,
   '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-movflags','+faststart',out
@@ -196,18 +205,18 @@ export async function assembleNarratedCuts(input: MountInputs & {
  ],signal));
  const streams=result.streams??[];
  if(streams.length!==2 || streams[0].codec_type!=='video' || Number(streams[0].nb_frames)!==outputFrame ||
-    streams[1].codec_type!=='audio' || !(Math.abs(Number(streams[1].duration)-lastVoiceEnd)<.05)) {
+    streams[1].codec_type!=='audio' || !(Math.abs(Number(streams[1].duration)-expectedAudioEnd)<.05)) {
   throw Error('El montaje final no conserva todas las imágenes y la narración.');
  }
  return plan.map(block=>block.timeline);
 }
 
-/** The separate narration WAV keeps its pauses. Only the final render fills the
- * intervals explicitly marked for movie audio. Consecutive narrative blocks are
- * copied as one span so a long script with few insertions stays cheap. */
-async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>[0],timeout:number){
+/** The saved narration WAV is immutable. For full cuts each audio span is
+ * padded to its video frames. In the compact mode, adjacent narrated blocks
+ * share a span to keep the existing fast path. */
+async function mixMontageAudio(input:Parameters<typeof assembleNarratedCuts>[0],plan:FramePlan[],timeout:number){
  const {audio,movie,settings,clips,timing,signal,folder}=input;
- if(clips.every(clip=>clip.sourceAudio===undefined))return audio;
+ if(!input.keepFullCuts&&clips.every(clip=>clip.sourceAudio===undefined))return audio;
  const spans:{file:string;start:number;samples:number;track:number;sourceSamples?:number}[]=[];
  let narrativeStart=0;
  const samples=(seconds:number)=>Math.round(seconds*48000);
@@ -215,13 +224,20 @@ async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>
   if(end>narrativeStart)spans.push({file:audio,start:narrativeStart,samples:samples(end)-samples(narrativeStart),track:0});
  };
  for(const [index,clip] of clips.entries()){
-  if(clip.sourceAudio===undefined)continue;
   const interval=timing[index];
+  if(input.keepFullCuts){
+   const movieTrack=clip.sourceAudio;
+   spans.push({file:movieTrack===undefined?audio:movie,start:movieTrack===undefined?interval.start:clip.start,
+    samples:plan[index].frames*1600,track:movieTrack??0,
+    sourceSamples:movieTrack===undefined?samples(interval.end)-samples(interval.start):samples(clip.end-clip.start)});
+   continue;
+  }
+  if(clip.sourceAudio===undefined)continue;
   narrativeSpan(interval.start);
   spans.push({file:movie,start:clip.start,samples:samples(interval.end)-samples(interval.start),track:clip.sourceAudio,sourceSamples:samples(clip.end-clip.start)});
   narrativeStart=interval.end;
  }
- narrativeSpan(timing[timing.length-1].end);
+ if(!input.keepFullCuts)narrativeSpan(timing[timing.length-1].end);
  const names:string[]=[];
  for(const [index,span] of spans.entries()){
   signal.throwIfAborted();
@@ -238,5 +254,6 @@ async function mixSelectedOriginal(input:Parameters<typeof assembleNarratedCuts>
  await command(settings.ffmpegPath,[
   '-v','error','-nostdin','-y','-f','concat','-safe','1','-i','audio-join.txt','-c:a','pcm_s16le',output
  ],signal,'',folder,timeout);
+ await Promise.all(names.map(name=>rm(path.join(folder,name),{force:true})));
  return output;
 }

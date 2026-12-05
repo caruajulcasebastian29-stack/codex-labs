@@ -89,14 +89,15 @@ export class Projects {
    throw error;
   });
   if(!directory.isDirectory()||directory.isSymbolicLink())throw new ProjectError('No se pudo comprobar la carpeta del proyecto.',409);
-  await this.get(id);
+  const project=await this.get(id);
   try{
    // Keep the record visible and retryable until the project files are gone.
    const entries=await readdir(folder);
    for(const name of entries){
-    if(name==='project.json')continue;
+    if(name==='project.json'||name===project.sourceMediaId)continue;
     await rm(path.join(folder,name),{recursive:true,force:true,maxRetries:3,retryDelay:150});
    }
+   if(project.sourceMediaId)await rm(path.join(folder,project.sourceMediaId),{force:true,maxRetries:3,retryDelay:150});
    const metadata=path.join(folder,'project.json');
    const record=await readFile(metadata);
    await rm(metadata);
@@ -107,7 +108,7 @@ export class Projects {
    this.legacyVideo.delete(id);
    return {deleted:true};
   }catch{
-   throw new ProjectError('No se pudo completar la eliminación. Cierra los archivos abiertos de este proyecto y vuelve a pulsar «Eliminar proyecto».',409);
+   throw new ProjectError('La eliminación quedó incompleta y puede haber archivos del proyecto ya borrados. Cierra los archivos abiertos y vuelve a pulsar «Eliminar proyecto».',409);
   }
  }
  async media(id:string){const p=await this.get(id);if(!p.sourceMediaId||!/^source\.[a-z0-9]+$/.test(p.sourceMediaId))throw new ProjectError('Archivo del proyecto inválido.',404);return path.join(this.folder(id),p.sourceMediaId);}

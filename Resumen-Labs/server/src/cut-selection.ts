@@ -1,7 +1,6 @@
-import type {RequiredMoment} from '../../shared/src/script-editing';
 import {intervalCoverage} from './editing-signals';
 import type {AnalysisResult,TranscriptSegment} from '../../shared/src/types';
-export type Cut={id:string;start:number;end:number;reason:string;transition?:'cut'|'fade';sourceAudio?:number;required?:RequiredMoment};
+export type Cut={id:string;start:number;end:number;reason:string;transition?:'cut'|'fade';sourceAudio?:number};
 /** Structural editing proposal, never a claim of semantic understanding. */
 export function selectCuts(analysis:AnalysisResult,duration:number,target:number,start=0,end=duration):Cut[]{
  if(![duration,target,start,end].every(Number.isFinite)||start<0||end>duration||end<=start||target<=0)throw Error('Duración o límites inválidos.');
@@ -29,8 +28,4 @@ export function cutDialogues(cuts:Cut[],transcript:TranscriptSegment[],outputDur
   offset+=outputDuration;
   return lines;
  });
-}
-
-export function protectedEndFrames(clip:{start:number;required?:RequiredMoment}){
- return clip.required?Math.ceil((clip.required.end-clip.start)*30-1e-7):0;
 }

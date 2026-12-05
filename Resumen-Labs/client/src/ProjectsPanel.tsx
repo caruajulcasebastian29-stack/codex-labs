@@ -71,7 +71,11 @@ export function ProjectsPanel({enabled,active=true,onConfigure=()=>{},onProjectO
  </div>)}</div>
  {!error&&!loading&&!projects.length&&phase==='idle'&&<p className="empty-projects">Todavía no tienes proyectos. Tu primera película aparecerá aquí.</p>}</>}
  <dialog ref={confirmation} className="project-delete-dialog" aria-labelledby="project-delete-title" aria-describedby="project-delete-description"
-  onCancel={event=>{event.preventDefault();if(!deleting)setDeleteTarget(null);}}>
+  onCancel={event=>{event.preventDefault();if(!deleting)setDeleteTarget(null);}}
+  onClose={()=>{
+   if(deleteTarget&&(deleting||deleteError)){if(!confirmation.current?.open)confirmation.current?.showModal();}
+   else setDeleteTarget(null);
+  }}>
   <h2 id="project-delete-title">Eliminar proyecto</h2>
   <p><strong>{deleteTarget?.name}</strong></p>
   <p id="project-delete-description">Se borrarán la copia guardada en Resumen Labs, sus avances y los archivos de montaje guardados dentro del proyecto. Tu película original y los archivos que descargaste se conservan. Esta acción es definitiva.</p>

@@ -195,3 +195,34 @@ it('recognizes an explicit original audio direction without narrating ambiguous 
  expect(TimedMontageInput.safeParse({...base,blocks:[{...block,text:'(audio original desde 1.35 hasta 1.35.23)'}]}).success).toBe(false);
  expect(TimedMontageInput.parse({...base,blocks:[{...block,text:'Se oyó el audio original durante la escena.'}]}).blocks[0].audio).toBeUndefined();
 });
+
+it('imports the newer JSON envelope without changing the 0.11.6 narration-driven montage',async()=>{
+ const f=await fixture();
+ const {movieFingerprint}=await f.editing.dialogueExchange('p',true);
+ const blocks=[
+  {sourceStart:0,sourceEnd:4,timeBasis:'confirmed',required:{start:3.2,end:3.8},text:'La primera escena.',transition:'cut'},
+  {sourceStart:4,sourceEnd:5,timeBasis:'confirmed',audio:'original',transition:'cut'}
+ ];
+ await expect(f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint:'0'.repeat(64),blocks}))).rejects.toThrow('otra copia');
+ const imported=await f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks}));
+ expect(imported.result?.matches[0]).toMatchObject({start:0,end:4,verification:'time',required:{start:3.2,end:3.8}});
+ await f.editing.review('p',imported.result!.revision);
+ const cuts=(await f.cuts.state('p')).plan!;
+ await f.cuts.render('p',cuts.revision);
+ await vi.waitFor(async()=>{const state=await f.cuts.state('p');expect(state.job.status,state.job.message).toBe('completed');},{timeout:30000});
+ const revision=imported.script!.revision;
+ await f.editing.narrate('p',{revision,voice:'test~0',speed:1});
+ const voiced=await finish(f.editing);
+ expect(voiced.job.status,voiced.job.message).toBe('completed');
+ expect(f.counts()).toMatchObject({embeds:0,checks:[],spoken:[{text:'La primera escena.'}]});
+ await f.editing.combine('p',revision);
+ const mounted=await finish(f.editing);
+ expect(mounted.job.status,mounted.job.message).toBe('completed');
+ expect(mounted.combined?.timeline?.map(block=>({source:block.source,output:block.output,audio:block.audio}))).toEqual([
+  {source:{start:1,end:3},output:{start:0,end:2},audio:undefined},
+  {source:{start:4,end:5},output:{start:2,end:3},audio:'original'}
+ ]);
+ Object.assign(f.a,{transcript:[{id:'new-line',start:.5,end:1,text:'Un diálogo nuevo.',words:[],language:'es'}]});
+ expect((await f.editing.state('p')).stale).toBe(false);
+ expect((await f.cuts.state('p')).stale).toBe(false);
+},50000);

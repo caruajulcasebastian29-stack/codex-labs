@@ -262,7 +262,7 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.get('/api/projects/:id/montage/video/:runId',async(req,res,next)=>{try{res.sendFile(await montage.media(req.params.id,req.params.runId),e=>{if(e)next(e);});}catch(e){next(e);}});
  app.get('/api/script-editing/capabilities',async(req,res,next)=>{try{res.json(await editing.capabilities(req.query.dialogue!=='1'));}catch(e){next(e);}});
  app.get('/api/projects/:id/script-editing',async(req,res,next)=>{try{res.json(await editing.state(req.params.id));}catch(e){next(e);}});
- app.get('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{res.json(await editing.dialogueExchange(req.params.id));}catch(e){next(e);}});
+ app.get('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{res.json(await editing.dialogueExchange(req.params.id,req.query.includeEmpty==='1'));}catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/dialogues',async(req,res,next)=>{try{
   await assertNoIndividualJobs();
   const parsed=DialogueEdition.safeParse(req.body);
@@ -272,7 +272,11 @@ export function createApp(engine=new Engine(),options:{updates?:Updates;synchron
  app.post('/api/projects/:id/script-editing/timed-montage',async(req,res,next)=>{try{
   await assertNoIndividualJobs();
   const parsed=TimedMontageInput.safeParse(req.body);
-  if(!parsed.success)throw new ProjectError('Revisa first, last y el texto de cada bloque. Escribe los tiempos de audio original como 01:35.000–01:35.230, o usa sourceStart y sourceEnd en segundos.');
+  if(!parsed.success){
+   const issue=parsed.error.issues[0],index=issue.path[0]==='blocks'&&typeof issue.path[1]==='number'?issue.path[1]+1:null;
+   const prefix=index?`Bloque ${index} del guion.`:'Formato del guion.';
+   throw new ProjectError(prefix+' Pega una lista de bloques o un objeto con blocks. Cada bloque debe usar first y last, o sourceStart, sourceEnd y timeBasis. Conserva la huella de la película si la IA la incluyó.');
+  }
   res.json(await editing.importTimedMontage(req.params.id,parsed.data));
  }catch(e){next(e);}});
  app.post('/api/projects/:id/script-editing/script',async(req,res,next)=>{try{await assertNoIndividualJobs();res.json(await editing.save(req.params.id,EditingScriptInput.parse(req.body)));}catch(e){next(e);}});

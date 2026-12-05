@@ -337,7 +337,12 @@ export class ScriptEditing{
  async combine(id:string,revision:string){
   return this.lock(async()=>{
    const state=await this.state(id),cuts=await this.cuts.state(id);
-   if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||!state.narration||!cuts.result||cuts.resultStale||cuts.plan?.scriptRevision!==state.script.revision||state.result.reviewedCutRevision&&state.result.reviewedCutRevision!==cuts.plan.revision)throw new ProjectError('Exporta los cortes revisados y genera la voz actual antes de unir.',409);
+   if(!state.script||state.script.revision!==revision||state.stale||!state.result?.reviewed||cuts.stale||
+      cuts.plan?.scriptRevision!==state.script.revision||state.result.reviewedCutRevision&&state.result.reviewedCutRevision!==cuts.plan.revision){
+    throw new ProjectError('Vuelve a revisar los cortes del guion actual antes de unir.',409);
+   }
+   if(!state.narration)throw new ProjectError('Genera o recupera la narración del guion actual antes de unir.',409);
+   if(!cuts.result||cuts.resultStale)throw new ProjectError(cuts.resultIssue??'Falta exportar los cortes sin audio del guion actual.',409);
    if(!state.narration.timing)throw new ProjectError('Genera de nuevo la narración para recuperar el tiempo de cada frase. Se reutiliza el audio compatible guardado.',409);
    const chapter=cuts.plan.chapter;
    const units=chapter?state.script.units.slice(chapter.from-1,chapter.to):state.script.units;
@@ -349,6 +354,7 @@ export class ScriptEditing{
  private async join(active:NonNullable<ScriptEditing['active']>,script:EditingScript,narration:Narration,run:string,source:string,units:EditingUnit[],clips:{id:string;start:number;end:number;reason:string;transition?:'cut'|'fade';sourceAudio?:number}[],timedMedia:boolean){
   const {id,controller}=active,signal=controller.signal;
   const file='editing-final-'+randomUUID()+'.mp4',out=this.file(id,file);
+  let published=false;
   try{
    const video=await this.cuts.media(id,run),audio=this.file(id,narration.file),settings=await this.engine.settings();
    const movie=await this.projects.media(id);
@@ -367,9 +373,10 @@ export class ScriptEditing{
    if(currentCuts.stale||currentCuts.resultStale||currentCuts.result?.runId!==run||currentVoice?.revision!==narration.revision)throw Error('Los cortes o la voz cambiaron antes de terminar.');
    signal.throwIfAborted();
    await this.write(id,'editing-combined.json',{revision:randomUUID(),scriptRevision:script.revision,file,cutRevision:run,voiceRevision:narration.revision,timeline} satisfies Combined);
+   published=true;
    await this.progress(active,100,'Montaje con la narración alineada por bloques listo para revisar.');
    await this.terminal(active);
-  }catch(error){await rm(out,{force:true}).catch(()=>{});await this.terminal(active,error);}
+  }catch(error){if(!published)await rm(out,{force:true}).catch(()=>{});await this.terminal(active,error);}
  }
  async frame(id:string,unitId:string,number:number){if(!Number.isInteger(number)||number<0||number>2)throw new ProjectError('Fotograma inválido.',404);const state=await this.state(id),match=state.result?.matches.find(m=>m.unitId===unitId);if(state.stale||!match)throw new ProjectError('La escena no está disponible para el guion actual.',409);const file=this.file(id,'editing-frame-'+digest({source:state.result!.source,start:match.start,end:match.end,number})+'.jpg');try{const bytes=await readFile(file);if(bytes.length>=32&&bytes[0]===255&&bytes[1]===216&&bytes.at(-2)===255&&bytes.at(-1)===217)return file;}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}await extractSceneFrame((await this.engine.settings()).ffmpegPath,await this.projects.media(id),match,frameTimes(match.start,match.end)[number],file,AbortSignal.timeout(60000));return file;}
  async media(id:string,kind:'voice'|'combined'){const state=await this.state(id),record=kind==='voice'?state.narration:state.combined;if(!record)throw new ProjectError('Archivo no disponible.',404);return this.file(id,record.file);}

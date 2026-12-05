@@ -226,3 +226,37 @@ it('imports the newer JSON envelope without changing the 0.11.6 narration-driven
  expect((await f.editing.state('p')).stale).toBe(false);
  expect((await f.cuts.state('p')).stale).toBe(false);
 },50000);
+
+
+it('identifies missing or incompatible cuts and lets them be rebuilt without regenerating narration',async()=>{
+ const f=await fixture(),{movieFingerprint}=await f.editing.dialogueExchange('p',true);
+ const script=await f.editing.importTimedMontage('p',TimedMontageInput.parse({movieFingerprint,blocks:[
+  {sourceStart:0,sourceEnd:4,timeBasis:'confirmed',text:'La primera escena.'}
+ ]}));
+ await f.editing.review('p',script.result!.revision);
+ const revision=script.script!.revision;
+ await f.editing.narrate('p',{revision,voice:'test~0',speed:1});
+ await finish(f.editing);
+ const audio=await f.editing.media('p','voice'),savedVoice=await readFile(audio);
+ await expect(f.editing.combine('p',revision)).rejects.toThrow('Falta exportar los cortes sin audio');
+ const plan=(await f.cuts.state('p')).plan!;
+ const render=async()=>{
+  await f.cuts.render('p',plan.revision);
+  await vi.waitFor(async()=>{const state=await f.cuts.state('p');expect(state.job.status,state.job.message).toBe('completed');},{timeout:30000});
+ };
+ await render();
+ const exportFile=path.join(f.dir,'p','cuts-export.json');
+ const receipt=await readFile(exportFile,'utf8');
+ const result=JSON.parse(receipt);
+ await writeFile(exportFile,JSON.stringify({...result,duration:result.duration+1/30}));
+ await expect(f.editing.combine('p',revision)).rejects.toThrow('otra versión del montaje');
+ await writeFile(exportFile,receipt);
+ await rm(await f.cuts.media('p',result.runId));
+ await expect(f.editing.combine('p',revision)).rejects.toThrow('Falta el archivo de cortes sin audio');
+ await render();
+ await f.editing.combine('p',revision);
+ const mounted=await finish(f.editing);
+ expect(mounted.job.status,mounted.job.message).toBe('completed');
+ expect(await readFile(audio)).toEqual(savedVoice);
+ expect(f.counts().syntheses).toBe(1);
+},50000);

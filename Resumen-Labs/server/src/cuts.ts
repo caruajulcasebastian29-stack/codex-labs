@@ -41,7 +41,31 @@ export class Cuts{
  private async write(id:string,name:string,value:unknown){const dest=this.file(id,name),tmp=dest+'.'+randomUUID()+'.tmp';try{await writeFile(tmp,JSON.stringify(value));await replaceFile(tmp,dest);}finally{await rm(tmp,{force:true});}}
  private async archive(id:string){const old=await this.read<Plan>(id,'cuts-plan.json');if(old){const dir=this.file(id,'cuts-history');await mkdir(dir,{recursive:true});await writeFile(path.join(dir,old.revision+'.json'),JSON.stringify(old));}}
  private async source(id:string){const p=await this.projects.get(id),a=await this.analysis.state(id);if(!a.result||a.job.status==='running')throw new ProjectError('Prepara los planos y diálogos antes de elegir cortes.',409);return {project:p,analysis:a.result,key:fingerprint(a.result)+':'+await sourceSignature(await this.projects.media(id)),imageKey:createHash('sha256').update(JSON.stringify({media:await sourceSignature(await this.projects.media(id)),shots:a.result.shots})).digest('hex')};}
- async state(id:string):Promise<{plan:Plan|null;result:Result|null;stale:boolean;resultStale:boolean;job:Job}>{await this.projects.get(id);const activeAtRead=this.active?.id===id?this.active:null;const plan=await this.read<Plan>(id,'cuts-plan.json'),result=await this.read<Result>(id,'cuts-export.json');let stale=false;if(plan)try{{const source=await this.source(id);stale=!(await this.isCurrent(id,plan,source));}}catch{stale=true;}const saved=await this.read<Job>(id,'cuts-job.json');if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);let job=activeAtRead?.job??this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'La exportación se interrumpió. Puedes retomarla; los cortes completos se conservan.'};return {plan,result,stale,resultStale:stale||!!result&&result.revision!==plan?.revision,job};}
+ async state(id:string):Promise<{plan:Plan|null;result:Result|null;stale:boolean;resultStale:boolean;resultIssue?:string;job:Job}>{
+  await this.projects.get(id);
+  const activeAtRead=this.active?.id===id?this.active:null;
+  const [plan,result,saved]=await Promise.all([
+   this.read<Plan>(id,'cuts-plan.json'),this.read<Result>(id,'cuts-export.json'),this.read<Job>(id,'cuts-job.json')
+  ]);
+  let stale=false,resultIssue:string|undefined;
+  if(plan)try{stale=!(await this.isCurrent(id,plan,await this.source(id)));}catch{stale=true;}
+  if(result&&plan&&!stale&&result.revision===plan.revision){
+   const expectedDuration=frameCounts(plan.clips).reduce((total,count)=>total+count,0)/fps;
+   if(result.runId!==plan.revision||!z.string().uuid().safeParse(result.runId).success){
+    resultIssue='La exportación guardada no corresponde a este plan. Vuelve a exportar los cortes.';
+   }else if(!Number.isFinite(result.duration)||Math.abs(result.duration-expectedDuration)>1e-7){
+    resultIssue='Los cortes guardados pertenecen a otra versión del montaje. Vuelve a exportarlos para usar el montaje actual.';
+   }else{
+    const pathToVideo=this.file(id,'cuts-render-'+plan.revision+'/summary.mp4');
+    const output=await stat(pathToVideo).catch(()=>null);
+    if(!output?.isFile()||output.size===0)resultIssue='Falta el archivo de cortes sin audio. Vuelve a exportar los cortes.';
+   }
+  }
+  if(activeAtRead!==(this.active?.id===id?this.active:null))return this.state(id);
+  let job=activeAtRead?.job??this.terminalFallback.get(id)??saved??{status:'idle',progress:0,message:''};
+  if(job.status==='running'&&this.active?.id!==id)job={...job,status:'interrupted',message:'La exportación se interrumpió. Puedes retomarla; los cortes completos se conservan.'};
+  return {plan,result,stale,resultStale:stale||!!result&&(result.revision!==plan?.revision||!!resultIssue),resultIssue,job};
+ }
  private async lock<T>(fn:()=>Promise<T>){if(this.isRunning())throw new ProjectError('Espera o cancela la exportación de cortes.',409);this.locked=true;try{return await fn();}finally{this.locked=false;}}
  async propose(id:string,options:z.infer<typeof CutOptions>){return this.lock(async()=>{const s=await this.source(id);if(options.end>s.project.duration||options.end<=options.start)throw new ProjectError('El final debe ser posterior al inicio y estar dentro de la película.');const plan:Plan={revision:randomUUID(),source:s.key,clips:selectCuts(s.analysis,s.project.duration,options.minutes*60,options.start,options.end),narration:'',reviewed:false};await this.archive(id);await this.write(id,'cuts-plan.json',plan);return this.state(id);});}
  async fromScript(id:string,script:EditingScript,matches:ScriptMatch[],chapter?:EditingChapter,timedMedia?:string){
@@ -145,7 +169,7 @@ export class Cuts{
    await this.current(id,plan.revision);
    await replaceFile(temporary,path.join(folder,'summary.mp4'));
    await this.write(id,'cuts-export.json',{revision:plan.revision,runId:plan.revision,duration:expectedFrames/fps} satisfies Result);
-   terminal={status:'completed',progress:100,message:'Cortes sin audio original terminados. Genera la narración para preparar el montaje.'};
+   terminal={status:'completed',progress:100,message:'Cortes sin audio original terminados. Puedes unirlos con la narración guardada.'};
   }catch(error){
    terminal={status:signal.aborted?'cancelled':'failed',progress:active.job.progress,message:signal.aborted?'Exportación cancelada. Los cortes completos se conservan.':(error as Error).message};
   }finally{
